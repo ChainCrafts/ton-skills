@@ -30,7 +30,20 @@ export interface RelatedLink {
 export interface TemplateReference {
   slug: string;
   label: string;
+  summary: string;
+  repoPath: string;
+  keyCommands: string[];
+  examples: ExampleReference[];
   skills: Pick<GeneratedSkill, "slug" | "title" | "route">[];
+}
+
+export interface ExampleReference {
+  slug: string;
+  label: string;
+  summary: string;
+  repoPath: string;
+  keyCommands: string[];
+  templateSlug?: string;
 }
 
 type RelatedEntry =
@@ -40,11 +53,52 @@ type RelatedEntry =
   | GeneratedCompare
   | GeneratedGlossaryEntry;
 
+const EXAMPLE_CATALOG: Record<string, Omit<ExampleReference, "slug" | "label">> = {
+  "minimal-ton-connect": {
+    summary:
+      "A browser-only proof fixture that reuses the shared TON helpers without the Telegram runtime layer.",
+    repoPath: "examples/minimal-ton-connect",
+    keyCommands: ["npm --prefix examples/minimal-ton-connect run build"],
+    templateSlug: "tma-next-ton-connect",
+  },
+};
+
+const TEMPLATE_CATALOG: Record<
+  string,
+  Omit<TemplateReference, "slug" | "label" | "skills" | "examples"> & {
+    exampleSlugs: string[];
+  }
+> = {
+  "tma-next-ton-connect": {
+    summary:
+      "A real Next.js starter that keeps Telegram state, wallet state, and the demo TON Connect action legible.",
+    repoPath: "templates/tma-next-ton-connect",
+    keyCommands: [
+      "pnpm --filter @tonskills/tma-next-ton-connect dev",
+      "pnpm --filter @tonskills/tma-next-ton-connect build",
+      "npm --prefix templates/tma-next-ton-connect test",
+    ],
+    exampleSlugs: ["minimal-ton-connect"],
+  },
+};
+
 function toTitleCase(value: string): string {
   return value
     .split("-")
     .filter((part) => part.length > 0)
-    .map((part) => (part.toLowerCase() === "tma" ? "TMA" : `${part[0]?.toUpperCase()}${part.slice(1)}`))
+    .map((part) => {
+      const normalized = part.toLowerCase();
+
+      if (normalized === "tma") {
+        return "TMA";
+      }
+
+      if (normalized === "ton") {
+        return "TON";
+      }
+
+      return `${part[0]?.toUpperCase()}${part.slice(1)}`;
+    })
     .join(" ");
 }
 
@@ -70,6 +124,18 @@ function fallbackHref(kind: RelatedKind, slug: string): string {
 
 export function formatTemplateLabel(templateRef: string): string {
   return toTitleCase(templateRef);
+}
+
+export function formatExampleLabel(exampleRef: string): string {
+  return toTitleCase(exampleRef);
+}
+
+export function filterSkillsBySlugs(
+  skills: readonly GeneratedSkill[],
+  slugs: readonly string[],
+): GeneratedSkill[] {
+  const wanted = new Set<string>(slugs);
+  return skills.filter((skill) => wanted.has(skill.slug));
 }
 
 export const getSkills = cache(async () => loadSkills());
@@ -102,8 +168,23 @@ export const getRawSkillSource = cache(async (slug: string) => readSkillSource(s
 
 export const getRootSkillSource = cache(async () => readRootDocumentSource("SKILL.md"));
 
+export const getExampleReferences = cache(async (): Promise<ExampleReference[]> =>
+  Object.entries(EXAMPLE_CATALOG)
+    .map(([slug, config]) => ({
+      slug,
+      label: formatExampleLabel(slug),
+      summary: config.summary,
+      repoPath: config.repoPath,
+      keyCommands: [...config.keyCommands],
+      ...(config.templateSlug ? { templateSlug: config.templateSlug } : {}),
+    }))
+    .sort((left, right) => left.slug.localeCompare(right.slug)),
+);
+
 export const getTemplateReferences = cache(async (): Promise<TemplateReference[]> => {
   const skills = await getSkills();
+  const examples = await getExampleReferences();
+  const exampleMap = new Map(examples.map((example) => [example.slug, example]));
   const map = new Map<string, TemplateReference>();
 
   for (const skill of skills) {
@@ -117,6 +198,14 @@ export const getTemplateReferences = cache(async (): Promise<TemplateReference[]
       map.set(templateRef, {
         slug: templateRef,
         label: formatTemplateLabel(templateRef),
+        summary:
+          TEMPLATE_CATALOG[templateRef]?.summary ??
+          "Template surfaced from skill metadata while the discovery catalog catches up.",
+        repoPath: TEMPLATE_CATALOG[templateRef]?.repoPath ?? `templates/${templateRef}`,
+        keyCommands: [...(TEMPLATE_CATALOG[templateRef]?.keyCommands ?? [])],
+        examples: (TEMPLATE_CATALOG[templateRef]?.exampleSlugs ?? [])
+          .map((slug) => exampleMap.get(slug))
+          .filter((example): example is ExampleReference => example !== undefined),
         skills: [{ slug: skill.slug, title: skill.title, route: skill.route }],
       });
     }

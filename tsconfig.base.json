@@ -21,7 +21,9 @@
     "paths": {
       "@tonskills/content-engine": ["packages/content-engine/src/index.ts"],
       "@tonskills/search": ["packages/search/src/index.ts"],
-      "@tonskills/taxonomy": ["packages/taxonomy/src/index.ts"]
+      "@tonskills/taxonomy": ["packages/taxonomy/src/index.ts"],
+      "@tonskills/ton": ["packages/ton/src/index.ts"],
+      "@tonskills/telegram": ["packages/telegram/src/index.ts"]
     }
   }
 }

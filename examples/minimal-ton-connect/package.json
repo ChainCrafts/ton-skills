@@ -1,0 +1,14 @@
+{
+  "name": "@tonskills/minimal-ton-connect",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --project tsconfig.json",
+    "typecheck": "tsc --project tsconfig.json --noEmit",
+    "lint": "biome check package.json tsconfig.json index.html src README.md"
+  },
+  "dependencies": {
+    "@tonskills/ton": "workspace:*"
+  }
+}

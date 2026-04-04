@@ -14,5 +14,6 @@
     "checklist:tma-launch",
     "compare:ton-connect-vs-walletconnect-mindset",
     "glossary:tma"
-  ]
+  ],
+  "templateRefs": ["tma-next-ton-connect"]
 }

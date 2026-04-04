@@ -15,6 +15,8 @@ Start by separating three concerns: Telegram launch context, your app's internal
 
 Keep the app resumable. Users reopen mini apps from chat threads, forwarded links, and in-progress payment flows. The UI should be able to rebuild enough context to continue safely without assuming the wallet or Telegram shell still looks the same as the previous render.
 
+The [TMA Next TON Connect starter](/templates#tma-next-ton-connect) shows this separation explicitly. Reach for the [minimal TON Connect example](/examples#minimal-ton-connect) only when you want to compare the extracted TON helper layer without Telegram-specific behavior.
+
 ## Practical Guidance
 
 - design the first screen for a cold open on mobile

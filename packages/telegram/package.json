@@ -1,0 +1,20 @@
+{
+  "name": "@tonskills/telegram",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "development": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc --project tsconfig.json",
+    "lint": "biome check package.json tsconfig.json src",
+    "typecheck": "tsc --project tsconfig.json --noEmit"
+  }
+}

@@ -8,6 +8,8 @@ const repoRoot = resolve(fileURLToPath(new URL("../..", import.meta.url)));
 const importTargets = [
   "apps/web/src",
   "packages/content-engine/src",
+  "packages/telegram/src",
+  "packages/ton/src",
   "packages/taxonomy/src",
   "scripts",
   "tests/integration",

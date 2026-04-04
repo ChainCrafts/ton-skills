@@ -13,11 +13,11 @@ export default async function TemplatesPage() {
   return (
     <main className="page-stack">
       <section className="hero">
-        <span className="eyebrow">Template anchors</span>
-        <h1>Templates linked from the shipped skills</h1>
+        <span className="eyebrow">Template wedge</span>
+        <h1>The first shipped starter is now a real repo surface</h1>
         <p>
-          This page is intentionally small in this phase. It exists so any `templateRefs` on skill
-          pages land on a stable anchor instead of a dead route.
+          `templateRefs` still anchor skill pages, but the first starter now includes repo paths,
+          commands, and its proof fixture instead of a dead placeholder.
         </p>
       </section>
 
@@ -25,13 +25,19 @@ export default async function TemplatesPage() {
         {templates.map((template) => (
           <article className="template-card" id={template.slug} key={template.slug}>
             <h2>{template.label}</h2>
-            <p className="muted">
-              Referenced by {template.skills.length} skill{template.skills.length === 1 ? "" : "s"}.
-            </p>
+            <p className="muted">{template.summary}</p>
             <div className="meta-list">
               <div>
-                <strong>Template slug</strong>
-                <span className="muted">{template.slug}</span>
+                <strong>Repo path</strong>
+                <span className="muted">{template.repoPath}</span>
+              </div>
+              <div>
+                <strong>Key commands</strong>
+                <div className="inline-list">
+                  {template.keyCommands.map((command) => (
+                    <code key={command}>{command}</code>
+                  ))}
+                </div>
               </div>
               <div>
                 <strong>Linked skills</strong>
@@ -39,6 +45,16 @@ export default async function TemplatesPage() {
                   {template.skills.map((skill) => (
                     <Link href={skill.route} key={skill.slug}>
                       {skill.title}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <strong>Proof fixture</strong>
+                <div className="inline-list">
+                  {template.examples.map((example) => (
+                    <Link href={`/examples#${example.slug}`} key={example.slug}>
+                      {example.label}
                     </Link>
                   ))}
                 </div>

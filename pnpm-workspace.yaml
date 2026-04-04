@@ -1,4 +1,9 @@
 packages:
   - apps/web
   - packages/content-engine
+  - packages/search
   - packages/taxonomy
+  - packages/ton
+  - packages/telegram
+  - templates/tma-next-ton-connect
+  - examples/minimal-ton-connect

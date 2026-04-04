@@ -92,6 +92,36 @@ test("GET /skill/ton-connect renders metadata and skill links", async () => {
   assert.match(html, /\/skill\/wallets/);
   assert.match(html, /\/skill\/telegram-mini-apps/);
   assert.match(html, /\/templates#tma-next-ton-connect/);
+  assert.match(html, /\/examples#minimal-ton-connect/);
+});
+
+test("GET /skill/telegram-mini-apps links back to the shipped starter", async () => {
+  const response = await fetch(`${baseUrl}/skill/telegram-mini-apps`);
+  const html = await response.text();
+
+  assert.equal(response.status, 200);
+  assert.match(html, /Build TON flows inside Telegram without confusing wallet, app, and platform state/);
+  assert.match(html, /\/templates#tma-next-ton-connect/);
+});
+
+test("GET /templates renders the first real starter card", async () => {
+  const response = await fetch(`${baseUrl}/templates`);
+  const html = await response.text();
+
+  assert.equal(response.status, 200);
+  assert.match(html, /TMA Next TON Connect/);
+  assert.match(html, /templates\/tma-next-ton-connect/);
+  assert.match(html, /\/examples#minimal-ton-connect/);
+});
+
+test("GET /examples renders the single proof fixture", async () => {
+  const response = await fetch(`${baseUrl}/examples`);
+  const html = await response.text();
+
+  assert.equal(response.status, 200);
+  assert.match(html, /Minimal TON Connect/);
+  assert.match(html, /examples\/minimal-ton-connect/);
+  assert.match(html, /\/templates#tma-next-ton-connect/);
 });
 
 test("GET /skill/ton-connect/SKILL.md returns the exact raw markdown source", async () => {

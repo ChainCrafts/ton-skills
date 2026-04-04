@@ -13,12 +13,14 @@ test("loadSkills returns normalized skill entries with parsed markdown bodies", 
   const skills = await loadSkills();
   const ship = skills.find((entry) => entry.slug === "ship");
   const tonConnect = skills.find((entry) => entry.slug === "ton-connect");
+  const telegramMiniApps = skills.find((entry) => entry.slug === "telegram-mini-apps");
   const fromEthereum = skills.find((entry) => entry.slug === "from-ethereum");
   const apisAndRpcs = skills.find((entry) => entry.slug === "apis-rpcs");
   const explorers = skills.find((entry) => entry.slug === "explorers");
 
   assert.ok(ship, "Expected the seeded ship skill to exist.");
   assert.ok(tonConnect, "Expected the seeded ton-connect skill to exist.");
+  assert.ok(telegramMiniApps, "Expected the seeded telegram-mini-apps skill to exist.");
   assert.ok(fromEthereum, "Expected the from-ethereum skill to exist.");
   assert.ok(apisAndRpcs, "Expected the apis-rpcs skill to exist.");
   assert.ok(explorers, "Expected the explorers skill to exist.");
@@ -42,6 +44,7 @@ test("loadSkills returns normalized skill entries with parsed markdown bodies", 
   assert.equal(ship.checklist?.headings[0]?.text, "Ship Checklist");
   assert.equal(tonConnect?.route, "/skill/ton-connect");
   assert.deepEqual(tonConnect?.templateRefs, ["tma-next-ton-connect"]);
+  assert.deepEqual(telegramMiniApps?.templateRefs, ["tma-next-ton-connect"]);
   assert.notEqual(tonConnect?.index.source, tonConnect?.skill.source);
   assert.ok(tonConnect?.index.source.includes("Treat wallet connection as product state"));
   assert.ok(tonConnect?.skill.source.includes("Use this skill when a TON app needs a wallet session"));
