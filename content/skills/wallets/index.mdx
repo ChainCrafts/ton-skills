@@ -1,0 +1,27 @@
+# Wallets
+
+Wallets are the user's operational interface to TON. If you do not understand what the wallet is responsible for, what the contract account is responsible for, and what your app is responsible for, you will design fragile flows and misleading recovery states.
+
+## What This Skill Covers
+
+- how TON wallet accounts differ from generic app sessions
+- what wallet contracts and `seqno`-based signing imply for UX
+- how wallet state shapes transaction confirmation and retry behavior
+- how to explain wallet-dependent actions without oversimplifying them
+
+## Core Mental Model
+
+A wallet is not just an address picker. It is a contract-backed account with signing rules, state, and user expectations. Your app should treat it as a participant with its own behavior, not as a dumb transport layer.
+
+That matters most when something goes wrong. A rejected action, a stale `seqno`, or a changed active account means the app must re-check assumptions instead of trying to force progress through cached client state.
+
+## Product Implications
+
+- the UI should explain when the wallet is needed and why
+- retry logic should respect account state rather than only network timeouts
+- account changes should invalidate dependent assumptions cleanly
+- wallet-specific terms should appear only where they help decision-making
+
+## Related Content
+
+Use this skill before `ton-connect`, `payments`, or `messages`. It provides the baseline model those workflows depend on.

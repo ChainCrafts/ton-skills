@@ -1,0 +1,16 @@
+{
+  "kind": "skill",
+  "title": "TON Connect",
+  "summary": "Integrate wallet connection, signed actions, and session handling without drifting from real wallet behavior.",
+  "audiences": ["builders", "product-engineers", "ai-agents"],
+  "difficulty": "practical",
+  "tags": ["frontend", "ux"],
+  "prerequisites": ["wallets"],
+  "related": [
+    "skill:telegram-mini-apps",
+    "skill:payments",
+    "skill:wallets",
+    "glossary:tma"
+  ],
+  "templateRefs": ["tma-next-ton-connect"]
+}

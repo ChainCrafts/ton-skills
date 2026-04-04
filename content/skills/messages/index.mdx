@@ -1,0 +1,27 @@
+# Messages
+
+On TON, meaningful actions are expressed as messages. If you think only in terms of "transactions" at the UI layer, you miss the structure that actually determines what gets sent, what gets received, and what can be verified.
+
+## What This Skill Covers
+
+- translating product intent into message-level actions
+- understanding payload boundaries and message context
+- reviewing message assumptions before they become user-facing bugs
+- connecting app-side events to chain-side message outcomes
+
+## Core Mental Model
+
+A message is the unit of intent you need to reason about. It carries the destination, value, and payload assumptions that downstream contracts interpret. Good TON product work makes those assumptions visible early instead of discovering them only in failed confirmations.
+
+This matters for audits and product debugging alike. When a payment, wallet action, or mini app flow looks wrong, the first useful question is often "what message did we actually ask the system to send?"
+
+## Practical Workflow
+
+- define the product action in plain language first
+- map that action to the message shape and destination it needs
+- review payload expectations before shipping the UX around them
+- verify the confirmation path against the actual message outcome
+
+## Related Content
+
+Use this skill with `payments` for checkout logic, `ton-connect` for signed user actions, and `telegram-mini-apps` when the chain action is triggered from a Telegram surface.

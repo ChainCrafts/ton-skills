@@ -1,0 +1,27 @@
+# Payments
+
+TON payment flows fail when the product blurs together three different moments: user intent, wallet approval, and on-chain confirmation. A robust payment experience keeps those moments distinct and tells the user exactly which one they are in.
+
+## What This Skill Covers
+
+- mapping checkout intent to a concrete TON action
+- connecting wallet approval to downstream fulfillment logic
+- handling pending, failed, and retried payment states
+- designing user feedback that matches actual chain progress
+
+## Working Model
+
+Start with the business decision you need to make after payment. Then work backward to the chain action and the wallet action that can prove it. This keeps the payment flow anchored to a real verification model instead of a vague "send and hope" approach.
+
+A payment UI should never force users to infer system state. Tell them whether the product is waiting for wallet approval, chain inclusion, backend confirmation, or manual recovery. Each state deserves different language and different next steps.
+
+## Operational Discipline
+
+- log the payment intent before prompting the wallet
+- bind fulfillment to verifiable post-signature evidence
+- make retries idempotent wherever possible
+- expose recovery instructions for interrupted sessions
+
+## Related Content
+
+Use this skill with `wallets` for account behavior, `messages` for action structure, and `ton-connect` when the payment starts from a connected app session.

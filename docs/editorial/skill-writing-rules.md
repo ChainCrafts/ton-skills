@@ -47,6 +47,7 @@ All directory content requires:
 Additional rules:
 
 - `skill` uses the folder slug as identity and must not define `skills`.
+- `skill` may define `templateRefs`, and each reference must match a non-empty directory in `templates/`.
 - `recipe`, `checklist`, and `compare` must define `skills` with at least one valid skill slug.
 - `compare` must define `subjects` with exactly two items.
 - `summary` must remain a single-line plain-text sentence.
@@ -64,11 +65,13 @@ Additional rules:
 - Slugs must be lowercase and hyphenated.
 - Compare slugs must contain exactly one `-vs-`.
 - Canonical detail routes are:
-  - `/skills/<slug>`
+  - `/skill/<slug>`
   - `/recipes/<slug>`
   - `/checklists/<slug>`
   - `/compare/<slug>`
   - `/glossary/<slug>`
+- Raw skill routes are `/skill/<slug>/SKILL.md`.
+- The root routing document is exposed at `/SKILL.md`.
 
 ## Glossary Rules
 

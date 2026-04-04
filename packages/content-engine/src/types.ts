@@ -59,6 +59,7 @@ export interface GeneratedDirectoryContentBase<TKind extends DirectoryContentKin
 }
 
 export interface GeneratedSkill extends GeneratedDirectoryContentBase<"skill"> {
+  templateRefs?: string[];
   skill: ParsedMarkdownDocument;
   checklist?: ParsedMarkdownDocument;
 }

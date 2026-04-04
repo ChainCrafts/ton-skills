@@ -1,0 +1,27 @@
+# TON Connect
+
+TON Connect is the bridge between a user-facing app and a real TON wallet session. It is where identity, transaction intent, wallet UX, and network-specific details meet. If this layer is sloppy, the rest of the product feels unreliable no matter how good the contract code is.
+
+## What This Skill Covers
+
+- choosing the wallet interaction model for a web or mini app flow
+- structuring connect, reconnect, and disconnect behavior
+- preparing transaction requests that a wallet can actually sign
+- handling wallet state changes without stale UI or phantom sessions
+
+## Working Model
+
+Treat wallet connection as product state, not a button click. Define what the user should see before connection, during approval, after success, and after rejection. Then make those transitions explicit in the UI and data flow so the app never guesses what the wallet did.
+
+When sending actions, keep the request narrow and explainable. A TON Connect transaction request should be easy to inspect, easy to retry, and easy to correlate with the user action that triggered it. Hide as little as possible.
+
+## Common Failure Modes
+
+- reconnecting with stale account data after the wallet changed state
+- assuming a connected wallet means the user approved the next action
+- mixing app routing state with wallet session state
+- building a happy path that breaks inside Telegram or on mobile wallets
+
+## Related Content
+
+Use this skill together with `wallets` to understand account behavior, `telegram-mini-apps` when the app lives inside Telegram, and `payments` when the signed action represents checkout or transfer intent.

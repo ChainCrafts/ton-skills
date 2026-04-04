@@ -55,9 +55,117 @@ test("content/skills/ship validates from the schema alone", async () => {
   });
 
   assert.equal(shipSkill.kind, "skill");
-  assert.equal(shipSkill.route, "/skills/ship");
-  assert.deepEqual(shipSkill.metadata.prerequisites, ["testing", "qa"]);
+  assert.equal(shipSkill.route, "/skill/ship");
+  assert.deepEqual(shipSkill.metadata.prerequisites, []);
   assert.deepEqual(shipSkill.metadata.tags, ["qa", "tooling"]);
+});
+
+test("skill validation accepts templateRefs that point at non-empty templates", async () => {
+  const directory = await createSkillFixture(
+    "valid-template-ref",
+    JSON.stringify(
+      {
+        kind: "skill",
+        title: "Valid Template Ref",
+        summary: "Accept template references that map to a real non-empty template directory.",
+        audiences: ["builders"],
+        difficulty: "practical",
+        tags: ["frontend"],
+        prerequisites: [],
+        related: [],
+        templateRefs: ["tma-next-ton-connect"],
+      },
+      null,
+      2,
+    ),
+    {
+      "index.mdx": "# Valid Template Ref\n",
+      "SKILL.md": "# Valid Template Ref\n",
+    },
+  );
+
+  const skill = await validateSkillDirectory(directory, {
+    knownTemplateRefs: ["tma-next-ton-connect"],
+    emptyTemplateRefs: ["wallet-v5-starter"],
+  });
+
+  assert.deepEqual(skill.metadata.templateRefs, ["tma-next-ton-connect"]);
+});
+
+test("skill validation rejects unknown templateRefs", async () => {
+  const directory = await createSkillFixture(
+    "unknown-template-ref",
+    JSON.stringify(
+      {
+        kind: "skill",
+        title: "Unknown Template Ref",
+        summary: "Reject template refs that do not exist in templates/.",
+        audiences: ["builders"],
+        difficulty: "practical",
+        tags: ["frontend"],
+        prerequisites: [],
+        related: [],
+        templateRefs: ["missing-template"],
+      },
+      null,
+      2,
+    ),
+    {
+      "index.mdx": "# Unknown Template Ref\n",
+      "SKILL.md": "# Unknown Template Ref\n",
+    },
+  );
+
+  await assert.rejects(
+    () =>
+      validateSkillDirectory(directory, {
+        knownTemplateRefs: ["tma-next-ton-connect"],
+        emptyTemplateRefs: ["wallet-v5-starter"],
+      }),
+    (error: unknown) =>
+      error instanceof ContentValidationError &&
+      error.issues.some((issue) =>
+        issue.includes('templateRefs contains unknown template "missing-template"'),
+      ),
+  );
+});
+
+test("skill validation rejects templateRefs that point at empty template directories", async () => {
+  const directory = await createSkillFixture(
+    "empty-template-ref",
+    JSON.stringify(
+      {
+        kind: "skill",
+        title: "Empty Template Ref",
+        summary: "Reject template refs that point at empty placeholder directories.",
+        audiences: ["builders"],
+        difficulty: "practical",
+        tags: ["frontend"],
+        prerequisites: [],
+        related: [],
+        templateRefs: ["wallet-v5-starter"],
+      },
+      null,
+      2,
+    ),
+    {
+      "index.mdx": "# Empty Template Ref\n",
+      "SKILL.md": "# Empty Template Ref\n",
+    },
+  );
+
+  await assert.rejects(
+    () =>
+      validateSkillDirectory(directory, {
+        knownTemplateRefs: ["tma-next-ton-connect"],
+        emptyTemplateRefs: ["wallet-v5-starter"],
+      }),
+    (error: unknown) =>
+      error instanceof ContentValidationError &&
+      error.issues.some((issue) =>
+        issue.includes('templateRefs contains "wallet-v5-starter", but templates/wallet-v5-starter is empty'),
+      ),
+  );
 });
 
 test("skill validation fails when required files are missing", async () => {

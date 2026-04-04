@@ -1,18 +1,12 @@
 import * as assert from "node:assert/strict";
-import { readdir } from "node:fs/promises";
-import { join } from "node:path";
 import { test } from "node:test";
 
-import { getRepoPaths } from "@tonskills/content-engine";
+import { getRepoPaths, listDiscoveredSkillSlugs } from "@tonskills/content-engine";
 import { CORE_SKILLS, SKILL_SLUGS } from "@tonskills/taxonomy";
 
-test("SKILL_SLUGS mirrors the seeded content/skills directories", async () => {
+test("SKILL_SLUGS mirrors the seeded non-empty content/skills directories", async () => {
   const { contentDir } = getRepoPaths();
-  const entries = await readdir(join(contentDir, "skills"), { withFileTypes: true });
-  const folderSlugs = entries
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => entry.name)
-    .sort();
+  const folderSlugs = await listDiscoveredSkillSlugs(contentDir);
 
   assert.deepEqual(folderSlugs, [...SKILL_SLUGS].sort());
 });

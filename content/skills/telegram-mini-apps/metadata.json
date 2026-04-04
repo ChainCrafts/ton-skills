@@ -1,0 +1,15 @@
+{
+  "kind": "skill",
+  "title": "Telegram Mini Apps",
+  "summary": "Build TON flows inside Telegram without confusing wallet, app, and platform state.",
+  "audiences": ["builders", "product-engineers"],
+  "difficulty": "practical",
+  "tags": ["frontend", "ux"],
+  "prerequisites": ["ton-connect"],
+  "related": [
+    "skill:messages",
+    "skill:payments",
+    "skill:ton-connect",
+    "glossary:tma"
+  ]
+}

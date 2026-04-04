@@ -1,0 +1,16 @@
+{
+  "kind": "skill",
+  "title": "Messages",
+  "summary": "Model TON actions as messages with explicit intent, payload boundaries, and verification points.",
+  "audiences": ["builders", "technical-reviewers", "ai-agents"],
+  "difficulty": "practical",
+  "tags": ["api", "contracts"],
+  "prerequisites": ["wallets"],
+  "related": [
+    "skill:payments",
+    "skill:telegram-mini-apps",
+    "skill:ton-connect",
+    "glossary:internal-message",
+    "glossary:cell"
+  ]
+}

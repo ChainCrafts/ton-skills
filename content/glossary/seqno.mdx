@@ -1,0 +1,18 @@
+---
+kind: glossary
+term: Seqno
+summary: Seqno is the wallet-side sequence counter used to order signed operations and prevent replay.
+aliases:
+  - sequence number
+tags:
+  - contracts
+skills:
+  - wallets
+related:
+  - skill:wallets
+  - glossary:wallet-v5
+---
+
+Seqno is the monotonically increasing counter many TON wallet flows rely on when creating signed operations.
+
+It matters because retries, reconnects, and approval flows can all fail in confusing ways when the expected sequence state is stale.

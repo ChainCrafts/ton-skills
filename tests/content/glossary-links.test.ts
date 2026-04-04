@@ -27,11 +27,7 @@ test("wallet-v5 glossary entry validates with canonical glossary routing", async
 
   assert.equal(glossaryEntry.route, "/glossary/wallet-v5");
   assert.deepEqual(glossaryEntry.frontmatter.aliases, ["wallet v5", "wallet-v5"]);
-  assert.deepEqual(glossaryEntry.frontmatter.related, [
-    "skill:wallets",
-    "skill:wallet-v5",
-    "compare:wallet-v5-vs-highload-v3",
-  ]);
+  assert.deepEqual(glossaryEntry.frontmatter.related, ["skill:wallets", "glossary:seqno"]);
 });
 
 test("glossary validation requires required frontmatter fields", async () => {

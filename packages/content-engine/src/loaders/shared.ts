@@ -21,6 +21,11 @@ export interface LoaderContext extends ValidationContext {
   repoPaths: RepoPaths;
 }
 
+export interface TemplateDirectoryIndex {
+  available: string[];
+  empty: string[];
+}
+
 export function sortStrings<TValue extends string>(values: readonly TValue[]): TValue[] {
   return [...values].sort((left, right) => left.localeCompare(right));
 }
@@ -37,8 +42,53 @@ export async function parseMarkdownFile(filePath: string): Promise<ParsedMarkdow
   return parseMarkdown(await readFile(filePath, "utf8"));
 }
 
+async function hasDirectoryContent(directory: string): Promise<boolean> {
+  const entries = await readdir(directory, { withFileTypes: true });
+  return entries.some((entry) => entry.isDirectory() || entry.isFile());
+}
+
+export async function listTemplateDirectories(repoPaths: RepoPaths): Promise<TemplateDirectoryIndex> {
+  let templatesStat;
+  try {
+    templatesStat = await stat(repoPaths.templatesDir);
+  } catch (error) {
+    const nodeError = error as NodeJS.ErrnoException;
+    if (nodeError.code === "ENOENT") {
+      return { available: [], empty: [] };
+    }
+
+    throw error;
+  }
+
+  if (!templatesStat.isDirectory()) {
+    throw new Error(`Expected ${repoPaths.templatesDir} to exist and be a directory.`);
+  }
+
+  const entries = await readdir(repoPaths.templatesDir, { withFileTypes: true });
+  const directories = await Promise.all(
+    entries
+      .filter((entry) => entry.isDirectory())
+      .map(async (entry) => ({
+        name: entry.name,
+        hasContent: await hasDirectoryContent(join(repoPaths.templatesDir, entry.name)),
+      })),
+  );
+
+  return {
+    available: directories
+      .filter((entry) => entry.hasContent)
+      .map((entry) => entry.name)
+      .sort(),
+    empty: directories
+      .filter((entry) => !entry.hasContent)
+      .map((entry) => entry.name)
+      .sort(),
+  };
+}
+
 export async function resolveLoaderContext(options: LoaderOptions = {}): Promise<LoaderContext> {
   const repoPaths = options.repoPaths ?? getRepoPaths();
+  const templateDirectories = await listTemplateDirectories(repoPaths);
   const knownContentRefs = sortStrings(
     (options.knownContentRefs ?? (await listDiscoveredContentRefs(repoPaths.contentDir))) as
       | readonly ContentRef[]
@@ -54,12 +104,13 @@ export async function resolveLoaderContext(options: LoaderOptions = {}): Promise
     repoPaths,
     knownContentRefs,
     knownSkillSlugs,
+    knownTemplateRefs: sortStrings(
+      (options.knownTemplateRefs ?? templateDirectories.available) as readonly string[] | string[],
+    ),
+    emptyTemplateRefs: sortStrings(
+      (options.emptyTemplateRefs ?? templateDirectories.empty) as readonly string[] | string[],
+    ),
   };
-}
-
-async function hasDirectoryContent(directory: string): Promise<boolean> {
-  const entries = await readdir(directory, { withFileTypes: true });
-  return entries.some((entry) => entry.isDirectory() || entry.isFile());
 }
 
 export async function listCollectionEntryDirectories(

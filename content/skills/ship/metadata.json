@@ -5,10 +5,10 @@
   "audiences": ["builders", "product-engineers"],
   "difficulty": "practical",
   "tags": ["qa", "tooling"],
-  "prerequisites": ["testing", "qa"],
+  "prerequisites": [],
   "related": [
-    "checklist:pre-deploy",
-    "checklist:qa-release",
-    "recipe:verify-transaction-flow"
+    "skill:ton-connect",
+    "skill:payments",
+    "skill:messages"
   ]
 }

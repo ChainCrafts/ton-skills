@@ -22,7 +22,7 @@ test("duplicate slugs in the same collection fail validation", () => {
 });
 
 test("the same slug in different collections resolves to distinct canonical routes", () => {
-  assert.equal(getCanonicalContentRoute("skill", "wallets"), "/skills/wallets");
+  assert.equal(getCanonicalContentRoute("skill", "wallets"), "/skill/wallets");
   assert.equal(getCanonicalContentRoute("glossary", "wallets"), "/glossary/wallets");
 
   assert.doesNotThrow(() =>

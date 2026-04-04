@@ -39,6 +39,7 @@ export async function ensureContentManifest(
 export * from "./loaders/load-checklists.js";
 export * from "./loaders/load-compare.js";
 export * from "./loaders/load-glossary.js";
+export * from "./loaders/load-root.js";
 export * from "./loaders/load-recipes.js";
 export * from "./loaders/load-skills.js";
 export * from "./parsers/parse-markdown.js";

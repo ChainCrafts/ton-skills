@@ -1,0 +1,15 @@
+{
+  "kind": "skill",
+  "title": "Wallets",
+  "summary": "Reason about TON wallet behavior, account state, and user-facing signing flows before building on top of them.",
+  "audiences": ["builders", "product-engineers", "technical-reviewers"],
+  "difficulty": "intro",
+  "tags": ["contracts", "ux"],
+  "prerequisites": [],
+  "related": [
+    "skill:ton-connect",
+    "skill:payments",
+    "glossary:wallet-v5",
+    "glossary:seqno"
+  ]
+}

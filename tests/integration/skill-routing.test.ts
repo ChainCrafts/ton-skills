@@ -8,7 +8,7 @@ import {
 } from "@tonskills/content-engine";
 
 test("canonical routes use collection names exactly", () => {
-  assert.equal(getCanonicalContentRoute("skill", "ship"), "/skills/ship");
+  assert.equal(getCanonicalContentRoute("skill", "ship"), "/skill/ship");
   assert.equal(
     getCanonicalContentRoute("recipe", "verify-transaction-flow"),
     "/recipes/verify-transaction-flow",

@@ -48,6 +48,7 @@ Required directory metadata fields:
 
 Additional fields:
 
+- `skill`: `templateRefs`
 - `recipe`, `checklist`, `compare`: `skills`
 - `compare`: `subjects`
 
@@ -75,13 +76,18 @@ Unknown metadata keys are invalid.
 
 ## Canonical Routes
 
-- `skill` -> `/skills/<slug>`
+- `skill` -> `/skill/<slug>`
 - `recipe` -> `/recipes/<slug>`
 - `checklist` -> `/checklists/<slug>`
 - `compare` -> `/compare/<slug>`
 - `glossary` -> `/glossary/<slug>`
 
-`root` is a singleton documentation surface and does not participate in public detail routing in phase 0.
+## Raw Agent Endpoints
+
+- skill source prompt -> `/skill/<slug>/SKILL.md`
+- root routing document -> `/SKILL.md`
+
+`root` is a singleton documentation surface with a dedicated raw route at `/SKILL.md`.
 
 ## Validation Expectations
 

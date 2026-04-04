@@ -1,0 +1,15 @@
+{
+  "kind": "skill",
+  "title": "Payments",
+  "summary": "Design TON payment flows that stay legible from wallet approval through on-chain confirmation and product-side fulfillment.",
+  "audiences": ["builders", "product-engineers"],
+  "difficulty": "practical",
+  "tags": ["api", "frontend"],
+  "prerequisites": ["wallets", "messages"],
+  "related": [
+    "skill:ton-connect",
+    "skill:telegram-mini-apps",
+    "skill:wallets",
+    "glossary:internal-message"
+  ]
+}

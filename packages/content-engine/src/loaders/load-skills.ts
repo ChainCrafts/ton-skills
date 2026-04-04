@@ -1,3 +1,6 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+
 import { validateSkillDirectory } from "../schema/content-schema.js";
 import type { GeneratedSkill } from "../types.js";
 
@@ -6,6 +9,7 @@ import {
   type LoaderOptions,
   loadDirectoryCollection,
   parseMarkdownFile,
+  resolveLoaderContext,
   sortStrings,
   toRepoRelativePath,
 } from "./shared.js";
@@ -33,6 +37,9 @@ async function loadSkillDirectory(
     tags: sortStrings(validated.metadata.tags),
     prerequisites: sortStrings(validated.metadata.prerequisites),
     related: sortStrings(validated.metadata.related),
+    ...(validated.metadata.templateRefs
+      ? { templateRefs: sortStrings(validated.metadata.templateRefs) }
+      : {}),
     index,
     skill,
     sourcePaths: {
@@ -56,4 +63,26 @@ async function loadSkillDirectory(
 export async function loadSkills(options: LoaderOptions = {}): Promise<GeneratedSkill[]> {
   const skills = await loadDirectoryCollection(options, "skill", loadSkillDirectory);
   return skills.sort((left, right) => left.slug.localeCompare(right.slug));
+}
+
+export async function loadSkillBySlug(
+  slug: string,
+  options: LoaderOptions = {},
+): Promise<GeneratedSkill | null> {
+  const context = await resolveLoaderContext(options);
+  const skills = await loadSkills({ ...options, repoPaths: context.repoPaths, ...context });
+  return skills.find((entry) => entry.slug === slug) ?? null;
+}
+
+export async function readSkillSource(
+  slug: string,
+  options: LoaderOptions = {},
+): Promise<string | null> {
+  const context = await resolveLoaderContext(options);
+  const skill = await loadSkillBySlug(slug, { ...options, repoPaths: context.repoPaths, ...context });
+  if (!skill?.sourcePaths.skill) {
+    return null;
+  }
+
+  return readFile(join(context.repoPaths.repoRoot, skill.sourcePaths.skill), "utf8");
 }

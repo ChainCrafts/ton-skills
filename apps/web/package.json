@@ -4,14 +4,21 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "TMPDIR=/tmp node --conditions=development --watch --import tsx src/server.ts",
-    "build": "tsc --project tsconfig.json",
-    "start": "node dist/server.js",
-    "lint": "biome check package.json tsconfig.json src/server.ts",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "biome check package.json next.config.ts tsconfig.json src",
     "typecheck": "tsc --project tsconfig.json --noEmit"
   },
   "dependencies": {
     "@tonskills/content-engine": "workspace:*",
-    "@tonskills/taxonomy": "workspace:*"
+    "@tonskills/taxonomy": "workspace:*",
+    "next": "^14.2.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1"
   }
 }

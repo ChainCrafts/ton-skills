@@ -61,7 +61,7 @@ test("compare validation fails when the slug is missing the vs separator", async
     tags: ["tooling"],
     prerequisites: [],
     related: [],
-    skills: ["wallet-v5", "wallets"],
+    skills: ["wallets", "messages"],
     subjects: ["Wallet V5", "Highload V3"],
   });
 
@@ -83,7 +83,7 @@ test("compare validation fails when subjects are not distinct", async () => {
     tags: ["tooling"],
     prerequisites: [],
     related: [],
-    skills: ["wallet-v5"],
+    skills: ["wallets"],
     subjects: ["Wallet V5", "Wallet V5"],
   });
 

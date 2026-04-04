@@ -6,11 +6,14 @@ import { loadGlossary, loadSkills } from "@tonskills/content-engine";
 test("loadSkills returns normalized skill entries with parsed markdown bodies", async () => {
   const skills = await loadSkills();
   const ship = skills.find((entry) => entry.slug === "ship");
+  const tonConnect = skills.find((entry) => entry.slug === "ton-connect");
 
   assert.ok(ship, "Expected the seeded ship skill to exist.");
+  assert.ok(tonConnect, "Expected the seeded ton-connect skill to exist.");
+  assert.equal(skills.length, 6);
   assert.equal(ship.kind, "skill");
   assert.equal(ship.ref, "skill:ship");
-  assert.equal(ship.route, "/skills/ship");
+  assert.equal(ship.route, "/skill/ship");
   assert.equal(ship.sourcePaths.directory, "content/skills/ship");
   assert.equal(ship.sourcePaths.metadata, "content/skills/ship/metadata.json");
   assert.equal(ship.sourcePaths.index, "content/skills/ship/index.mdx");
@@ -25,6 +28,11 @@ test("loadSkills returns normalized skill entries with parsed markdown bodies", 
   assert.ok(ship.skill.plainText.includes("disciplined path to release"));
   assert.ok(ship.checklist, "Expected the seeded ship skill to include checklist content.");
   assert.equal(ship.checklist?.headings[0]?.text, "Ship Checklist");
+  assert.equal(tonConnect?.route, "/skill/ton-connect");
+  assert.deepEqual(tonConnect?.templateRefs, ["tma-next-ton-connect"]);
+  assert.notEqual(tonConnect?.index.source, tonConnect?.skill.source);
+  assert.ok(tonConnect?.index.source.includes("Treat wallet connection as product state"));
+  assert.ok(tonConnect?.skill.source.includes("Use this skill when a TON app needs a wallet session"));
 });
 
 test("loadGlossary returns normalized glossary entries with parsed body content", async () => {
@@ -37,7 +45,7 @@ test("loadGlossary returns normalized glossary entries with parsed body content"
   assert.equal(walletV5.route, "/glossary/wallet-v5");
   assert.equal(walletV5.sourcePaths.file, "content/glossary/wallet-v5.mdx");
   assert.deepEqual(walletV5.aliases, ["wallet v5", "wallet-v5"]);
-  assert.deepEqual(walletV5.skills, ["wallet-v5", "wallets"]);
+  assert.deepEqual(walletV5.skills, ["wallets"]);
   assert.ok(walletV5.body.plainText.includes("programmable wallet contract family on TON"));
   assert.deepEqual(walletV5.body.headings, []);
 });

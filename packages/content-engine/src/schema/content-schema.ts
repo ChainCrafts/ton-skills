@@ -44,7 +44,7 @@ export const CONTENT_KIND_TO_DIRECTORY = {
   glossary: "glossary",
 } as const;
 export const ROUTEABLE_CONTENT_KIND_TO_SEGMENT = {
-  skill: "skills",
+  skill: "skill",
   recipe: "recipes",
   checklist: "checklists",
   compare: "compare",
@@ -74,6 +74,8 @@ export type DirectoryContentKind = Exclude<ContentKind, "root" | "glossary">;
 export interface ValidationContext {
   knownContentRefs?: readonly ContentRef[];
   knownSkillSlugs?: readonly string[];
+  knownTemplateRefs?: readonly string[];
+  emptyTemplateRefs?: readonly string[];
 }
 
 export interface BaseDirectoryMetadata {
@@ -89,6 +91,7 @@ export interface BaseDirectoryMetadata {
 
 export interface SkillMetadata extends BaseDirectoryMetadata {
   kind: "skill";
+  templateRefs?: string[];
 }
 
 export interface RecipeMetadata extends BaseDirectoryMetadata {
@@ -183,7 +186,7 @@ const baseDirectoryMetadataKeys = [
   "prerequisites",
   "related",
 ] as const;
-const skillMetadataKeys = baseDirectoryMetadataKeys;
+const skillMetadataKeys = [...baseDirectoryMetadataKeys, "templateRefs"] as const;
 const secondaryMetadataKeys = [...baseDirectoryMetadataKeys, "skills"] as const;
 const compareMetadataKeys = [...secondaryMetadataKeys, "subjects"] as const;
 const glossaryFrontmatterKeys = [
@@ -313,6 +316,40 @@ function validatePlainStringArray(
   }
 
   return normalized;
+}
+
+function validateTemplateRefs(
+  value: unknown,
+  label: string,
+  context: ValidationContext,
+  issues: string[],
+): string[] | undefined {
+  if (value === undefined) {
+    return undefined;
+  }
+
+  const templateRefs = validatePlainStringArray(value, label, issues);
+  const knownTemplateRefs = new Set(context.knownTemplateRefs ?? []);
+  const emptyTemplateRefs = new Set(context.emptyTemplateRefs ?? []);
+
+  for (const templateRef of templateRefs) {
+    if (knownTemplateRefs.has(templateRef)) {
+      continue;
+    }
+
+    if (emptyTemplateRefs.has(templateRef)) {
+      issues.push(
+        `${label} contains "${templateRef}", but templates/${templateRef} is empty and cannot be referenced yet.`,
+      );
+      continue;
+    }
+
+    issues.push(`${label} contains unknown template "${templateRef}".`);
+  }
+
+  return templateRefs.length > 0
+    ? [...new Set(templateRefs)].sort((left, right) => left.localeCompare(right))
+    : [];
 }
 
 function parseContentRef(ref: string, label: string, issues: string[]): ContentRef | null {
@@ -664,6 +701,12 @@ function validateDirectoryMetadata<TKind extends DirectoryContentKind>(
   );
 
   if (expectedKind === "skill") {
+    const templateRefs = validateTemplateRefs(
+      rawMetadata.templateRefs,
+      `${metadataLabel}.templateRefs`,
+      context,
+      issues,
+    );
     throwIfIssues(`Invalid ${expectedKind} metadata for ${slug}.`, issues);
 
     return {
@@ -675,6 +718,7 @@ function validateDirectoryMetadata<TKind extends DirectoryContentKind>(
       tags,
       prerequisites,
       related,
+      ...(templateRefs !== undefined ? { templateRefs } : {}),
     } as Extract<DirectoryMetadata, { kind: TKind }>;
   }
 
@@ -917,6 +961,11 @@ export function assertUniqueCanonicalRoutes(entries: readonly SlugDescriptor[]):
   throwIfIssues("Canonical route collisions detected.", issues);
 }
 
+async function directoryHasEntries(directory: string): Promise<boolean> {
+  const entries = await readdir(directory, { withFileTypes: true });
+  return entries.some((entry) => entry.isDirectory() || entry.isFile());
+}
+
 export async function listDiscoveredContentRefs(contentDir: string): Promise<ContentRef[]> {
   const refs: ContentRef[] = [];
 
@@ -948,7 +997,10 @@ export async function listDiscoveredContentRefs(contentDir: string): Promise<Con
           continue;
         }
 
-        refs.push(`${kind}:${entry.name}` as ContentRef);
+        const directory = join(absoluteDirectory, entry.name);
+        if (await directoryHasEntries(directory)) {
+          refs.push(`${kind}:${entry.name}` as ContentRef);
+        }
       }
     } catch (error) {
       const nodeError = error as NodeJS.ErrnoException;
@@ -964,11 +1016,16 @@ export async function listDiscoveredContentRefs(contentDir: string): Promise<Con
 export async function listDiscoveredSkillSlugs(contentDir: string): Promise<string[]> {
   const skillsDirectory = join(contentDir, CONTENT_KIND_TO_DIRECTORY.skill);
   const entries = await readdir(skillsDirectory, { withFileTypes: true });
+  const discoveredSlugs = await Promise.all(
+    entries
+      .filter((entry) => entry.isDirectory() && CONTENT_SLUG_REGEX.test(entry.name))
+      .map(async (entry) => {
+        const directory = join(skillsDirectory, entry.name);
+        return (await directoryHasEntries(directory)) ? entry.name : null;
+      }),
+  );
 
-  return entries
-    .filter((entry) => entry.isDirectory() && CONTENT_SLUG_REGEX.test(entry.name))
-    .map((entry) => entry.name)
-    .sort();
+  return discoveredSlugs.filter((slug): slug is string => slug !== null).sort();
 }
 
 export async function validateRootContent(directory: string): Promise<ValidatedRootContent> {

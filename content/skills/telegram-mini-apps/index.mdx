@@ -1,0 +1,27 @@
+# Telegram Mini Apps
+
+Telegram Mini Apps combine web UI constraints, Telegram platform behavior, and TON wallet flows in one surface. That makes them powerful, but it also means small integration mistakes can feel like wallet bugs or broken payments when the real issue is state coordination.
+
+## What This Skill Covers
+
+- deciding what should live in Telegram state versus app state
+- integrating wallet flows without breaking the mini app experience
+- handling launch parameters, re-entry, and deep links
+- designing around mobile-first interaction constraints
+
+## Working Model
+
+Start by separating three concerns: Telegram launch context, your app's internal workflow, and wallet session state. Those systems move at different times. If they collapse into one blob of client state, the mini app becomes hard to reason about and harder to recover after reopen or reconnect.
+
+Keep the app resumable. Users reopen mini apps from chat threads, forwarded links, and in-progress payment flows. The UI should be able to rebuild enough context to continue safely without assuming the wallet or Telegram shell still looks the same as the previous render.
+
+## Practical Guidance
+
+- design the first screen for a cold open on mobile
+- make wallet-dependent actions explicit rather than ambient
+- keep network status, wallet status, and Telegram status visibly distinct
+- prefer short, recoverable flows over long modal chains
+
+## Related Content
+
+Use this skill with `ton-connect` for wallet state, `messages` for on-chain action modeling, and `payments` when the mini app is part of checkout or transfer flows.
