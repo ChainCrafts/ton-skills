@@ -1,0 +1,4 @@
+packages:
+  - apps/web
+  - packages/content-engine
+  - packages/taxonomy

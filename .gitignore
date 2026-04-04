@@ -1,0 +1,7 @@
+node_modules
+.pnpm-store
+.turbo
+coverage
+dist
+data/generated/**
+!data/generated/.gitignore

@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": [
+    "apps/web/src/server.ts",
+    "packages/content-engine/src/**/*.ts",
+    "packages/taxonomy/src/**/*.ts",
+    "scripts/build-content.ts",
+    "tests/integration/content-manifest.test.ts",
+    "tests/integration/import-boundaries.test.ts"
+  ],
+  "exclude": ["**/dist/**", "data/generated/**", "node_modules"]
+}

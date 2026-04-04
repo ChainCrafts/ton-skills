@@ -1,0 +1,25 @@
+{
+  "name": "tonskills",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=18.19.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @tonskills/web dev",
+    "build": "pnpm build:content && turbo run build",
+    "test": "TMPDIR=/tmp node --conditions=development --import tsx --test tests/integration/content-manifest.test.ts tests/integration/import-boundaries.test.ts",
+    "lint": "biome check package.json pnpm-workspace.yaml turbo.json tsconfig.base.json tsconfig.json biome.json .gitignore apps/web/package.json apps/web/tsconfig.json apps/web/src/server.ts packages/content-engine/package.json packages/content-engine/tsconfig.json packages/content-engine/src/index.ts packages/taxonomy/package.json packages/taxonomy/tsconfig.json packages/taxonomy/src scripts/build-content.ts tests/integration/content-manifest.test.ts tests/integration/import-boundaries.test.ts docs/architecture/monorepo.md .github/workflows/ci.yml",
+    "typecheck": "tsc --project tsconfig.json --noEmit",
+    "build:content": "TMPDIR=/tmp node --conditions=development --import tsx scripts/build-content.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@types/node": "^20.17.24",
+    "tsx": "^4.19.3",
+    "turbo": "^2.0.14",
+    "typescript": "^5.6.3"
+  }
+}
