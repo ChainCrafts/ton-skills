@@ -12,6 +12,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         </Link>
         <nav className="site-nav" aria-label="Primary">
           <Link href="/">Home</Link>
+          <Link href="/search">Search</Link>
           <Link href="/skill">Skills</Link>
           <Link href="/glossary">Glossary</Link>
           <Link href="/templates">Templates</Link>

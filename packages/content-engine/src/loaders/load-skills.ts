@@ -70,7 +70,7 @@ export async function loadSkillBySlug(
   options: LoaderOptions = {},
 ): Promise<GeneratedSkill | null> {
   const context = await resolveLoaderContext(options);
-  const skills = await loadSkills({ ...options, repoPaths: context.repoPaths, ...context });
+  const skills = await loadSkills({ ...context, ...options });
   return skills.find((entry) => entry.slug === slug) ?? null;
 }
 
@@ -79,7 +79,7 @@ export async function readSkillSource(
   options: LoaderOptions = {},
 ): Promise<string | null> {
   const context = await resolveLoaderContext(options);
-  const skill = await loadSkillBySlug(slug, { ...options, repoPaths: context.repoPaths, ...context });
+  const skill = await loadSkillBySlug(slug, { ...context, ...options });
   if (!skill?.sourcePaths.skill) {
     return null;
   }

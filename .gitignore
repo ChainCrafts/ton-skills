@@ -5,3 +5,5 @@ coverage
 dist
 data/generated/**
 !data/generated/.gitignore
+data/search-index/**
+!data/search-index/.gitignore

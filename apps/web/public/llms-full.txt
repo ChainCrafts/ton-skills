@@ -1,0 +1,59 @@
+# TONSkills
+
+Human-readable skill pages and raw SKILL.md endpoints for TON builders and agents.
+
+Collections: skills, recipes, checklists, compare, glossary.
+
+## Discovery Routes
+- Home: https://tonskills.example/ - Human-readable skill pages and raw SKILL.md endpoints for TON builders and agents.
+- Search: https://tonskills.example/search - Static lexical search across skills, recipes, checklists, compare pages, and glossary entries.
+- Skills: https://tonskills.example/skill - Browse the authored TON skills and their raw SKILL.md endpoints.
+- Glossary: https://tonskills.example/glossary - TON terms referenced by the shipped skills.
+- Templates: https://tonskills.example/templates - Templates linked from the shipped skills.
+- Root SKILL.md: https://tonskills.example/SKILL.md - Root routing contract for TONSkills agents and routers.
+
+## Canonical Content Routes
+- Accept TON Payment: https://tonskills.example/recipes/accept-ton-payment - Turn a wallet-approved TON payment into a product flow that stays traceable through confirmation and fulfillment.
+- Account: https://tonskills.example/glossary/account - An account on TON is the chain-visible state for an address, including code, data, balance, and status.
+- API provider: https://tonskills.example/glossary/api-provider - An API provider is a TON data service that exposes chain and account information through higher-level endpoints with lower operational overhead.
+- APIs And RPCs: https://tonskills.example/skill/apis-rpcs - Choose TON data access paths that match the product question instead of blindly treating every query as generic RPC traffic.
+- BOC: https://tonskills.example/glossary/boc - BOC stands for Bag of Cells, the serialized container format used to move TON cell trees between tools and systems.
+- Build A TMA With TON Connect: https://tonskills.example/recipes/build-a-tma-with-ton-connect - Assemble a Telegram Mini App flow that can connect a wallet, survive re-entry, and keep Telegram and wallet state legible.
+- Cell: https://tonskills.example/glossary/cell - A cell is TON's basic data container, holding bits and references to other cells.
+- Debug A Failed Message: https://tonskills.example/recipes/debug-a-failed-message - Trace a TON message failure from product symptom to chain-visible evidence without collapsing into guesswork.
+- Explorers: https://tonskills.example/skill/explorers - Use explorer surfaces as verification and debugging tools without confusing them for your product's source of truth.
+- From Ethereum: https://tonskills.example/skill/from-ethereum - Translate EVM habits into TON-native mental models before they leak into product, wallet, and message design.
+- Internal Message: https://tonskills.example/glossary/internal-message - An internal message is a TON message sent between on-chain accounts rather than directly from an external signer.
+- Lite client: https://tonskills.example/glossary/lite-client - A lite client is a TON access path that talks closer to network truth and is often used when teams need stronger verification guarantees.
+- Lite Client Vs API Provider: https://tonskills.example/compare/lite-client-vs-api-provider - Compare lite clients and API providers as TON data access choices so teams can match trust, latency, and operational cost to the actual product question.
+- Message Flow Review: https://tonskills.example/checklists/message-flow-review - Review a TON message path for payload clarity, traceability, and debugging readiness before it reaches production.
+- Messages: https://tonskills.example/skill/messages - Model TON actions as messages with explicit intent, payload boundaries, and verification points.
+- Migrate From EVM Mental Models: https://tonskills.example/recipes/migrate-from-evm-mental-models - Rewrite an Ethereum-shaped implementation plan into TON-native concepts before the wrong assumptions reach code or UX.
+- Payment Flow Review: https://tonskills.example/checklists/payment-flow-review - Review a TON payment path for approval clarity, verification integrity, and fulfillment safety.
+- Payments: https://tonskills.example/skill/payments - Design TON payment flows that stay legible from wallet approval through on-chain confirmation and product-side fulfillment.
+- QA Release Review: https://tonskills.example/checklists/qa-release - Run a release-focused QA pass over TON workflows that depend on wallet approval, messages, and post-action verification.
+- Seqno: https://tonskills.example/glossary/seqno - Seqno is the wallet-side sequence counter used to order signed operations and prevent replay.
+- Ship: https://tonskills.example/skill/ship - Ship TON changes with review discipline, validation passes, and release-ready rollout notes.
+- StateInit: https://tonskills.example/glossary/stateinit - StateInit is the initial package of code and data used to create or derive a TON account state.
+- Telegram Mini Apps: https://tonskills.example/skill/telegram-mini-apps - Build TON flows inside Telegram without confusing wallet, app, and platform state.
+- TMA: https://tonskills.example/glossary/tma - TMA stands for Telegram Mini App, a web app surface that runs inside Telegram with Telegram-provided context and constraints.
+- TMA Launch Review: https://tonskills.example/checklists/tma-launch - Review a Telegram Mini App launch path for runtime clarity, wallet handoff safety, and mobile re-entry behavior.
+- TON Connect: https://tonskills.example/skill/ton-connect - Integrate wallet connection, signed actions, and session handling without drifting from real wallet behavior.
+- TON Connect Integration Review: https://tonskills.example/checklists/ton-connect-integration - Review a TON Connect implementation for session clarity, signing scope, and reconnect safety before release.
+- TON Connect Vs WalletConnect Mindset: https://tonskills.example/compare/ton-connect-vs-walletconnect-mindset - Compare TON Connect with a generic WalletConnect-style mindset so wallet integration decisions stay grounded in TON product reality.
+- TON Vs Ethereum: https://tonskills.example/compare/ton-vs-ethereum - Compare the default mental models behind TON and Ethereum so teams stop translating one chain directly into the other.
+- Verify Transaction Flow: https://tonskills.example/recipes/verify-transaction-flow - Design a repeatable TON verification path that ties product status to observable chain or infrastructure evidence.
+- Wallet V5: https://tonskills.example/glossary/wallet-v5 - Wallet V5 is TON's modern programmable wallet contract standard for signed user operations and extensions.
+- Wallets: https://tonskills.example/skill/wallets - Reason about TON wallet behavior, account state, and user-facing signing flows before building on top of them.
+
+## Raw Skill Endpoints
+- APIs And RPCs SKILL.md: https://tonskills.example/skill/apis-rpcs/SKILL.md - Raw SKILL.md endpoint for APIs And RPCs.
+- Explorers SKILL.md: https://tonskills.example/skill/explorers/SKILL.md - Raw SKILL.md endpoint for Explorers.
+- From Ethereum SKILL.md: https://tonskills.example/skill/from-ethereum/SKILL.md - Raw SKILL.md endpoint for From Ethereum.
+- Messages SKILL.md: https://tonskills.example/skill/messages/SKILL.md - Raw SKILL.md endpoint for Messages.
+- Payments SKILL.md: https://tonskills.example/skill/payments/SKILL.md - Raw SKILL.md endpoint for Payments.
+- Ship SKILL.md: https://tonskills.example/skill/ship/SKILL.md - Raw SKILL.md endpoint for Ship.
+- Telegram Mini Apps SKILL.md: https://tonskills.example/skill/telegram-mini-apps/SKILL.md - Raw SKILL.md endpoint for Telegram Mini Apps.
+- TON Connect SKILL.md: https://tonskills.example/skill/ton-connect/SKILL.md - Raw SKILL.md endpoint for TON Connect.
+- Wallets SKILL.md: https://tonskills.example/skill/wallets/SKILL.md - Raw SKILL.md endpoint for Wallets.
+

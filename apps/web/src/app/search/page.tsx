@@ -1,10 +1,33 @@
-import { PlaceholderPage } from "@/components/layout/placeholder-page";
+import type { Metadata } from "next";
 
-export default function SearchPage() {
+import { SearchPanel } from "@/components/search/search-panel";
+import { getSearchIndex } from "@/lib/search";
+
+export const metadata: Metadata = {
+  title: "Search | TONSkills",
+  description: "Static lexical search across TONSkills content.",
+};
+
+export default async function SearchPage({
+  searchParams,
+}: {
+  searchParams: { q?: string | string[] };
+}) {
+  const searchIndex = await getSearchIndex();
+  const initialQuery = typeof searchParams.q === "string" ? searchParams.q : "";
+
   return (
-    <PlaceholderPage
-      title="Search"
-      description="Search is explicitly out of scope for the skill-page phase."
-    />
+    <main className="page-stack">
+      <section className="hero">
+        <span className="eyebrow">Discovery</span>
+        <h1>Search the shipped TON corpus without a backend.</h1>
+        <p>
+          This page uses a prebuilt lexical index generated from skills, recipes, checklists,
+          compare pages, and glossary entries. Exact slug, title, tag, and alias matches are ranked
+          first.
+        </p>
+      </section>
+      <SearchPanel initialQuery={initialQuery} searchIndex={searchIndex} />
+    </main>
   );
 }

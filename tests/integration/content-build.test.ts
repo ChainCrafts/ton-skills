@@ -14,6 +14,7 @@ import {
   validateContent,
 } from "@tonskills/content-engine";
 import { SKILL_SLUGS } from "@tonskills/taxonomy";
+import { buildSearchArtifacts } from "../../scripts/build-search.js";
 
 const EXPECTED_GENERATED_FILES = [
   "data/generated/content-manifest.json",
@@ -26,6 +27,7 @@ const EXPECTED_GENERATED_FILES = [
   "data/generated/tag-index.json",
   "data/generated/glossary-index.json",
 ] as const;
+const SEARCH_INDEX_FILE = "data/search-index/site-index.json";
 
 async function readGeneratedFiles(repoPaths: RepoPaths): Promise<Record<string, string>> {
   return Object.fromEntries(
@@ -107,6 +109,19 @@ test("buildContentManifest remains compatible with the generated index pipeline"
 
   assert.equal(manifest.generatedFile, "data/generated/content-manifest.json");
   assert.deepEqual(manifest.generatedFiles, [...EXPECTED_GENERATED_FILES]);
+});
+
+test("buildSearchArtifacts writes a deterministic search index alongside generated content", async () => {
+  const repoPaths = getRepoPaths();
+  await buildGeneratedIndexes(repoPaths);
+  const firstBuild = await buildSearchArtifacts(repoPaths);
+  const firstOutput = await readFile(join(repoPaths.repoRoot, SEARCH_INDEX_FILE), "utf8");
+  const secondBuild = await buildSearchArtifacts(repoPaths);
+  const secondOutput = await readFile(join(repoPaths.repoRoot, SEARCH_INDEX_FILE), "utf8");
+
+  assert.ok(firstBuild.documents.length > 0);
+  assert.equal(firstOutput, secondOutput);
+  assert.deepEqual(firstBuild, secondBuild);
 });
 
 test("validateContent validates the current repo without writing output directly", async () => {

@@ -1,0 +1,59 @@
+# TONSkills
+
+Human-readable skill pages and raw SKILL.md endpoints for TON builders and agents.
+
+Collections: skills, recipes, checklists, compare, glossary.
+
+## Discovery Routes
+- Home: https://tonskills.example/
+- Search: https://tonskills.example/search
+- Skills: https://tonskills.example/skill
+- Glossary: https://tonskills.example/glossary
+- Templates: https://tonskills.example/templates
+- Root SKILL.md: https://tonskills.example/SKILL.md
+
+## Canonical Content Routes
+- Accept TON Payment: https://tonskills.example/recipes/accept-ton-payment
+- Account: https://tonskills.example/glossary/account
+- API provider: https://tonskills.example/glossary/api-provider
+- APIs And RPCs: https://tonskills.example/skill/apis-rpcs
+- BOC: https://tonskills.example/glossary/boc
+- Build A TMA With TON Connect: https://tonskills.example/recipes/build-a-tma-with-ton-connect
+- Cell: https://tonskills.example/glossary/cell
+- Debug A Failed Message: https://tonskills.example/recipes/debug-a-failed-message
+- Explorers: https://tonskills.example/skill/explorers
+- From Ethereum: https://tonskills.example/skill/from-ethereum
+- Internal Message: https://tonskills.example/glossary/internal-message
+- Lite client: https://tonskills.example/glossary/lite-client
+- Lite Client Vs API Provider: https://tonskills.example/compare/lite-client-vs-api-provider
+- Message Flow Review: https://tonskills.example/checklists/message-flow-review
+- Messages: https://tonskills.example/skill/messages
+- Migrate From EVM Mental Models: https://tonskills.example/recipes/migrate-from-evm-mental-models
+- Payment Flow Review: https://tonskills.example/checklists/payment-flow-review
+- Payments: https://tonskills.example/skill/payments
+- QA Release Review: https://tonskills.example/checklists/qa-release
+- Seqno: https://tonskills.example/glossary/seqno
+- Ship: https://tonskills.example/skill/ship
+- StateInit: https://tonskills.example/glossary/stateinit
+- Telegram Mini Apps: https://tonskills.example/skill/telegram-mini-apps
+- TMA: https://tonskills.example/glossary/tma
+- TMA Launch Review: https://tonskills.example/checklists/tma-launch
+- TON Connect: https://tonskills.example/skill/ton-connect
+- TON Connect Integration Review: https://tonskills.example/checklists/ton-connect-integration
+- TON Connect Vs WalletConnect Mindset: https://tonskills.example/compare/ton-connect-vs-walletconnect-mindset
+- TON Vs Ethereum: https://tonskills.example/compare/ton-vs-ethereum
+- Verify Transaction Flow: https://tonskills.example/recipes/verify-transaction-flow
+- Wallet V5: https://tonskills.example/glossary/wallet-v5
+- Wallets: https://tonskills.example/skill/wallets
+
+## Raw Skill Endpoints
+- APIs And RPCs SKILL.md: https://tonskills.example/skill/apis-rpcs/SKILL.md
+- Explorers SKILL.md: https://tonskills.example/skill/explorers/SKILL.md
+- From Ethereum SKILL.md: https://tonskills.example/skill/from-ethereum/SKILL.md
+- Messages SKILL.md: https://tonskills.example/skill/messages/SKILL.md
+- Payments SKILL.md: https://tonskills.example/skill/payments/SKILL.md
+- Ship SKILL.md: https://tonskills.example/skill/ship/SKILL.md
+- Telegram Mini Apps SKILL.md: https://tonskills.example/skill/telegram-mini-apps/SKILL.md
+- TON Connect SKILL.md: https://tonskills.example/skill/ton-connect/SKILL.md
+- Wallets SKILL.md: https://tonskills.example/skill/wallets/SKILL.md
+

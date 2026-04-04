@@ -3,16 +3,13 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "@/*": [
-        "./src/*"
-      ]
+      "@tonskills/content-engine": ["../../packages/content-engine/src/index.ts"],
+      "@tonskills/search": ["../../packages/search/src/index.ts"],
+      "@tonskills/taxonomy": ["../../packages/taxonomy/src/index.ts"],
+      "@/*": ["./src/*"]
     },
     "jsx": "preserve",
-    "lib": [
-      "DOM",
-      "DOM.Iterable",
-      "ES2022"
-    ],
+    "lib": ["DOM", "DOM.Iterable", "ES2022"],
     "allowJs": false,
     "module": "ESNext",
     "moduleResolution": "Bundler",
@@ -26,13 +23,6 @@
     "tsBuildInfoFile": ".next/tsconfig.tsbuildinfo",
     "esModuleInterop": true
   },
-  "include": [
-    "next-env.d.ts",
-    "src/**/*.ts",
-    "src/**/*.tsx",
-    ".next/types/**/*.ts"
-  ],
-  "exclude": [
-    "node_modules"
-  ]
+  "include": ["next-env.d.ts", "src/**/*.ts", "src/**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules"]
 }

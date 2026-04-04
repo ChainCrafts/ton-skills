@@ -29,6 +29,9 @@ export default async function HomePage() {
           compare pages, and the glossary terms those pages rely on.
         </p>
         <div className="hero-actions">
+          <Link className="button-link" href="/search">
+            Search content
+          </Link>
           <Link className="button-link" href="/skill">
             Browse skill pages
           </Link>

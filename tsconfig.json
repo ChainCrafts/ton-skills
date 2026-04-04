@@ -6,8 +6,13 @@
   "include": [
     "apps/web/src/server.ts",
     "packages/content-engine/src/**/*.ts",
+    "packages/search/src/**/*.ts",
     "packages/taxonomy/src/**/*.ts",
     "scripts/build-content.ts",
+    "scripts/build-llms.ts",
+    "scripts/build-search.ts",
+    "scripts/build-sitemap.ts",
+    "scripts/lib/**/*.ts",
     "tests/content/**/*.ts",
     "tests/integration/**/*.ts"
   ],
