@@ -2,7 +2,9 @@ import { mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises";
 import { basename, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { CONTENT_TAGS, CORE_SKILLS, DIFFICULTY_LEVELS } from "@tonskills/taxonomy";
+import { CONTENT_TAGS, DIFFICULTY_LEVELS, SKILL_SLUGS } from "@tonskills/taxonomy";
+
+import { SCOPED_CONTENT_DIRECTORIES } from "./schema/content-schema.js";
 
 export const CONTENT_SOURCE_DIR = "content";
 export const GENERATED_DATA_DIR = "data/generated";
@@ -68,21 +70,22 @@ async function countSupportedFiles(directory: string): Promise<number> {
 }
 
 async function listCollections(contentDir: string): Promise<CollectionSummary[]> {
-  const entries = await readdir(contentDir, { withFileTypes: true });
   const collections = await Promise.all(
-    entries
-      .filter((entry) => entry.isDirectory())
-      .sort((left, right) => left.name.localeCompare(right.name))
-      .map(async (entry) => {
-        const absolutePath = join(contentDir, entry.name);
-        const fileCount = await countSupportedFiles(absolutePath);
+    SCOPED_CONTENT_DIRECTORIES.map(async (directoryName) => {
+      const absolutePath = join(contentDir, directoryName);
+      const directoryStat = await stat(absolutePath);
+      const fileCount = await countSupportedFiles(absolutePath);
 
-        return {
-          name: entry.name,
-          directory: relative(resolve(contentDir, ".."), absolutePath).replaceAll("\\", "/"),
-          fileCount,
-        };
-      }),
+      if (!directoryStat.isDirectory()) {
+        throw new Error(`Expected ${absolutePath} to exist and be a directory.`);
+      }
+
+      return {
+        name: directoryName,
+        directory: relative(resolve(contentDir, ".."), absolutePath).replaceAll("\\", "/"),
+        fileCount,
+      };
+    }),
   );
 
   return collections;
@@ -103,7 +106,7 @@ export async function buildContentManifest(): Promise<ContentManifest> {
     generatedFile: relative(repoPaths.repoRoot, repoPaths.manifestPath).replaceAll("\\", "/"),
     collections: await listCollections(repoPaths.contentDir),
     taxonomy: {
-      skills: CORE_SKILLS.length,
+      skills: SKILL_SLUGS.length,
       tags: CONTENT_TAGS.length,
       difficulties: DIFFICULTY_LEVELS.length,
     },
@@ -134,3 +137,5 @@ export async function ensureContentManifest(): Promise<ContentManifest> {
   const manifest = await readContentManifest();
   return manifest ?? buildContentManifest();
 }
+
+export * from "./schema/content-schema.js";

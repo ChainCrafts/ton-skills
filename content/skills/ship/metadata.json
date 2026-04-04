@@ -1,0 +1,14 @@
+{
+  "kind": "skill",
+  "title": "Ship",
+  "summary": "Ship TON changes with review discipline, validation passes, and release-ready rollout notes.",
+  "audiences": ["builders", "product-engineers"],
+  "difficulty": "practical",
+  "tags": ["qa", "tooling"],
+  "prerequisites": ["testing", "qa"],
+  "related": [
+    "checklist:pre-deploy",
+    "checklist:qa-release",
+    "recipe:verify-transaction-flow"
+  ]
+}

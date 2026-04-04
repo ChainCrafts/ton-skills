@@ -8,8 +8,8 @@
     "packages/content-engine/src/**/*.ts",
     "packages/taxonomy/src/**/*.ts",
     "scripts/build-content.ts",
-    "tests/integration/content-manifest.test.ts",
-    "tests/integration/import-boundaries.test.ts"
+    "tests/content/**/*.ts",
+    "tests/integration/**/*.ts"
   ],
   "exclude": ["**/dist/**", "data/generated/**", "node_modules"]
 }

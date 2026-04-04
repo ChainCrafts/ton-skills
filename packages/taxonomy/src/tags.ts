@@ -12,3 +12,7 @@ export const CONTENT_TAGS = [
 ] as const;
 
 export type ContentTag = (typeof CONTENT_TAGS)[number];
+
+if (new Set(CONTENT_TAGS).size !== CONTENT_TAGS.length) {
+  throw new Error("CONTENT_TAGS must not contain duplicates.");
+}

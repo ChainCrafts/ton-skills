@@ -1,7 +1,13 @@
 import { createServer } from "node:http";
 
 import { ensureContentManifest, getRepoPaths } from "@tonskills/content-engine";
-import { AUDIENCES, CONTENT_TAGS, CORE_SKILLS, DIFFICULTY_LEVELS } from "@tonskills/taxonomy";
+import {
+  AUDIENCES,
+  CONTENT_TAGS,
+  CORE_SKILLS,
+  DIFFICULTY_LEVELS,
+  SKILL_SLUGS,
+} from "@tonskills/taxonomy";
 
 const host = process.env.HOST ?? "127.0.0.1";
 const port = Number.parseInt(process.env.PORT ?? "3000", 10);
@@ -89,7 +95,8 @@ function renderHome() {
     <h2>Taxonomy snapshot</h2>
     <ul>
       <li><code>audiences</code>: ${AUDIENCES.length}</li>
-      <li><code>skills</code>: ${CORE_SKILLS.length}</li>
+      <li><code>skills</code>: ${SKILL_SLUGS.length}</li>
+      <li><code>coreSkills</code>: ${CORE_SKILLS.length}</li>
       <li><code>tags</code>: ${CONTENT_TAGS.length}</li>
       <li><code>difficulties</code>: ${DIFFICULTY_LEVELS.length}</li>
     </ul>
