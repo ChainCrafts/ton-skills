@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 
 import { MarkdownProse } from "@/components/mdx/markdown-prose";
 import {
+  filterSkillsBySlugs,
   formatTemplateLabel,
   getRelatedLinks,
   getRelatedSectionTitle,
@@ -55,7 +56,7 @@ export default async function SkillDetailPage({ params }: { params: { slug: stri
 
   const relatedLinks = await getRelatedLinks(skill.related);
   const groupedRelatedLinks = groupByKind(relatedLinks);
-  const prerequisiteSkills = skills.filter((candidate) => skill.prerequisites.includes(candidate.slug));
+  const prerequisiteSkills = filterSkillsBySlugs(skills, skill.prerequisites);
 
   return (
     <main className="page-stack">

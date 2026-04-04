@@ -1,0 +1,16 @@
+# Smart Contract Review
+
+Before deploying your smart contracts to the main network, ensure they abide by safety and network stability guarantees.
+
+## Security and Logical Verification
+
+- [ ] **Bounce Handling**: Are all unknown or error messages bounded and handled properly without draining contract balance?
+- [ ] **Replay Protection**: Are the state transitions resilient to duplicated messages (when applicable)?
+- [ ] **Gas Limits**: Can any flow fail due to hitting gas/compute limits (e.g. iterating over unbounded dictionaries)?
+
+## Storage and Lifecycle
+
+- [ ] **Data Organization**: Are dictionaries used effectively for unbounded content rather than nested cells?
+- [ ] **Storage Fees**: Is `reserve` balance considered and is the contract capable of covering ongoing rent over time?
+
+Refer to the [Smart Contracts](/skills/contracts) skill guide for details on message-passing edge cases.

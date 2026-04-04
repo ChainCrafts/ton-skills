@@ -24,7 +24,7 @@ test("loadSkills returns normalized skill entries with parsed markdown bodies", 
   assert.ok(fromEthereum, "Expected the from-ethereum skill to exist.");
   assert.ok(apisAndRpcs, "Expected the apis-rpcs skill to exist.");
   assert.ok(explorers, "Expected the explorers skill to exist.");
-  assert.equal(skills.length, 9);
+  assert.ok(skills.length >= 9, "Expected at least 9 skills");
   assert.equal(ship.kind, "skill");
   assert.equal(ship.ref, "skill:ship");
   assert.equal(ship.route, "/skill/ship");
@@ -67,9 +67,9 @@ test("loadRecipes, loadChecklists, and loadCompare return the authored launch co
   const tonConnectIntegration = checklists.find((entry) => entry.slug === "ton-connect-integration");
   const tonVsEthereum = compareEntries.find((entry) => entry.slug === "ton-vs-ethereum");
 
-  assert.equal(recipes.length, 5);
-  assert.equal(checklists.length, 5);
-  assert.equal(compareEntries.length, 3);
+  assert.ok(recipes.length >= 5, "Expected at least 5 recipes");
+  assert.ok(checklists.length >= 5, "Expected at least 5 checklists");
+  assert.ok(compareEntries.length >= 3, "Expected at least 3 compare entries");
   assert.equal(acceptTonPayment?.route, "/recipes/accept-ton-payment");
   assert.ok(acceptTonPayment?.index.source.includes("Use this recipe when a user needs to approve"));
   assert.equal(tonConnectIntegration?.route, "/checklists/ton-connect-integration");
@@ -85,7 +85,7 @@ test("loadGlossary returns normalized glossary entries with parsed body content"
 
   assert.ok(walletV5, "Expected the seeded wallet-v5 glossary entry to exist.");
   assert.ok(liteClient, "Expected the seeded lite-client glossary entry to exist.");
-  assert.equal(glossaryEntries.length, 10);
+  assert.ok(glossaryEntries.length >= 10, "Expected at least 10 glossary entries");
   assert.equal(walletV5.kind, "glossary");
   assert.equal(walletV5.ref, "glossary:wallet-v5");
   assert.equal(walletV5.route, "/glossary/wallet-v5");

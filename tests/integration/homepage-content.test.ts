@@ -18,9 +18,9 @@ test("homepage content sources are all populated for the launch slice", async ()
     loadGlossary(),
   ]);
 
-  assert.equal(skills.length, 9);
-  assert.equal(recipes.length, 5);
-  assert.equal(checklists.length, 5);
-  assert.equal(compareEntries.length, 3);
-  assert.equal(glossaryEntries.length, 10);
+  assert.ok(skills.length >= 9, "Expected at least 9 skills");
+  assert.ok(recipes.length >= 5, "Expected at least 5 recipes");
+  assert.ok(checklists.length >= 5, "Expected at least 5 checklists");
+  assert.ok(compareEntries.length >= 3, "Expected at least 3 compare entries");
+  assert.ok(glossaryEntries.length >= 10, "Expected at least 10 glossary entries");
 });

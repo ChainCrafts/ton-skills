@@ -1,0 +1,18 @@
+# Security Review
+
+Blockchain workflows expose developers to a different threat model compared to traditional web applications. Use this checklist to verify that your contracts, frontends, and integrations are secure.
+
+## Frontend Security
+
+- [ ] **State Authority**: Does the server or indexing engine independently verify on-chain events instead of trusting the client?
+- [ ] **Transaction Legibility**: Are TON Connect transaction bodies explicit, allowing the user to correctly evaluate what they are signing?
+- [ ] **Session Restoration**: Are session tokens safely managed during connect/reconnect logic without leaking active states to untrusted third-party analytics?
+
+## Smart Contract Security
+
+- [ ] **Access Control**: Do admin functions correctly authenticate sender addresses?
+- [ ] **Message Replay**: Is the contract protected against duplicate message replay (in out-of-order bounds)?
+- [ ] **Gas Limits**: Are arbitrary iteration boundaries set appropriately to avoid `out of gas` traps that freeze contract states?
+- [ ] **Bounce Logic**: Will the contract handle returned value safely if the target contract throws an error?
+
+Refer to the smart contracts guides for more technical nuances.

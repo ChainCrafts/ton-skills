@@ -1,0 +1,14 @@
+{
+  "kind": "recipe",
+  "title": "Deploy Your First Contract",
+  "summary": "Deploy a minimalistic smart contract to the TON blockchain using typescript.",
+  "audiences": ["builders"],
+  "difficulty": "practical",
+  "tags": ["contracts", "tooling"],
+  "prerequisites": ["contracts"],
+  "related": [
+    "skill:contracts",
+    "checklist:smart-contract-review"
+  ],
+  "skills": ["contracts"]
+}

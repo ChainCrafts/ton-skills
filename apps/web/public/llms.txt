@@ -13,6 +13,7 @@ Collections: skills, recipes, checklists, compare, glossary.
 - Root SKILL.md: https://tonskills.example/SKILL.md
 
 ## Canonical Content Routes
+- Accept Jetton Payments: https://tonskills.example/recipes/accept-jetton-payment
 - Accept TON Payment: https://tonskills.example/recipes/accept-ton-payment
 - Account: https://tonskills.example/glossary/account
 - API provider: https://tonskills.example/glossary/api-provider
@@ -21,6 +22,7 @@ Collections: skills, recipes, checklists, compare, glossary.
 - Build A TMA With TON Connect: https://tonskills.example/recipes/build-a-tma-with-ton-connect
 - Cell: https://tonskills.example/glossary/cell
 - Debug A Failed Message: https://tonskills.example/recipes/debug-a-failed-message
+- Deploy Your First Contract: https://tonskills.example/recipes/deploy-first-contract
 - Explorers: https://tonskills.example/skill/explorers
 - From Ethereum: https://tonskills.example/skill/from-ethereum
 - Internal Message: https://tonskills.example/glossary/internal-message
@@ -32,8 +34,11 @@ Collections: skills, recipes, checklists, compare, glossary.
 - Payment Flow Review: https://tonskills.example/checklists/payment-flow-review
 - Payments: https://tonskills.example/skill/payments
 - QA Release Review: https://tonskills.example/checklists/qa-release
+- Security Review: https://tonskills.example/checklists/security-review
 - Seqno: https://tonskills.example/glossary/seqno
 - Ship: https://tonskills.example/skill/ship
+- Smart Contract Review: https://tonskills.example/checklists/smart-contract-review
+- Smart Contracts: https://tonskills.example/skill/contracts
 - StateInit: https://tonskills.example/glossary/stateinit
 - Telegram Mini Apps: https://tonskills.example/skill/telegram-mini-apps
 - TMA: https://tonskills.example/glossary/tma
@@ -53,6 +58,7 @@ Collections: skills, recipes, checklists, compare, glossary.
 - Messages SKILL.md: https://tonskills.example/skill/messages/SKILL.md
 - Payments SKILL.md: https://tonskills.example/skill/payments/SKILL.md
 - Ship SKILL.md: https://tonskills.example/skill/ship/SKILL.md
+- Smart Contracts SKILL.md: https://tonskills.example/skill/contracts/SKILL.md
 - Telegram Mini Apps SKILL.md: https://tonskills.example/skill/telegram-mini-apps/SKILL.md
 - TON Connect SKILL.md: https://tonskills.example/skill/ton-connect/SKILL.md
 - Wallets SKILL.md: https://tonskills.example/skill/wallets/SKILL.md

@@ -13,6 +13,7 @@ Collections: skills, recipes, checklists, compare, glossary.
 - Root SKILL.md: https://tonskills.example/SKILL.md - Root routing contract for TONSkills agents and routers.
 
 ## Canonical Content Routes
+- Accept Jetton Payments: https://tonskills.example/recipes/accept-jetton-payment - Implement a seamless payment flow to receive custom Jettons within your app.
 - Accept TON Payment: https://tonskills.example/recipes/accept-ton-payment - Turn a wallet-approved TON payment into a product flow that stays traceable through confirmation and fulfillment.
 - Account: https://tonskills.example/glossary/account - An account on TON is the chain-visible state for an address, including code, data, balance, and status.
 - API provider: https://tonskills.example/glossary/api-provider - An API provider is a TON data service that exposes chain and account information through higher-level endpoints with lower operational overhead.
@@ -21,6 +22,7 @@ Collections: skills, recipes, checklists, compare, glossary.
 - Build A TMA With TON Connect: https://tonskills.example/recipes/build-a-tma-with-ton-connect - Assemble a Telegram Mini App flow that can connect a wallet, survive re-entry, and keep Telegram and wallet state legible.
 - Cell: https://tonskills.example/glossary/cell - A cell is TON's basic data container, holding bits and references to other cells.
 - Debug A Failed Message: https://tonskills.example/recipes/debug-a-failed-message - Trace a TON message failure from product symptom to chain-visible evidence without collapsing into guesswork.
+- Deploy Your First Contract: https://tonskills.example/recipes/deploy-first-contract - Deploy a minimalistic smart contract to the TON blockchain using typescript.
 - Explorers: https://tonskills.example/skill/explorers - Use explorer surfaces as verification and debugging tools without confusing them for your product's source of truth.
 - From Ethereum: https://tonskills.example/skill/from-ethereum - Translate EVM habits into TON-native mental models before they leak into product, wallet, and message design.
 - Internal Message: https://tonskills.example/glossary/internal-message - An internal message is a TON message sent between on-chain accounts rather than directly from an external signer.
@@ -32,8 +34,11 @@ Collections: skills, recipes, checklists, compare, glossary.
 - Payment Flow Review: https://tonskills.example/checklists/payment-flow-review - Review a TON payment path for approval clarity, verification integrity, and fulfillment safety.
 - Payments: https://tonskills.example/skill/payments - Design TON payment flows that stay legible from wallet approval through on-chain confirmation and product-side fulfillment.
 - QA Release Review: https://tonskills.example/checklists/qa-release - Run a release-focused QA pass over TON workflows that depend on wallet approval, messages, and post-action verification.
+- Security Review: https://tonskills.example/checklists/security-review - Review vital security implications before exposing flows or contracts to users.
 - Seqno: https://tonskills.example/glossary/seqno - Seqno is the wallet-side sequence counter used to order signed operations and prevent replay.
 - Ship: https://tonskills.example/skill/ship - Ship TON changes with review discipline, validation passes, and release-ready rollout notes.
+- Smart Contract Review: https://tonskills.example/checklists/smart-contract-review - Critical items to verify before deploying a smart contract to the live network.
+- Smart Contracts: https://tonskills.example/skill/contracts - Understand, design, and interact with the actor-model smart contracts native to TON.
 - StateInit: https://tonskills.example/glossary/stateinit - StateInit is the initial package of code and data used to create or derive a TON account state.
 - Telegram Mini Apps: https://tonskills.example/skill/telegram-mini-apps - Build TON flows inside Telegram without confusing wallet, app, and platform state.
 - TMA: https://tonskills.example/glossary/tma - TMA stands for Telegram Mini App, a web app surface that runs inside Telegram with Telegram-provided context and constraints.
@@ -53,6 +58,7 @@ Collections: skills, recipes, checklists, compare, glossary.
 - Messages SKILL.md: https://tonskills.example/skill/messages/SKILL.md - Raw SKILL.md endpoint for Messages.
 - Payments SKILL.md: https://tonskills.example/skill/payments/SKILL.md - Raw SKILL.md endpoint for Payments.
 - Ship SKILL.md: https://tonskills.example/skill/ship/SKILL.md - Raw SKILL.md endpoint for Ship.
+- Smart Contracts SKILL.md: https://tonskills.example/skill/contracts/SKILL.md - Raw SKILL.md endpoint for Smart Contracts.
 - Telegram Mini Apps SKILL.md: https://tonskills.example/skill/telegram-mini-apps/SKILL.md - Raw SKILL.md endpoint for Telegram Mini Apps.
 - TON Connect SKILL.md: https://tonskills.example/skill/ton-connect/SKILL.md - Raw SKILL.md endpoint for TON Connect.
 - Wallets SKILL.md: https://tonskills.example/skill/wallets/SKILL.md - Raw SKILL.md endpoint for Wallets.

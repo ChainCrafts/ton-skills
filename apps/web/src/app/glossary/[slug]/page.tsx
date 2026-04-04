@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 
 import { MarkdownProse } from "@/components/mdx/markdown-prose";
 import {
+  filterSkillsBySlugs,
   getGlossaryEntries,
   getGlossaryEntry,
   getRelatedLinks,
@@ -26,9 +27,15 @@ export async function generateMetadata({
   params: { slug: string };
 }): Promise<Metadata> {
   const entry = await getGlossaryEntry(params.slug);
+  if (!entry) {
+    return {
+      title: "Glossary entry not found | TONSkills",
+    };
+  }
+
   return {
-    title: entry ? `${entry.term} | TONSkills` : "Glossary entry not found | TONSkills",
-    description: entry?.summary,
+    title: `${entry.term} | TONSkills`,
+    description: entry.summary,
   };
 }
 
@@ -48,7 +55,7 @@ export default async function GlossaryDetailPage({ params }: { params: { slug: s
     },
     {},
   );
-  const supportingSkills = skills.filter((skill) => entry.skills.includes(skill.slug));
+  const supportingSkills = filterSkillsBySlugs(skills, entry.skills);
 
   return (
     <main className="page-stack">

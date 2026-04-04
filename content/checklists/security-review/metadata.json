@@ -1,0 +1,14 @@
+{
+  "kind": "checklist",
+  "title": "Security Review",
+  "summary": "Review vital security implications before exposing flows or contracts to users.",
+  "audiences": ["builders", "protocol-teams"],
+  "difficulty": "advanced",
+  "tags": ["security", "contracts"],
+  "prerequisites": [],
+  "related": [
+    "skill:contracts",
+    "recipe:accept-jetton-payment"
+  ],
+  "skills": ["contracts", "payments"]
+}

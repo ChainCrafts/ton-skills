@@ -4,6 +4,8 @@
   <url><loc>https://tonskills.example/checklists/message-flow-review</loc></url>
   <url><loc>https://tonskills.example/checklists/payment-flow-review</loc></url>
   <url><loc>https://tonskills.example/checklists/qa-release</loc></url>
+  <url><loc>https://tonskills.example/checklists/security-review</loc></url>
+  <url><loc>https://tonskills.example/checklists/smart-contract-review</loc></url>
   <url><loc>https://tonskills.example/checklists/tma-launch</loc></url>
   <url><loc>https://tonskills.example/checklists/ton-connect-integration</loc></url>
   <url><loc>https://tonskills.example/compare/lite-client-vs-api-provider</loc></url>
@@ -20,9 +22,11 @@
   <url><loc>https://tonskills.example/glossary/stateinit</loc></url>
   <url><loc>https://tonskills.example/glossary/tma</loc></url>
   <url><loc>https://tonskills.example/glossary/wallet-v5</loc></url>
+  <url><loc>https://tonskills.example/recipes/accept-jetton-payment</loc></url>
   <url><loc>https://tonskills.example/recipes/accept-ton-payment</loc></url>
   <url><loc>https://tonskills.example/recipes/build-a-tma-with-ton-connect</loc></url>
   <url><loc>https://tonskills.example/recipes/debug-a-failed-message</loc></url>
+  <url><loc>https://tonskills.example/recipes/deploy-first-contract</loc></url>
   <url><loc>https://tonskills.example/recipes/migrate-from-evm-mental-models</loc></url>
   <url><loc>https://tonskills.example/recipes/verify-transaction-flow</loc></url>
   <url><loc>https://tonskills.example/search</loc></url>
@@ -30,6 +34,8 @@
   <url><loc>https://tonskills.example/SKILL.md</loc></url>
   <url><loc>https://tonskills.example/skill/apis-rpcs</loc></url>
   <url><loc>https://tonskills.example/skill/apis-rpcs/SKILL.md</loc></url>
+  <url><loc>https://tonskills.example/skill/contracts</loc></url>
+  <url><loc>https://tonskills.example/skill/contracts/SKILL.md</loc></url>
   <url><loc>https://tonskills.example/skill/explorers</loc></url>
   <url><loc>https://tonskills.example/skill/explorers/SKILL.md</loc></url>
   <url><loc>https://tonskills.example/skill/from-ethereum</loc></url>

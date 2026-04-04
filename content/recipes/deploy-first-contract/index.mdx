@@ -1,0 +1,17 @@
+# Deploy Your First Contract
+
+Deploying a smart contract on TON is just sending a specific internal message with an attached `StateInit`.
+
+## Implementation
+
+To deploy a contract, you first define the initial code and data. A widely used flow is via `@ton/core` or `Blueprint`:
+
+1. Compile the Func or Tact code to a `.BOC` (Bag of Cells).
+2. Calculate the contract's address:
+   This requires generating the `StateInit` containing the `code` and the initial `data` structure of your contract.
+   
+3. Send a message with the `StateInit` attached.
+
+Once the blockchain receives this message, it deploys the contract to the deterministic address. Make sure the sending wallet has sufficient balance to cover the network deployment fees.
+
+Follow the [Smart Contract Review Checklist](/checklists/smart-contract-review) to ensure safety.

@@ -1,0 +1,18 @@
+# Smart Contracts
+
+Smart contracts on TON are based on the Actor Model. Unlike synchronous EVM calls, everything is asynchronous. Every message is handled one at a time, and a contract must send a message to another contract to request data or invoke state changes.
+
+## What This Skill Covers
+
+- Actor model basics and message-passing principles.
+- Contract deployment and state init derivation.
+- Handling arbitrary data securely inside a contract.
+- Managing code storage costs properly.
+
+## Working Model
+
+In TON, you interact with contracts by sending messages containing typed payloads rather than directly invoking a method.
+
+Contract deployment requires a `StateInit`, consisting of `code` and `data`. The contract address is deterministically computed from the hashed `StateInit`. If you send a message with `StateInit` to its computed address, it gets deployed during the initial transaction footprint.
+
+Use checklists like the [Smart Contract Review Checklist](/checklists/smart-contract-review) before pushing to mainnet, and follow recipes like [Deploy Your First Contract](/recipes/deploy-first-contract) to get started on the testnet.

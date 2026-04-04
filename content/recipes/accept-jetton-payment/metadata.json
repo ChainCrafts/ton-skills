@@ -1,0 +1,14 @@
+{
+  "kind": "recipe",
+  "title": "Accept Jetton Payments",
+  "summary": "Implement a seamless payment flow to receive custom Jettons within your app.",
+  "audiences": ["builders", "product-engineers"],
+  "difficulty": "practical",
+  "tags": ["frontend", "contracts"],
+  "prerequisites": ["payments", "ton-connect"],
+  "related": [
+    "skill:payments",
+    "checklist:security-review"
+  ],
+  "skills": ["payments"]
+}

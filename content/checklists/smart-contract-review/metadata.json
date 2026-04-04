@@ -1,0 +1,14 @@
+{
+  "kind": "checklist",
+  "title": "Smart Contract Review",
+  "summary": "Critical items to verify before deploying a smart contract to the live network.",
+  "audiences": ["protocol-teams", "technical-reviewers"],
+  "difficulty": "advanced",
+  "tags": ["contracts", "security"],
+  "prerequisites": ["contracts"],
+  "related": [
+    "skill:contracts",
+    "recipe:deploy-first-contract"
+  ],
+  "skills": ["contracts"]
+}

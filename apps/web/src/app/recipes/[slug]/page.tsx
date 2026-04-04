@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 
 import { MarkdownProse } from "@/components/mdx/markdown-prose";
 import {
+  filterSkillsBySlugs,
   getRecipe,
   getRecipes,
   getRelatedLinks,
@@ -35,9 +36,15 @@ export async function generateMetadata({
   params: { slug: string };
 }): Promise<Metadata> {
   const recipe = await getRecipe(params.slug);
+  if (!recipe) {
+    return {
+      title: "Recipe not found | TONSkills",
+    };
+  }
+
   return {
-    title: recipe ? `${recipe.title} | TONSkills` : "Recipe not found | TONSkills",
-    description: recipe?.summary,
+    title: `${recipe.title} | TONSkills`,
+    description: recipe.summary,
   };
 }
 
@@ -49,8 +56,8 @@ export default async function RecipeDetailPage({ params }: { params: { slug: str
 
   const relatedLinks = await getRelatedLinks(recipe.related);
   const groupedRelatedLinks = groupByKind(relatedLinks);
-  const supportingSkills = skills.filter((skill) => recipe.skills.includes(skill.slug));
-  const prerequisiteSkills = skills.filter((skill) => recipe.prerequisites.includes(skill.slug));
+  const supportingSkills = filterSkillsBySlugs(skills, recipe.skills);
+  const prerequisiteSkills = filterSkillsBySlugs(skills, recipe.prerequisites);
 
   return (
     <main className="page-stack">

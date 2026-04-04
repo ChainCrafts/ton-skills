@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 
 import { MarkdownProse } from "@/components/mdx/markdown-prose";
 import {
+  filterSkillsBySlugs,
   getCompareEntries,
   getCompareEntry,
   getRelatedLinks,
@@ -35,9 +36,15 @@ export async function generateMetadata({
   params: { slug: string };
 }): Promise<Metadata> {
   const entry = await getCompareEntry(params.slug);
+  if (!entry) {
+    return {
+      title: "Comparison not found | TONSkills",
+    };
+  }
+
   return {
-    title: entry ? `${entry.title} | TONSkills` : "Comparison not found | TONSkills",
-    description: entry?.summary,
+    title: `${entry.title} | TONSkills`,
+    description: entry.summary,
   };
 }
 
@@ -49,8 +56,8 @@ export default async function CompareDetailPage({ params }: { params: { slug: st
 
   const relatedLinks = await getRelatedLinks(entry.related);
   const groupedRelatedLinks = groupByKind(relatedLinks);
-  const supportingSkills = skills.filter((skill) => entry.skills.includes(skill.slug));
-  const prerequisiteSkills = skills.filter((skill) => entry.prerequisites.includes(skill.slug));
+  const supportingSkills = filterSkillsBySlugs(skills, entry.skills);
+  const prerequisiteSkills = filterSkillsBySlugs(skills, entry.prerequisites);
 
   return (
     <main className="page-stack">

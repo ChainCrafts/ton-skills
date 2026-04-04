@@ -1,0 +1,16 @@
+# Accept Jetton Payments
+
+Accepting custom tokens (Jettons) natively involves creating a transaction that transfers Jettons from the user's Jetton wallet to your Jetton wallet or smart contract.
+
+## Implementation Flow
+
+1. Identify the master Jetton address that you wish to accept.
+2. Resolve the user's Jetton wallet address based on their connected TON wallet and the master Jetton contract. This step is necessary because each user holds a unique Jetton wallet contract for a specific Jetton.
+3. Prepare a `transfer` message toward the **user's Jetton wallet**. Ensure that you specify your destination address, the Jetton amount, and any necessary forward payload for tracking the order or user ID.
+4. Send the request via TON Connect to the connected wallet.
+
+## Safety and Tracking
+
+Always attach a unique parameter (like a generated `query_id` or string payload) to the transfer. Once the transaction completes, your backend should independently verify that the required Jettons successfully landed in your destination wallet by validating the transaction on-chain. Do not trust the client to assert payment success.
+
+For further verification of app logic, refer to the [Security Review Checklist](/checklists/security-review).

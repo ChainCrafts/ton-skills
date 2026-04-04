@@ -1,0 +1,14 @@
+{
+  "kind": "skill",
+  "title": "Smart Contracts",
+  "summary": "Understand, design, and interact with the actor-model smart contracts native to TON.",
+  "audiences": ["builders", "protocol-teams"],
+  "difficulty": "advanced",
+  "tags": ["contracts"],
+  "prerequisites": [],
+  "related": [
+    "recipe:deploy-first-contract",
+    "checklist:smart-contract-review"
+  ],
+  "templateRefs": []
+}

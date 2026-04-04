@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 
 import { MarkdownProse } from "@/components/mdx/markdown-prose";
 import {
+  filterSkillsBySlugs,
   getChecklist,
   getChecklists,
   getRelatedLinks,
@@ -35,9 +36,15 @@ export async function generateMetadata({
   params: { slug: string };
 }): Promise<Metadata> {
   const checklist = await getChecklist(params.slug);
+  if (!checklist) {
+    return {
+      title: "Checklist not found | TONSkills",
+    };
+  }
+
   return {
-    title: checklist ? `${checklist.title} | TONSkills` : "Checklist not found | TONSkills",
-    description: checklist?.summary,
+    title: `${checklist.title} | TONSkills`,
+    description: checklist.summary,
   };
 }
 
@@ -49,8 +56,8 @@ export default async function ChecklistDetailPage({ params }: { params: { slug: 
 
   const relatedLinks = await getRelatedLinks(checklist.related);
   const groupedRelatedLinks = groupByKind(relatedLinks);
-  const supportingSkills = skills.filter((skill) => checklist.skills.includes(skill.slug));
-  const prerequisiteSkills = skills.filter((skill) => checklist.prerequisites.includes(skill.slug));
+  const supportingSkills = filterSkillsBySlugs(skills, checklist.skills);
+  const prerequisiteSkills = filterSkillsBySlugs(skills, checklist.prerequisites);
 
   return (
     <main className="page-stack">
