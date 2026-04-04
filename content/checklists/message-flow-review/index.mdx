@@ -1,0 +1,16 @@
+# Message Flow Review
+
+Use this checklist before shipping any TON feature whose correctness depends on message construction or interpretation.
+
+## Checklist
+
+- confirm the initiating user or system action maps to one explicit message path
+- verify payload construction is documented well enough to inspect later
+- confirm the team can identify the receiving account and expected state transition
+- verify explorer or provider tooling can trace the path if debugging is needed
+- test malformed payload, missing message, and unexpected receiving-side behavior
+- confirm incident notes would capture evidence, not only links and screenshots
+
+## Exit Signal
+
+The flow is ready when a reviewer can explain how the message should move and how failure would be diagnosed.

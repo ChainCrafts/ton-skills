@@ -1,0 +1,19 @@
+{
+  "kind": "recipe",
+  "title": "Accept TON Payment",
+  "summary": "Turn a wallet-approved TON payment into a product flow that stays traceable through confirmation and fulfillment.",
+  "audiences": ["builders", "product-engineers"],
+  "difficulty": "practical",
+  "tags": ["api", "frontend"],
+  "prerequisites": ["wallets", "ton-connect", "payments"],
+  "related": [
+    "skill:wallets",
+    "skill:payments",
+    "skill:ton-connect",
+    "checklist:payment-flow-review",
+    "compare:ton-connect-vs-walletconnect-mindset",
+    "glossary:internal-message",
+    "glossary:seqno"
+  ],
+  "skills": ["wallets", "ton-connect", "payments"]
+}

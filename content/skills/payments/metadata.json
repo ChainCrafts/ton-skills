@@ -10,6 +10,9 @@
     "skill:ton-connect",
     "skill:telegram-mini-apps",
     "skill:wallets",
+    "recipe:accept-ton-payment",
+    "recipe:verify-transaction-flow",
+    "checklist:payment-flow-review",
     "glossary:internal-message"
   ]
 }

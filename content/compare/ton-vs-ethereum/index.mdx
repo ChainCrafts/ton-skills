@@ -1,0 +1,26 @@
+# TON Vs Ethereum
+
+Use this compare page when a team keeps using Ethereum defaults to reason about a TON build.
+
+## Where TON Differs Fast
+
+- TON pushes teams toward message-centric reasoning sooner
+- wallet contracts are product-shaping primitives, not only signing conveniences
+- account state, deployment, and initialization need more explicit language
+- infrastructure choices often split between practical providers and stricter verification paths
+
+## What Ethereum Experience Still Helps With
+
+- disciplined reasoning about user approval and chain-visible effects
+- security and review habits around signing and contract behavior
+- operational awareness that infrastructure assumptions change product reliability
+
+## What Usually Breaks
+
+- assuming an EVM account analogy is good enough for TON product language
+- treating "transaction confirmed" as a universal fulfillment state
+- copying wallet or provider expectations without re-validating them
+
+## Recommendation
+
+Use Ethereum experience as a reference point, then deliberately translate each critical concept into TON terms before implementation or copywriting starts.

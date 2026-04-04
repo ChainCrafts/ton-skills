@@ -1,0 +1,16 @@
+{
+  "kind": "checklist",
+  "title": "TMA Launch Review",
+  "summary": "Review a Telegram Mini App launch path for runtime clarity, wallet handoff safety, and mobile re-entry behavior.",
+  "audiences": ["builders", "product-engineers"],
+  "difficulty": "practical",
+  "tags": ["frontend", "qa"],
+  "prerequisites": ["ton-connect", "telegram-mini-apps"],
+  "related": [
+    "skill:telegram-mini-apps",
+    "recipe:build-a-tma-with-ton-connect",
+    "compare:ton-connect-vs-walletconnect-mindset",
+    "glossary:tma"
+  ],
+  "skills": ["telegram-mini-apps", "ton-connect"]
+}

@@ -10,7 +10,12 @@
     "skill:payments",
     "skill:telegram-mini-apps",
     "skill:ton-connect",
+    "recipe:debug-a-failed-message",
+    "recipe:verify-transaction-flow",
+    "checklist:message-flow-review",
     "glossary:internal-message",
-    "glossary:cell"
+    "glossary:cell",
+    "glossary:boc",
+    "glossary:stateinit"
   ]
 }

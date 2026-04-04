@@ -8,6 +8,17 @@ test("SKILL_SLUGS mirrors the seeded non-empty content/skills directories", asyn
   const { contentDir } = getRepoPaths();
   const folderSlugs = await listDiscoveredSkillSlugs(contentDir);
 
+  assert.deepEqual(folderSlugs, [
+    "apis-rpcs",
+    "explorers",
+    "from-ethereum",
+    "messages",
+    "payments",
+    "ship",
+    "telegram-mini-apps",
+    "ton-connect",
+    "wallets",
+  ]);
   assert.deepEqual(folderSlugs, [...SKILL_SLUGS].sort());
 });
 

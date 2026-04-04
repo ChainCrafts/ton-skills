@@ -9,6 +9,10 @@
   "related": [
     "skill:ton-connect",
     "skill:payments",
+    "recipe:accept-ton-payment",
+    "checklist:ton-connect-integration",
+    "compare:ton-connect-vs-walletconnect-mindset",
+    "glossary:account",
     "glossary:wallet-v5",
     "glossary:seqno"
   ]

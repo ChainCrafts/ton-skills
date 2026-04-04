@@ -27,7 +27,28 @@ test("wallet-v5 glossary entry validates with canonical glossary routing", async
 
   assert.equal(glossaryEntry.route, "/glossary/wallet-v5");
   assert.deepEqual(glossaryEntry.frontmatter.aliases, ["wallet v5", "wallet-v5"]);
-  assert.deepEqual(glossaryEntry.frontmatter.related, ["skill:wallets", "glossary:seqno"]);
+  assert.deepEqual(glossaryEntry.frontmatter.related, [
+    "skill:wallets",
+    "recipe:accept-ton-payment",
+    "glossary:seqno",
+  ]);
+});
+
+test("lite-client glossary entry validates with canonical glossary routing", async () => {
+  const { contentDir } = getRepoPaths();
+  const knownContentRefs = await listDiscoveredContentRefs(contentDir);
+  const glossaryEntry = await validateGlossaryEntry(join(contentDir, "glossary", "lite-client.mdx"), {
+    knownContentRefs,
+  });
+
+  assert.equal(glossaryEntry.route, "/glossary/lite-client");
+  assert.deepEqual(glossaryEntry.frontmatter.aliases, ["lite-client", "lite client"]);
+  assert.deepEqual(glossaryEntry.frontmatter.related, [
+    "skill:apis-rpcs",
+    "skill:explorers",
+    "compare:lite-client-vs-api-provider",
+    "glossary:api-provider",
+  ]);
 });
 
 test("glossary validation requires required frontmatter fields", async () => {

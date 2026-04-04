@@ -10,6 +10,9 @@
     "skill:messages",
     "skill:payments",
     "skill:ton-connect",
+    "recipe:build-a-tma-with-ton-connect",
+    "checklist:tma-launch",
+    "compare:ton-connect-vs-walletconnect-mindset",
     "glossary:tma"
   ]
 }

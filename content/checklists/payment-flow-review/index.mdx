@@ -1,0 +1,16 @@
+# Payment Flow Review
+
+Use this checklist before rollout when a TON payment unlocks product value or fulfillment.
+
+## Checklist
+
+- confirm the app defines payment intent before the wallet approval step starts
+- verify amount, recipient, and purpose are visible before the user signs
+- confirm the backend stores enough context to connect the wallet event to the product intent
+- verify fulfillment waits for the chosen confirmation rule rather than wallet approval alone
+- test reconnect, rejection, timeout, and delayed confirmation paths
+- confirm user-facing status text distinguishes pending, confirmed, and failed states clearly
+
+## Exit Signal
+
+The flow is ready when both engineering and product can explain why a payment was fulfilled or not fulfilled.

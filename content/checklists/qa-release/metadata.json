@@ -1,0 +1,17 @@
+{
+  "kind": "checklist",
+  "title": "QA Release Review",
+  "summary": "Run a release-focused QA pass over TON workflows that depend on wallet approval, messages, and post-action verification.",
+  "audiences": ["builders", "product-engineers", "technical-reviewers"],
+  "difficulty": "practical",
+  "tags": ["qa", "tooling"],
+  "prerequisites": ["ship"],
+  "related": [
+    "skill:ship",
+    "recipe:accept-ton-payment",
+    "recipe:debug-a-failed-message",
+    "checklist:payment-flow-review",
+    "checklist:message-flow-review"
+  ],
+  "skills": ["ship", "payments", "messages"]
+}

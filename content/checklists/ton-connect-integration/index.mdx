@@ -1,0 +1,16 @@
+# TON Connect Integration Review
+
+Use this checklist before release when a feature depends on wallet connection or signed actions.
+
+## Checklist
+
+- confirm the connect CTA exists for a real user action, not as ambient UI noise
+- verify reconnect, disconnect, and rejection states each have explicit product behavior
+- confirm the request being signed exposes the approval-critical fields the user needs
+- verify cached wallet state is never treated as proof of current connection
+- check account changes, disconnects, and expired sessions all update app state explicitly
+- test the flow on mobile and, if relevant, inside Telegram re-entry paths
+
+## Exit Signal
+
+The integration is ready when wallet state behaves as product state, not as hidden component state.

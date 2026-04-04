@@ -1,27 +1,39 @@
 import Link from "next/link";
 
 import { SkillCard } from "@/components/skill/skill-card";
-import { getSkills } from "@/lib/content";
+import {
+  getChecklists,
+  getCompareEntries,
+  getGlossaryEntries,
+  getRecipes,
+  getSkills,
+} from "@/lib/content";
 
 export default async function HomePage() {
-  const skills = await getSkills();
+  const [skills, recipes, checklists, compareEntries, glossaryEntries] = await Promise.all([
+    getSkills(),
+    getRecipes(),
+    getChecklists(),
+    getCompareEntries(),
+    getGlossaryEntries(),
+  ]);
 
   return (
     <main className="page-stack">
       <section className="hero">
-        <span className="eyebrow">Core product surface</span>
-        <h1>Read the skill. Fetch the exact skill source.</h1>
+        <span className="eyebrow">Launch surface</span>
+        <h1>Skills, recipes, checklists, comparisons, and glossary context for shipping on TON.</h1>
         <p>
-          TONSkills ships each authored skill twice on purpose: a readable page for humans and a
-          raw `SKILL.md` endpoint for agents and automation. The page explains the why. The raw
-          route serves the exact source markdown that the repo stores.
+          TONSkills now ships a connected launch slice instead of isolated skill stubs. Every
+          core topic links outward into procedural recipes, production checklists, confusion-reducing
+          compare pages, and the glossary terms those pages rely on.
         </p>
         <div className="hero-actions">
           <Link className="button-link" href="/skill">
             Browse skill pages
           </Link>
-          <Link className="button-link-secondary" href="/SKILL.md">
-            Open root SKILL.md
+          <Link className="button-link-secondary" href="/glossary">
+            Browse glossary
           </Link>
         </div>
       </section>
@@ -57,6 +69,62 @@ export default async function HomePage() {
         <div className="skill-grid">
           {skills.map((skill) => (
             <SkillCard key={skill.slug} skill={skill} />
+          ))}
+        </div>
+      </section>
+
+      <section className="panel">
+        <h2 className="section-heading">Recipes</h2>
+        <div className="glossary-grid">
+          {recipes.map((recipe) => (
+            <article className="glossary-card" key={recipe.slug}>
+              <h2>
+                <Link href={recipe.route}>{recipe.title}</Link>
+              </h2>
+              <p className="muted">{recipe.summary}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="panel">
+        <h2 className="section-heading">Checklists</h2>
+        <div className="glossary-grid">
+          {checklists.map((checklist) => (
+            <article className="glossary-card" key={checklist.slug}>
+              <h2>
+                <Link href={checklist.route}>{checklist.title}</Link>
+              </h2>
+              <p className="muted">{checklist.summary}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="panel">
+        <h2 className="section-heading">Compare</h2>
+        <div className="glossary-grid">
+          {compareEntries.map((entry) => (
+            <article className="glossary-card" key={entry.slug}>
+              <h2>
+                <Link href={entry.route}>{entry.title}</Link>
+              </h2>
+              <p className="muted">{entry.summary}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="panel">
+        <h2 className="section-heading">Glossary</h2>
+        <div className="glossary-grid">
+          {glossaryEntries.map((entry) => (
+            <article className="glossary-card" key={entry.slug}>
+              <h2>
+                <Link href={entry.route}>{entry.term}</Link>
+              </h2>
+              <p className="muted">{entry.summary}</p>
+            </article>
           ))}
         </div>
       </section>

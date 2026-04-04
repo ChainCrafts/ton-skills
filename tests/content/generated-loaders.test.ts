@@ -1,16 +1,28 @@
 import * as assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { loadGlossary, loadSkills } from "@tonskills/content-engine";
+import {
+  loadChecklists,
+  loadCompare,
+  loadGlossary,
+  loadRecipes,
+  loadSkills,
+} from "@tonskills/content-engine";
 
 test("loadSkills returns normalized skill entries with parsed markdown bodies", async () => {
   const skills = await loadSkills();
   const ship = skills.find((entry) => entry.slug === "ship");
   const tonConnect = skills.find((entry) => entry.slug === "ton-connect");
+  const fromEthereum = skills.find((entry) => entry.slug === "from-ethereum");
+  const apisAndRpcs = skills.find((entry) => entry.slug === "apis-rpcs");
+  const explorers = skills.find((entry) => entry.slug === "explorers");
 
   assert.ok(ship, "Expected the seeded ship skill to exist.");
   assert.ok(tonConnect, "Expected the seeded ton-connect skill to exist.");
-  assert.equal(skills.length, 6);
+  assert.ok(fromEthereum, "Expected the from-ethereum skill to exist.");
+  assert.ok(apisAndRpcs, "Expected the apis-rpcs skill to exist.");
+  assert.ok(explorers, "Expected the explorers skill to exist.");
+  assert.equal(skills.length, 9);
   assert.equal(ship.kind, "skill");
   assert.equal(ship.ref, "skill:ship");
   assert.equal(ship.route, "/skill/ship");
@@ -33,19 +45,58 @@ test("loadSkills returns normalized skill entries with parsed markdown bodies", 
   assert.notEqual(tonConnect?.index.source, tonConnect?.skill.source);
   assert.ok(tonConnect?.index.source.includes("Treat wallet connection as product state"));
   assert.ok(tonConnect?.skill.source.includes("Use this skill when a TON app needs a wallet session"));
+  assert.equal(fromEthereum?.route, "/skill/from-ethereum");
+  assert.ok(fromEthereum?.skill.source.includes("Use this skill when Ethereum habits are distorting"));
+  assert.equal(apisAndRpcs?.route, "/skill/apis-rpcs");
+  assert.ok(apisAndRpcs?.index.source.includes("TON product teams usually fail at infrastructure selection"));
+  assert.equal(explorers?.route, "/skill/explorers");
+  assert.ok(explorers?.index.source.includes("Explorers are where TON teams go when a flow feels wrong"));
+});
+
+test("loadRecipes, loadChecklists, and loadCompare return the authored launch collections", async () => {
+  const [recipes, checklists, compareEntries] = await Promise.all([
+    loadRecipes(),
+    loadChecklists(),
+    loadCompare(),
+  ]);
+
+  const acceptTonPayment = recipes.find((entry) => entry.slug === "accept-ton-payment");
+  const tonConnectIntegration = checklists.find((entry) => entry.slug === "ton-connect-integration");
+  const tonVsEthereum = compareEntries.find((entry) => entry.slug === "ton-vs-ethereum");
+
+  assert.equal(recipes.length, 5);
+  assert.equal(checklists.length, 5);
+  assert.equal(compareEntries.length, 3);
+  assert.equal(acceptTonPayment?.route, "/recipes/accept-ton-payment");
+  assert.ok(acceptTonPayment?.index.source.includes("Use this recipe when a user needs to approve"));
+  assert.equal(tonConnectIntegration?.route, "/checklists/ton-connect-integration");
+  assert.ok(tonConnectIntegration?.index.source.includes("Use this checklist before release"));
+  assert.equal(tonVsEthereum?.route, "/compare/ton-vs-ethereum");
+  assert.deepEqual(tonVsEthereum?.subjects, ["TON", "Ethereum"]);
 });
 
 test("loadGlossary returns normalized glossary entries with parsed body content", async () => {
   const glossaryEntries = await loadGlossary();
   const walletV5 = glossaryEntries.find((entry) => entry.slug === "wallet-v5");
+  const liteClient = glossaryEntries.find((entry) => entry.slug === "lite-client");
 
   assert.ok(walletV5, "Expected the seeded wallet-v5 glossary entry to exist.");
+  assert.ok(liteClient, "Expected the seeded lite-client glossary entry to exist.");
+  assert.equal(glossaryEntries.length, 10);
   assert.equal(walletV5.kind, "glossary");
   assert.equal(walletV5.ref, "glossary:wallet-v5");
   assert.equal(walletV5.route, "/glossary/wallet-v5");
   assert.equal(walletV5.sourcePaths.file, "content/glossary/wallet-v5.mdx");
   assert.deepEqual(walletV5.aliases, ["wallet v5", "wallet-v5"]);
-  assert.deepEqual(walletV5.skills, ["wallets"]);
+  assert.deepEqual(walletV5.skills, ["payments", "wallets"]);
   assert.ok(walletV5.body.plainText.includes("programmable wallet contract family on TON"));
   assert.deepEqual(walletV5.body.headings, []);
+  assert.equal(liteClient?.route, "/glossary/lite-client");
+  assert.deepEqual(liteClient?.aliases, ["lite client", "lite-client"]);
+  assert.deepEqual(liteClient?.related, [
+    "compare:lite-client-vs-api-provider",
+    "glossary:api-provider",
+    "skill:apis-rpcs",
+    "skill:explorers",
+  ]);
 });

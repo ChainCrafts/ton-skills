@@ -1,0 +1,20 @@
+{
+  "kind": "compare",
+  "title": "Lite Client Vs API Provider",
+  "summary": "Compare lite clients and API providers as TON data access choices so teams can match trust, latency, and operational cost to the actual product question.",
+  "audiences": ["builders", "technical-reviewers"],
+  "difficulty": "practical",
+  "tags": ["api", "infra"],
+  "prerequisites": ["apis-rpcs"],
+  "related": [
+    "skill:apis-rpcs",
+    "skill:explorers",
+    "recipe:verify-transaction-flow",
+    "recipe:debug-a-failed-message",
+    "checklist:message-flow-review",
+    "glossary:lite-client",
+    "glossary:api-provider"
+  ],
+  "skills": ["apis-rpcs", "explorers", "messages"],
+  "subjects": ["Lite client", "API provider"]
+}

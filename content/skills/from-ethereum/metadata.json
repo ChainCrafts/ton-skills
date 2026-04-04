@@ -1,0 +1,17 @@
+{
+  "kind": "skill",
+  "title": "From Ethereum",
+  "summary": "Translate EVM habits into TON-native mental models before they leak into product, wallet, and message design.",
+  "audiences": ["builders", "product-engineers", "ai-agents"],
+  "difficulty": "intro",
+  "tags": ["contracts", "tooling"],
+  "prerequisites": ["wallets"],
+  "related": [
+    "skill:wallets",
+    "skill:messages",
+    "recipe:migrate-from-evm-mental-models",
+    "compare:ton-vs-ethereum",
+    "glossary:account",
+    "glossary:stateinit"
+  ]
+}

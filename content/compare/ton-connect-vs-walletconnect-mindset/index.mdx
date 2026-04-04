@@ -1,0 +1,25 @@
+# TON Connect Vs WalletConnect Mindset
+
+Use this compare page when a team understands wallet connectivity in broad multi-chain terms but needs to make TON-specific product decisions.
+
+## TON Connect Emphasis
+
+- the wallet flow should fit TON wallet behavior, not a generic transport abstraction
+- session and approval clarity matter more than abstract connector symmetry
+- Telegram and mobile runtime context often shape the integration details
+
+## WalletConnect-Style Habit
+
+- teams may overfocus on generic connector patterns
+- product copy may assume a wallet transport pattern that does not match TON user expectations
+- reconnect logic may be treated as plumbing instead of product state
+
+## What This Means In Practice
+
+- define user action and wallet state explicitly before wiring the connector
+- design for the wallet surfaces the TON user will actually touch
+- test the integration where the user really lives, especially Telegram and mobile flows
+
+## Recommendation
+
+Use a TON-specific wallet product model first, then borrow generic connector lessons only where they do not distort the flow.

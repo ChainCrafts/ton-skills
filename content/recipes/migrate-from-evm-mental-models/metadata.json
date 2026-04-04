@@ -1,0 +1,17 @@
+{
+  "kind": "recipe",
+  "title": "Migrate From EVM Mental Models",
+  "summary": "Rewrite an Ethereum-shaped implementation plan into TON-native concepts before the wrong assumptions reach code or UX.",
+  "audiences": ["builders", "ai-agents"],
+  "difficulty": "intro",
+  "tags": ["contracts", "tooling"],
+  "prerequisites": ["wallets", "from-ethereum"],
+  "related": [
+    "skill:from-ethereum",
+    "skill:wallets",
+    "compare:ton-vs-ethereum",
+    "glossary:account",
+    "glossary:stateinit"
+  ],
+  "skills": ["from-ethereum", "wallets", "messages"]
+}

@@ -1,0 +1,16 @@
+# QA Release Review
+
+Use this checklist when TON-specific flows are feature-complete and the remaining question is release safety.
+
+## Checklist
+
+- confirm each shipped workflow has a named verification path, not only a happy-path demo
+- verify support and QA know how to inspect wallet, message, and explorer evidence for the flow
+- confirm rollback or mitigation notes exist for payment and message failures
+- run one realistic end-to-end pass for each release-critical TON workflow
+- check that glossary and compare links exist for reviewer context where confusion is likely
+- ensure incident notes and QA artifacts record conclusions, not only screenshots
+
+## Exit Signal
+
+The release is ready when the team can operate the TON flows under stress, not only demo them when everything works.

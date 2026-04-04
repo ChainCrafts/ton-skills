@@ -1,10 +1,17 @@
 import {
+  loadChecklists,
+  loadCompare,
   loadGlossary,
+  loadRecipes,
   loadSkillBySlug,
   loadSkills,
   readRootDocumentSource,
   readSkillSource,
+  type GeneratedChecklist,
+  type GeneratedCompare,
   type ContentRef,
+  type GeneratedGlossaryEntry,
+  type GeneratedRecipe,
   type GeneratedSkill,
 } from "@tonskills/content-engine";
 
@@ -25,6 +32,13 @@ export interface TemplateReference {
   label: string;
   skills: Pick<GeneratedSkill, "slug" | "title" | "route">[];
 }
+
+type RelatedEntry =
+  | GeneratedSkill
+  | GeneratedRecipe
+  | GeneratedChecklist
+  | GeneratedCompare
+  | GeneratedGlossaryEntry;
 
 function toTitleCase(value: string): string {
   return value
@@ -59,8 +73,23 @@ export function formatTemplateLabel(templateRef: string): string {
 }
 
 export const getSkills = cache(async () => loadSkills());
+export const getRecipes = cache(async () => loadRecipes());
+export const getChecklists = cache(async () => loadChecklists());
+export const getCompareEntries = cache(async () => loadCompare());
 
 export const getSkill = cache(async (slug: string) => loadSkillBySlug(slug));
+export const getRecipe = cache(async (slug: string) => {
+  const recipes = await getRecipes();
+  return recipes.find((entry) => entry.slug === slug) ?? null;
+});
+export const getChecklist = cache(async (slug: string) => {
+  const checklists = await getChecklists();
+  return checklists.find((entry) => entry.slug === slug) ?? null;
+});
+export const getCompareEntry = cache(async (slug: string) => {
+  const compareEntries = await getCompareEntries();
+  return compareEntries.find((entry) => entry.slug === slug) ?? null;
+});
 
 export const getGlossaryEntries = cache(async () => loadGlossary());
 
@@ -97,33 +126,30 @@ export const getTemplateReferences = cache(async (): Promise<TemplateReference[]
 });
 
 export async function getRelatedLinks(refs: readonly ContentRef[]): Promise<RelatedLink[]> {
-  const [skills, glossaryEntries] = await Promise.all([getSkills(), getGlossaryEntries()]);
-  const skillMap = new Map(skills.map((skill) => [skill.ref, skill]));
-  const glossaryMap = new Map(glossaryEntries.map((entry) => [entry.ref, entry]));
+  const [skills, recipes, checklists, compareEntries, glossaryEntries] = await Promise.all([
+    getSkills(),
+    getRecipes(),
+    getChecklists(),
+    getCompareEntries(),
+    getGlossaryEntries(),
+  ]);
+  const entryMap = new Map<ContentRef, RelatedEntry>(
+    [...skills, ...recipes, ...checklists, ...compareEntries, ...glossaryEntries].map((entry) => [
+      entry.ref,
+      entry,
+    ]),
+  );
 
   const relatedLinks = refs.flatMap((ref) => {
-    const skill = skillMap.get(ref);
-    if (skill) {
+    const entry = entryMap.get(ref);
+    if (entry) {
       return [
         {
-          kind: "skill" as const,
+          kind: entry.kind,
           ref,
-          href: skill.route,
-          title: skill.title,
-          summary: skill.summary,
-        },
-      ];
-    }
-
-    const glossaryEntry = glossaryMap.get(ref);
-    if (glossaryEntry) {
-      return [
-        {
-          kind: "glossary" as const,
-          ref,
-          href: glossaryEntry.route,
-          title: glossaryEntry.term,
-          summary: glossaryEntry.summary,
+          href: entry.route,
+          title: "term" in entry ? entry.term : entry.title,
+          summary: entry.summary,
         },
       ];
     }

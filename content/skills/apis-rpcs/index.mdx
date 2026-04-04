@@ -1,0 +1,27 @@
+# APIs And RPCs
+
+TON product teams usually fail at infrastructure selection by asking one loose question: "which RPC should we use?" That question is too broad. The real question is what truth the product needs, how fast it needs it, and what level of trust or operational overhead the team can carry.
+
+## What This Skill Covers
+
+- separating user-facing read paths from developer debugging paths
+- deciding when a lite client is justified and when an API provider is the practical answer
+- shaping transaction verification flows around the data source that will actually answer them
+- avoiding product logic that depends on inconsistent provider assumptions
+
+## Working Model
+
+Start from the product decision, not the protocol buzzword. If the app needs a stable transaction status for fulfillment, define the exact confirmation question first. Then choose the access path that can answer that question consistently in your environment.
+
+TON teams often need more than one data path. A provider can power app reads while a stricter path handles audits or high-confidence checks. The mistake is pretending one tool serves every trust and latency requirement equally well.
+
+## Practical Mistakes
+
+- polling a generic endpoint without defining the confirmation state the product needs
+- using explorer output as if it were the canonical backend contract
+- choosing a lite client for prestige when an API provider would ship faster and safer
+- hiding infrastructure uncertainty inside vague backend "status" fields
+
+## Related Content
+
+Use `verify-transaction-flow` when the problem is operational, and `lite-client-vs-api-provider` when the team needs to choose an access model deliberately.

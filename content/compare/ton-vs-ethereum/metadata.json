@@ -1,0 +1,17 @@
+{
+  "kind": "compare",
+  "title": "TON Vs Ethereum",
+  "summary": "Compare the default mental models behind TON and Ethereum so teams stop translating one chain directly into the other.",
+  "audiences": ["builders", "ai-agents"],
+  "difficulty": "intro",
+  "tags": ["contracts", "tooling"],
+  "prerequisites": ["from-ethereum"],
+  "related": [
+    "skill:from-ethereum",
+    "recipe:migrate-from-evm-mental-models",
+    "glossary:account",
+    "glossary:stateinit"
+  ],
+  "skills": ["from-ethereum", "wallets", "messages"],
+  "subjects": ["TON", "Ethereum"]
+}

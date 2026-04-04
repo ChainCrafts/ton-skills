@@ -1,0 +1,16 @@
+{
+  "kind": "checklist",
+  "title": "Payment Flow Review",
+  "summary": "Review a TON payment path for approval clarity, verification integrity, and fulfillment safety.",
+  "audiences": ["builders", "product-engineers", "technical-reviewers"],
+  "difficulty": "practical",
+  "tags": ["api", "qa"],
+  "prerequisites": ["payments", "wallets"],
+  "related": [
+    "skill:payments",
+    "recipe:accept-ton-payment",
+    "recipe:verify-transaction-flow",
+    "glossary:internal-message"
+  ],
+  "skills": ["payments", "ton-connect", "wallets"]
+}

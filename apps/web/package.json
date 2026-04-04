@@ -7,7 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "biome check package.json next.config.ts tsconfig.json src",
+    "lint": "biome check package.json next.config.mjs tsconfig.json src",
     "typecheck": "tsc --project tsconfig.json --noEmit"
   },
   "dependencies": {

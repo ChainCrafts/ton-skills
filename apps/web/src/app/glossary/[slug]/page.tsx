@@ -1,9 +1,17 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import type { Metadata } from "next";
 
 import { MarkdownProse } from "@/components/mdx/markdown-prose";
-import { getGlossaryEntries, getGlossaryEntry } from "@/lib/content";
+import {
+  getGlossaryEntries,
+  getGlossaryEntry,
+  getRelatedLinks,
+  getRelatedSectionTitle,
+  getSkills,
+  type RelatedKind,
+} from "@/lib/content";
 
 export const dynamicParams = false;
 
@@ -25,10 +33,22 @@ export async function generateMetadata({
 }
 
 export default async function GlossaryDetailPage({ params }: { params: { slug: string } }) {
-  const entry = await getGlossaryEntry(params.slug);
+  const [entry, skills] = await Promise.all([getGlossaryEntry(params.slug), getSkills()]);
   if (!entry) {
     notFound();
   }
+
+  const relatedLinks = await getRelatedLinks(entry.related);
+  const groupedRelatedLinks = relatedLinks.reduce<Record<string, typeof relatedLinks>>(
+    (groups, link) => {
+      const existing = groups[link.kind] ?? [];
+      existing.push(link);
+      groups[link.kind] = existing;
+      return groups;
+    },
+    {},
+  );
+  const supportingSkills = skills.filter((skill) => entry.skills.includes(skill.slug));
 
   return (
     <main className="page-stack">
@@ -43,6 +63,16 @@ export default async function GlossaryDetailPage({ params }: { params: { slug: s
           <section className="meta-card">
             <h2>Entry metadata</h2>
             <div className="meta-list">
+              <div>
+                <strong>Skills</strong>
+                <div className="inline-list">
+                  {supportingSkills.length > 0 ? (
+                    supportingSkills.map((skill) => <Link href={skill.route} key={skill.slug}>{skill.title}</Link>)
+                  ) : (
+                    <span className="muted">None</span>
+                  )}
+                </div>
+              </div>
               <div>
                 <strong>Aliases</strong>
                 <div className="inline-list">
@@ -65,6 +95,20 @@ export default async function GlossaryDetailPage({ params }: { params: { slug: s
               </div>
             </div>
           </section>
+          {Object.entries(groupedRelatedLinks).map(([kind, links]) => (
+            <section className="meta-card" key={kind}>
+              <h2>{getRelatedSectionTitle(kind as RelatedKind)}</h2>
+              <div className="meta-list">
+                {links.map((link) => (
+                  <div className="link-section" key={link.ref}>
+                    <strong>{link.title}</strong>
+                    <p className="muted">{link.summary}</p>
+                    <Link href={link.href}>{link.href}</Link>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ))}
         </aside>
       </section>
     </main>

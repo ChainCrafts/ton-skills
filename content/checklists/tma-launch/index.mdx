@@ -1,0 +1,16 @@
+# TMA Launch Review
+
+Use this checklist before shipping a TON flow inside Telegram.
+
+## Checklist
+
+- confirm Telegram launch state and wallet session state are modeled separately
+- verify the app can recover from re-entry without assuming the previous wallet state
+- confirm approval, rejection, and timeout states all return the user to a clear in-app status
+- test the flow on mobile wallets and Telegram navigation paths, not only desktop simulation
+- verify copy explains when the user is in Telegram context versus wallet context
+- confirm analytics or operational logs capture the transition points needed for support
+
+## Exit Signal
+
+The launch is ready when Telegram context helps the flow instead of obscuring wallet and chain state.

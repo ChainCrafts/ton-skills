@@ -1,0 +1,27 @@
+# Explorers
+
+Explorers are where TON teams go when a flow feels wrong but the app has not explained why. They are indispensable for tracing message movement, account state, and transaction context, but they become dangerous when a team quietly treats explorer output as its product contract.
+
+## What This Skill Covers
+
+- using explorers to inspect message chains and account state transitions
+- turning explorer findings into reproducible engineering conclusions
+- separating operational debugging from user-facing source-of-truth logic
+- pairing explorer work with backend verification paths
+
+## Working Model
+
+Treat an explorer as an investigation surface. It helps you answer "what happened?" and "what changed?" It should not be the only system that decides whether the product fulfilled, retried, or failed a workflow.
+
+The strongest explorer usage pattern is narrow and explicit: inspect a specific address, message, or transaction, confirm the message path, then translate the finding into application logic or monitoring. Do not stop at screenshots and vague impressions.
+
+## Common Failure Modes
+
+- pasting explorer links into incident notes without extracting a conclusion
+- assuming all explorers present the same derived data the same way
+- using explorer availability as a hidden dependency for product-side confirmation
+- debugging a payment or message failure without first defining the expected chain path
+
+## Related Content
+
+Use `debug-a-failed-message` when something already went wrong. Use `verify-transaction-flow` when the goal is to formalize a repeatable confirmation path before incidents happen.

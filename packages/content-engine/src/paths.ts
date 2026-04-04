@@ -1,5 +1,5 @@
+import { existsSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 
 export const CONTENT_SOURCE_DIR = "content";
 export const GENERATED_DATA_DIR = "data/generated";
@@ -28,11 +28,33 @@ export function createRepoPaths(repoRoot: string): RepoPaths {
   };
 }
 
+function looksLikeRepoRoot(candidate: string): boolean {
+  return existsSync(join(candidate, CONTENT_SOURCE_DIR, "root", "SKILL.md"));
+}
+
+function discoverRepoRootFromCwd(start = process.cwd()): string {
+  let current = resolve(start);
+
+  for (;;) {
+    if (looksLikeRepoRoot(current)) {
+      return current;
+    }
+
+    const parent = resolve(current, "..");
+    if (parent === current) {
+      throw new Error(
+        `Unable to locate repo root from ${start}. Set TONSKILLS_REPO_ROOT explicitly.`,
+      );
+    }
+
+    current = parent;
+  }
+}
+
 export function getRepoPaths(repoRoot = process.env.TONSKILLS_REPO_ROOT): RepoPaths {
   if (repoRoot) {
     return createRepoPaths(repoRoot);
   }
 
-  const packageDir = resolve(fileURLToPath(new URL("..", import.meta.url)));
-  return createRepoPaths(resolve(packageDir, "../.."));
+  return createRepoPaths(discoverRepoRootFromCwd());
 }

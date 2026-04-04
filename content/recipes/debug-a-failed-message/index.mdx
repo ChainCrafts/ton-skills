@@ -1,0 +1,28 @@
+# Debug A Failed Message
+
+Use this recipe when the app says a TON action failed, timed out, or produced a result the team cannot yet explain.
+
+## Outcome
+
+- the team identifies the exact message or state transition under inspection
+- explorer and provider data are turned into a concrete conclusion
+- retries or fixes are based on evidence, not dashboard folklore
+
+## Workflow
+
+1. capture the user action, address, and expected chain-side outcome
+2. identify the specific internal message or payload that should have appeared
+3. inspect the message path in an explorer or provider trace
+4. compare the observed payload, status, and receiving account state with the expected path
+5. isolate whether the failure is request construction, chain execution, or product-side interpretation
+6. write the debugging conclusion in operational terms the team can reuse
+
+## Failure Checks
+
+- if the team cannot name the exact expected message, the debugging scope is still too broad
+- if the explorer result is only a link and not a conclusion, the incident note is incomplete
+- if provider and explorer views conflict, the verification contract needs to be tightened
+
+## Related Content
+
+Use `message-flow-review` to prevent the same class of failure from shipping again.

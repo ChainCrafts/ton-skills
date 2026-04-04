@@ -1,0 +1,27 @@
+# Migrate From EVM Mental Models
+
+Use this recipe when a plan, code review, or architecture discussion still speaks Ethereum while claiming to build on TON.
+
+## Outcome
+
+- the team can identify the broken analogy
+- the workflow is restated with TON-native primitives
+- product and engineering language stop smuggling EVM assumptions into delivery
+
+## Workflow
+
+1. list the Ethereum terms currently driving the plan
+2. mark which ones are only mnemonic and which ones are actively misleading
+3. translate each critical step into TON accounts, messages, wallet contracts, or infrastructure terms
+4. rewrite user-facing language so it matches the TON flow actually being built
+5. verify the translated plan against a concrete compare page before implementation starts
+
+## Failure Checks
+
+- if "transaction" still means three different things in the same discussion, the migration is incomplete
+- if deployment and account state are still described with EVM shortcuts, review again
+- if the infrastructure plan is chosen by analogy, not by required confidence, the rewrite is incomplete
+
+## Related Content
+
+Use `ton-vs-ethereum` to explain the conceptual mismatch to the broader team.

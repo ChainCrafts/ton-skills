@@ -1,0 +1,28 @@
+# Build A TMA With TON Connect
+
+Use this recipe when the product lives inside Telegram and still needs a wallet connection model that behaves predictably on mobile and through app re-entry.
+
+## Outcome
+
+- Telegram launch context and wallet state stay separate
+- the user can reconnect or retry without phantom app state
+- the team can explain the approval path on both Telegram and wallet surfaces
+
+## Workflow
+
+1. define the Telegram entry state and the wallet-required action separately
+2. initialize the Mini App shell before presenting any wallet-specific CTA
+3. connect the wallet only at the moment a real signed action is needed
+4. persist only the minimum session context the app can safely recover
+5. after approval or rejection, return to a clear post-action state inside Telegram
+6. test the flow on mobile re-entry, wallet rejection, and stale reconnect paths
+
+## Failure Checks
+
+- if Telegram navigation state decides wallet state, the flow is coupled incorrectly
+- if the app assumes a reconnect means the previous account is still valid, the session model is weak
+- if the action copy hides what the wallet is signing, the UX is not ready
+
+## Related Content
+
+Use `ton-connect-integration` to review the wallet layer in isolation and `tma-launch` to gate the combined release.

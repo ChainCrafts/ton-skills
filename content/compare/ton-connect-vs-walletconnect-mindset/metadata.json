@@ -1,0 +1,18 @@
+{
+  "kind": "compare",
+  "title": "TON Connect Vs WalletConnect Mindset",
+  "summary": "Compare TON Connect with a generic WalletConnect-style mindset so wallet integration decisions stay grounded in TON product reality.",
+  "audiences": ["builders", "product-engineers"],
+  "difficulty": "practical",
+  "tags": ["frontend", "ux"],
+  "prerequisites": ["wallets", "ton-connect"],
+  "related": [
+    "skill:ton-connect",
+    "recipe:build-a-tma-with-ton-connect",
+    "checklist:ton-connect-integration",
+    "checklist:tma-launch",
+    "glossary:tma"
+  ],
+  "skills": ["ton-connect", "wallets", "telegram-mini-apps"],
+  "subjects": ["TON Connect", "WalletConnect mindset"]
+}

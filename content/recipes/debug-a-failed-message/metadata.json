@@ -1,0 +1,19 @@
+{
+  "kind": "recipe",
+  "title": "Debug A Failed Message",
+  "summary": "Trace a TON message failure from product symptom to chain-visible evidence without collapsing into guesswork.",
+  "audiences": ["builders", "technical-reviewers"],
+  "difficulty": "practical",
+  "tags": ["api", "tooling"],
+  "prerequisites": ["messages", "explorers"],
+  "related": [
+    "skill:messages",
+    "skill:explorers",
+    "checklist:message-flow-review",
+    "compare:lite-client-vs-api-provider",
+    "glossary:cell",
+    "glossary:boc",
+    "glossary:internal-message"
+  ],
+  "skills": ["messages", "explorers", "apis-rpcs"]
+}

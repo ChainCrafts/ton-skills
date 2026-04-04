@@ -1,0 +1,28 @@
+# Verify Transaction Flow
+
+Use this recipe when the product must decide whether a TON action really reached the state required for fulfillment, QA sign-off, or operational confidence.
+
+## Outcome
+
+- the product has a named verification rule
+- the backend knows which source can answer that rule
+- retries and user messaging are tied to explicit states instead of wishful timing
+
+## Workflow
+
+1. define the exact product-side state that counts as verified
+2. identify which chain event, account state, or provider response proves that state
+3. choose the infrastructure path that can answer the question consistently
+4. define how long the system waits before it reports delay, ambiguity, or failure
+5. store the evidence needed to explain the decision later
+6. test the flow against approval success, stale reads, and delayed propagation
+
+## Failure Checks
+
+- if fulfillment begins before the verification rule passes, the contract is too weak
+- if the team cannot explain which data source is authoritative, the infrastructure layer is underspecified
+- if the user-facing status cannot distinguish pending from failed, the product contract is ambiguous
+
+## Related Content
+
+Use `lite-client-vs-api-provider` when you still need to choose the verification surface.

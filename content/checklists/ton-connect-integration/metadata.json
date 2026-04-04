@@ -1,0 +1,17 @@
+{
+  "kind": "checklist",
+  "title": "TON Connect Integration Review",
+  "summary": "Review a TON Connect implementation for session clarity, signing scope, and reconnect safety before release.",
+  "audiences": ["builders", "technical-reviewers"],
+  "difficulty": "practical",
+  "tags": ["frontend", "ux"],
+  "prerequisites": ["wallets", "ton-connect"],
+  "related": [
+    "skill:ton-connect",
+    "skill:wallets",
+    "recipe:build-a-tma-with-ton-connect",
+    "compare:ton-connect-vs-walletconnect-mindset",
+    "glossary:tma"
+  ],
+  "skills": ["wallets", "ton-connect"]
+}

@@ -10,6 +10,9 @@
     "skill:telegram-mini-apps",
     "skill:payments",
     "skill:wallets",
+    "recipe:build-a-tma-with-ton-connect",
+    "checklist:ton-connect-integration",
+    "compare:ton-connect-vs-walletconnect-mindset",
     "glossary:tma"
   ],
   "templateRefs": ["tma-next-ton-connect"]

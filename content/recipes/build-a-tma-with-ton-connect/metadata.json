@@ -1,0 +1,18 @@
+{
+  "kind": "recipe",
+  "title": "Build A TMA With TON Connect",
+  "summary": "Assemble a Telegram Mini App flow that can connect a wallet, survive re-entry, and keep Telegram and wallet state legible.",
+  "audiences": ["builders", "product-engineers"],
+  "difficulty": "practical",
+  "tags": ["frontend", "ux"],
+  "prerequisites": ["wallets", "ton-connect", "telegram-mini-apps"],
+  "related": [
+    "skill:ton-connect",
+    "skill:telegram-mini-apps",
+    "checklist:tma-launch",
+    "checklist:ton-connect-integration",
+    "compare:ton-connect-vs-walletconnect-mindset",
+    "glossary:tma"
+  ],
+  "skills": ["wallets", "ton-connect", "telegram-mini-apps"]
+}

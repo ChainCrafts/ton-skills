@@ -1,0 +1,17 @@
+{
+  "kind": "skill",
+  "title": "APIs And RPCs",
+  "summary": "Choose TON data access paths that match the product question instead of blindly treating every query as generic RPC traffic.",
+  "audiences": ["builders", "product-engineers", "technical-reviewers"],
+  "difficulty": "practical",
+  "tags": ["api", "infra"],
+  "prerequisites": ["messages"],
+  "related": [
+    "skill:messages",
+    "skill:explorers",
+    "recipe:verify-transaction-flow",
+    "compare:lite-client-vs-api-provider",
+    "glossary:lite-client",
+    "glossary:api-provider"
+  ]
+}

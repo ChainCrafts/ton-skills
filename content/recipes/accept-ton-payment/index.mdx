@@ -1,0 +1,28 @@
+# Accept TON Payment
+
+Use this recipe when a user needs to approve a TON payment in a wallet and the product must turn that approval into a verifiable business outcome.
+
+## Outcome
+
+- the user understands what they are approving
+- the backend knows what payment intent it is watching
+- fulfillment waits for the right verification state instead of trusting a click
+
+## Workflow
+
+1. define the payment intent before opening the wallet flow
+2. show the amount, recipient, and business purpose in product copy before approval
+3. prepare the narrowest valid TON Connect request for the payment
+4. capture the returned wallet context and the app-side payment intent together
+5. watch the chain path you actually require for fulfillment
+6. fulfill only after the verification rule passes
+
+## Failure Checks
+
+- if the user reconnects, re-check account state instead of assuming the old session still applies
+- if the wallet approves but fulfillment does not happen, inspect the message path before retrying
+- if the product cannot explain what happened, the verification contract is too vague
+
+## Related Content
+
+Use `payment-flow-review` to harden the release path, and `ton-connect-vs-walletconnect-mindset` when a team is importing the wrong wallet assumptions.

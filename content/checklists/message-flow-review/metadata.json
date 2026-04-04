@@ -1,0 +1,18 @@
+{
+  "kind": "checklist",
+  "title": "Message Flow Review",
+  "summary": "Review a TON message path for payload clarity, traceability, and debugging readiness before it reaches production.",
+  "audiences": ["builders", "technical-reviewers"],
+  "difficulty": "practical",
+  "tags": ["contracts", "qa"],
+  "prerequisites": ["messages"],
+  "related": [
+    "skill:messages",
+    "recipe:debug-a-failed-message",
+    "recipe:verify-transaction-flow",
+    "compare:lite-client-vs-api-provider",
+    "glossary:cell",
+    "glossary:boc"
+  ],
+  "skills": ["messages", "explorers", "apis-rpcs"]
+}

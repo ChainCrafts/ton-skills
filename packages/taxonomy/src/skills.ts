@@ -1,20 +1,25 @@
 export const SKILL_SLUGS = [
-  "messages",
-  "payments",
-  "ship",
-  "telegram-mini-apps",
-  "ton-connect",
   "wallets",
+  "ton-connect",
+  "telegram-mini-apps",
+  "payments",
+  "messages",
+  "ship",
+  "from-ethereum",
+  "apis-rpcs",
+  "explorers",
 ] as const;
 
 export type SkillSlug = (typeof SKILL_SLUGS)[number];
 
 export const CORE_SKILLS = [
+  "wallets",
   "ton-connect",
   "telegram-mini-apps",
-  "wallets",
   "payments",
   "messages",
+  "from-ethereum",
+  "apis-rpcs",
 ] as const satisfies readonly SkillSlug[];
 
 export type CoreSkill = (typeof CORE_SKILLS)[number];

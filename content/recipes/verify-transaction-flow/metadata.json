@@ -1,0 +1,21 @@
+{
+  "kind": "recipe",
+  "title": "Verify Transaction Flow",
+  "summary": "Design a repeatable TON verification path that ties product status to observable chain or infrastructure evidence.",
+  "audiences": ["builders", "product-engineers", "technical-reviewers"],
+  "difficulty": "practical",
+  "tags": ["api", "infra"],
+  "prerequisites": ["payments", "messages", "apis-rpcs"],
+  "related": [
+    "skill:payments",
+    "skill:messages",
+    "skill:apis-rpcs",
+    "checklist:payment-flow-review",
+    "checklist:message-flow-review",
+    "compare:lite-client-vs-api-provider",
+    "glossary:internal-message",
+    "glossary:lite-client",
+    "glossary:api-provider"
+  ],
+  "skills": ["payments", "messages", "apis-rpcs", "explorers"]
+}

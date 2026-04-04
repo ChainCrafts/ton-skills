@@ -9,6 +9,7 @@
   "related": [
     "skill:ton-connect",
     "skill:payments",
-    "skill:messages"
+    "skill:messages",
+    "checklist:qa-release"
   ]
 }

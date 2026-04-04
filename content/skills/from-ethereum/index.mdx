@@ -1,0 +1,27 @@
+# From Ethereum
+
+If a team arrives with EVM instincts and applies them unchanged, TON quickly feels inconsistent. The issue is usually not missing code. It is carrying the wrong default model for accounts, execution, wallet behavior, and message boundaries.
+
+## What This Skill Covers
+
+- spotting where an EVM mental shortcut will produce a wrong TON implementation choice
+- translating familiar ideas like accounts, deployment, and transaction confirmation into TON terms
+- resetting product expectations around wallet UX, message flow, and state visibility
+- deciding when an EVM analogy helps and when it hides a real TON constraint
+
+## Working Model
+
+Use Ethereum experience as vocabulary, not as architecture. Start from the user action and the on-chain effect you need. Then restate that flow using TON's actual primitives: accounts, messages, wallet contracts, and state initialization.
+
+The fastest way to avoid confusion is to name the broken analogy early. If a team member says "this is like an EOA" or "this should work like RPC polling on Ethereum," stop and test whether the comparison is precise or misleading.
+
+## Where Teams Usually Drift
+
+- assuming account identity and deployed code behave like a single EVM account abstraction
+- treating a signed wallet action as if it were the same thing as final product-side fulfillment
+- expecting infrastructure choices to map one-for-one to familiar Ethereum provider tradeoffs
+- writing frontend copy that implies Ethereum transaction semantics instead of TON message semantics
+
+## Related Content
+
+Use `ton-vs-ethereum` to collapse the biggest conceptual differences fast. Then use `migrate-from-evm-mental-models` when the goal is to rewrite a real build plan, not just explain the mismatch.
