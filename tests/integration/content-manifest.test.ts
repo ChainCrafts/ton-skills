@@ -13,4 +13,6 @@ test("buildContentManifest writes to data/generated and preserves top-level cont
     ["root", "skills", "recipes", "checklists", "compare", "glossary"],
   );
   assert.equal(manifest.taxonomy.skills, SKILL_SLUGS.length);
+  assert.ok(manifest.generatedFiles.includes("data/generated/skills.json"));
+  assert.equal("generatedAt" in manifest, false);
 });

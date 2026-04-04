@@ -15,6 +15,7 @@
   "scripts": {
     "build": "tsc --project tsconfig.json",
     "build:content": "TMPDIR=/tmp node --conditions=development --import tsx ../../scripts/build-content.ts",
+    "validate:content": "TMPDIR=/tmp node --conditions=development --import tsx ../../scripts/validate-content.ts",
     "lint": "biome check package.json tsconfig.json src",
     "typecheck": "tsc --project tsconfig.json --noEmit"
   },
