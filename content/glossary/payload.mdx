@@ -1,0 +1,30 @@
+---
+kind: glossary
+term: Payload
+summary: The structured message body attached to a TON transaction that tells the target contract which operation to execute and with what parameters.
+aliases:
+  - message body
+  - body
+tags:
+  - contracts
+  - api
+skills:
+  - messages
+  - payments
+related:
+  - skill:send-ton-and-verify-transactions
+  - recipe:build-a-payload-for-a-contract-call
+  - recipe:send-a-contract-call-from-wallet
+  - recipe:transfer-an-nft
+  - glossary:opcode
+  - glossary:cell
+  - glossary:internal-message
+---
+
+A payload is the data portion of an [Internal Message](/glossary#internal-message) that carries structured instructions for the receiving contract. In builder terms, it is the [Cell](/glossary#cell) you construct to encode exactly which operation should execute and what parameters it needs.
+
+When sending a plain TON transfer, the payload is either empty or contains a simple text comment. When calling a contract method, the payload carries a binary-encoded [Opcode](/glossary#opcode) followed by operation-specific fields — and getting this layout wrong is the most common source of failed contract calls.
+
+This shows up directly in [Jetton](/glossary#jetton) transfers and [NFT](/glossary#nft) transfers, where the transfer payload must match the expected asset-specific message layout rather than a generic TON send.
+
+You construct payloads in the [Build a Payload for a Contract Call](/recipes/build-a-payload-for-a-contract-call) recipe and dispatch them in [Send a Contract Call from Wallet](/recipes/send-a-contract-call-from-wallet).

@@ -1,0 +1,77 @@
+# Send a Contract Call from Wallet
+
+Use this recipe when you have a connected wallet session, a correctly constructed [Payload](/glossary#payload), and you need to send a state-changing call to a deployed smart contract.
+
+## Prerequisites
+
+- You must have an active [TON Connect](/glossary#ton-connect) wallet session. See [Connect a Wallet](/skills/connect-a-wallet) if you have not established one.
+- You must have a finalized payload [Cell](/glossary#cell) ready. See [Build a Payload for a Contract Call](/recipes/build-a-payload-for-a-contract-call) for construction.
+- You must know the exact target contract [Address](/glossary#address).
+- You must know the correct TON value to attach.
+- You must confirm the active network matches the contract's deployment network.
+
+## What You Must Have Ready
+
+Before calling `sendTransaction`, verify these four parameters are explicitly set:
+
+1. **Target Address**: The base64-encoded address string of the deployed contract, with correct [Bounce](/glossary#bounce) and network flags.
+2. **Attached TON Value**: The raw nanoTON amount as a string. This covers gas and any value the contract logic requires. Use `toNano()` or `BigInt` math — never floating point.
+3. **Payload/Body**: The serialized cell converted to a base64 BOC string using `payload.toBoc().toString('base64')`.
+4. **Network Context**: Confirm the wallet and your RPC endpoint are both pointing to [Testnet](/glossary#testnet) or [Mainnet](/glossary#mainnet) consistently.
+
+## Packaging the Request
+
+Structure the transaction request for `sendTransaction`:
+
+- Set `to` to the target contract address.
+- Set `amount` to the nanoTON value as a string.
+- Set `payload` to the base64-encoded BOC of your constructed cell.
+- Do **not** attach a `stateInit` unless you are simultaneously deploying the contract (that is a different operation entirely).
+
+## What the Wallet Approval Step Means
+
+When you call `sendTransaction`, the wallet displays a confirmation popup to the user. The user sees the destination address and attached value. The wallet does **not** decode your payload — it cannot tell the user which specific contract operation will execute.
+
+If the user approves, the wallet signs the [Internal Message](/glossary#internal-message) with the user's private key and broadcasts it to the network. If the user rejects, `sendTransaction` throws an error that your app must handle gracefully.
+
+## What a Successful Initiation Looks Like
+
+When `sendTransaction` resolves without error:
+- The user pressed "Confirm."
+- The wallet signed and submitted the message to an RPC node.
+- Your app receives a response (typically a BOC hash).
+
+This is **initiation only**. It is not confirmation that the contract processed the call correctly.
+
+## What This Recipe Does Not Prove
+
+A successful `sendTransaction` resolution does **not** guarantee:
+- The validators accepted the transaction into a block.
+- The contract parsed the payload without errors.
+- The intended state change actually occurred.
+- Gas was sufficient for the full execution path.
+- The [Compute Phase](/glossary#compute-phase) exited with code 0.
+
+## Verifying the Contract Call
+
+After `sendTransaction` resolves, you must verify the on-chain result:
+
+1. **Poll the blockchain**: Use your [API Provider](/glossary#api-provider) to query the user's recent transactions or the target contract's transaction history.
+2. **Match the transaction**: Locate the outbound [Internal Message](/glossary#internal-message) by destination address, attached value, and timing.
+3. **Check the exit code**: Confirm the [Compute Phase](/glossary#compute-phase) returned exit code 0 and the [Action Phase](/glossary#action-phase) completed without errors.
+4. **Validate state changes**: If the contract exposes get methods, call them to confirm the expected state mutation occurred.
+
+For structured verification workflows, see [Verify a Transaction on Testnet](/recipes/verify-a-transaction-on-testnet).
+
+## What to Do If the Call Fails
+
+- **User rejected the popup**: Handle the rejection in your UI. Reset the flow state cleanly — do not freeze polling for a transaction that was never signed.
+- **Transaction not found after timeout**: The message may have been dropped by the RPC node. Retry the send or prompt the user to try again.
+- **Non-zero exit code**: The contract rejected the message. Check whether the [Opcode](/glossary#opcode) matched, the payload fields were correct, and the attached value met the contract's requirements. Shift to [Debug Failed Transactions](/skills/debug-failed-transactions) for systematic triage.
+- **Action phase failure**: The contract's compute logic succeeded but the resulting actions (outbound messages, state updates) failed. This often indicates insufficient attached value for forwarding costs.
+
+Run the [Contract Call Preflight](/checklists/contract-call-preflight) before every send to catch structural errors proactively.
+
+A [Jetton](/glossary#jetton) transfer is one of the most common specialized versions of this pattern, but it adds extra builder responsibilities around [jetton wallet](/glossary#jetton-wallet) context, token amount normalization, and transfer verification. Use [Transfer Jettons](/recipes/transfer-jettons) when that is your actual task.
+
+An [NFT](/glossary#nft) transfer is another common specialization, but the critical checks are item identity, current owner, recipient correctness, and post-send ownership verification. Use [Transfer an NFT](/recipes/transfer-an-nft) when that is your actual task.

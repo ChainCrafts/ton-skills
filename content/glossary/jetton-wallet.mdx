@@ -1,0 +1,25 @@
+---
+kind: glossary
+term: Jetton Wallet
+summary: A Jetton wallet is the per-holder contract that stores balance and processes transfers for one specific Jetton on TON.
+aliases:
+  - token wallet
+tags:
+  - contracts
+  - api
+skills:
+  - jettons
+  - wallets
+related:
+  - skill:work-with-jettons
+  - recipe:read-a-jetton-balance
+  - recipe:transfer-jettons
+  - glossary:jetton
+  - glossary:address
+---
+
+A Jetton wallet is the contract context that actually holds a specific holder's balance for a specific [Jetton](/glossary#jetton).
+
+Builders must not confuse it with the user's main TON wallet address. The TON wallet is the user's general account context. The Jetton wallet is the token-specific contract you usually care about for Jetton balance reads and Jetton transfer execution.
+
+This distinction matters directly in [Read a Jetton Balance](/recipes/read-a-jetton-balance) and [Transfer Jettons](/recipes/transfer-jettons). If your flow is actually about one unique item rather than fungible balance, switch mental models and follow the [NFT](/glossary#nft) path instead.

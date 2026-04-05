@@ -1,0 +1,24 @@
+---
+kind: glossary
+term: NFT Item
+summary: An NFT item is the exact TON contract context for one unique asset whose ownership and transfer state builders must handle explicitly.
+aliases:
+  - item
+  - nft item contract
+tags:
+  - contracts
+skills:
+  - wallets
+related:
+  - skill:work-with-nfts
+  - recipe:read-nft-collection-and-item
+  - recipe:transfer-an-nft
+  - glossary:nft
+  - glossary:nft-collection
+---
+
+An NFT item is the exact contract context for one unique [NFT](/glossary#nft) on TON.
+
+Builders must identify the exact NFT item before reading ownership or sending a transfer. Confusing one item with another, or confusing an item with its [nft collection](/glossary#nft-collection), is one of the easiest ways to ship a broken NFT flow.
+
+In TONSkills, this shows up directly in [Read an NFT Collection and Item](/recipes/read-nft-collection-and-item) and [Transfer an NFT](/recipes/transfer-an-nft).

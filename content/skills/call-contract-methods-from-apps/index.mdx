@@ -1,0 +1,78 @@
+# Call Contract Methods from Apps
+
+Calling a contract method from an app is the act of sending a state-changing [Internal Message](/glossary#internal-message) to a deployed smart contract, carrying a structured [Payload](/glossary#payload) that tells the contract exactly which operation to execute and with what parameters.
+
+This is fundamentally different from a plain TON transfer, a read-only get method, or a contract deployment — even though all four operations flow through the same wallet signature interface.
+
+## How This Differs from Other Operations
+
+- **Plain TON Transfer**: Sends value with an empty body or a text comment. The destination address does not need to interpret a structured payload; it simply receives funds.
+- **Get Method**: A read-only, off-chain evaluation of contract logic. No transaction is broadcast, no gas is spent, and no state changes persist. See [Call a Get Method](/recipes/call-a-get-method).
+- **Contract Deployment**: Attaches a [StateInit](/glossary#stateinit) to initialize new code on-chain. A contract call targets an already-deployed contract.
+- **Contract Method Call**: Sends a message with a specific [Opcode](/glossary#opcode) and structured fields in its body, instructing the target contract to execute a particular code path and mutate its on-chain state.
+
+One of the most common real-world examples is a [Jetton](/glossary#jetton) transfer, where the app prepares a token-specific payload and routes it through the sender's [jetton wallet](/glossary#jetton-wallet) context.
+
+Another common builder-facing example is an [NFT](/glossary#nft) transfer, where the app must target the exact [nft item](/glossary#nft-item), not just "the collection," and later verify that ownership changed as intended.
+
+## What the App Is Responsible For
+
+Your application must determine and prepare every parameter before handing the request to the wallet:
+
+1. **Target Contract [Address](/glossary#address)**: The exact deployed address on the correct network. A wrong address silently sends your user's TON to the wrong contract or a nonexistent account.
+2. **Payload/Body Construction**: Build the [Cell](/glossary#cell) that encodes the intended [Opcode](/glossary#opcode) and all required fields in the exact order the contract expects. This is the most error-prone step. See [Build a Payload for a Contract Call](/recipes/build-a-payload-for-a-contract-call).
+3. **Attached TON Value**: Many contract operations require a minimum amount of TON to cover gas and internal forwarding costs. Attaching too little causes the transaction to fail; attaching too much may leave excess funds locked in the contract.
+4. **Network Selection**: Explicitly confirm whether you are targeting [Testnet](/glossary#testnet) or [Mainnet](/glossary#mainnet). Mismatches cause silent failures.
+5. **Wallet Handoff**: Package everything into a `sendTransaction` request via [TON Connect](/glossary#ton-connect) and present it to the user for approval.
+
+## What the Wallet Is Responsible For
+
+The wallet controls the user's private keys and handles:
+- Displaying the transaction intent to the user for review.
+- Capturing explicit human approval (the popup).
+- Signing the transaction and broadcasting it to validators.
+
+The wallet does **not** validate whether your payload is correct, whether the opcode matches the contract's expectations, or whether the attached value is sufficient. That responsibility stays entirely with your app.
+
+## Why Payload Shape, Opcode, and Message Context Matter
+
+A contract determines which logic path to execute by reading the first 32 bits of the incoming message body — the [Opcode](/glossary#opcode). If the opcode is wrong, the contract may reject the message entirely, execute a different operation than intended, or silently swallow the funds.
+
+The remaining body fields must match the contract's expected layout exactly: types, order, and bit widths. There is no universal ABI enforcement on TON. You must know the contract's interface from its source code, documentation, or reference implementation.
+
+For the mental model behind internal vs external message flows, see [Internal vs External Messages](/compare/internal-vs-external-messages).
+
+## Wallet Approval Is Not Contract Success
+
+When a user taps "Confirm" in their wallet, the wallet broadcasts the signed message. This proves the user authorized the action. It does **not** prove:
+- Validators accepted the transaction.
+- The contract parsed the payload successfully.
+- The intended state change occurred.
+- Gas was sufficient for the entire execution path.
+
+You must always verify the outcome on-chain after the wallet returns. Treating wallet approval as proof of contract success is the single most dangerous assumption in app-to-contract flows.
+
+## Common Mistakes
+
+- **Confusing get methods with state-changing calls**: Calling a read-only get method named `withdraw` does not actually withdraw anything. State changes require a signed, broadcast transaction.
+- **Sending to the wrong contract address**: A valid-looking address on the wrong network or pointing to a different contract causes silent fund loss.
+- **Attaching the wrong TON amount**: Undervaluing gas causes the [Compute Phase](/glossary#compute-phase) or [Action Phase](/glossary#action-phase) to fail. Overvaluing without a refund mechanism locks excess funds.
+- **Using the wrong payload layout**: Swapped fields, incorrect bit widths, or a missing opcode cause the contract to reject or misinterpret the message entirely.
+- **Not knowing the contract's expected opcode**: Without verifying the exact opcode the contract routes on, you risk triggering fallback logic or outright rejection.
+- **Skipping post-call verification**: Assuming the call succeeded because the wallet popup closed. Always verify the resulting transaction on-chain.
+
+## Execution Path
+
+Break contract-call flows into two distinct steps:
+1. **[Build a Payload for a Contract Call](/recipes/build-a-payload-for-a-contract-call)** — construct the correctly encoded message body.
+2. **[Send a Contract Call from Wallet](/recipes/send-a-contract-call-from-wallet)** — dispatch the payload through the wallet and handle the result.
+
+If your contract-call use case is specifically a fungible token flow, continue to [Work with Jettons](/skills/work-with-jettons) and [Transfer Jettons](/recipes/transfer-jettons) for the Jetton-specialized path.
+
+If your contract-call use case is specifically an NFT ownership flow, continue to [Work with NFTs](/skills/work-with-nfts), [Read an NFT Collection and Item](/recipes/read-nft-collection-and-item), and [Transfer an NFT](/recipes/transfer-an-nft).
+
+Run the [Contract Call Preflight](/checklists/contract-call-preflight) checklist before every contract call to catch structural errors early.
+
+## What Comes Next
+
+Once your contract calls land correctly and you verify their on-chain outcomes, you have closed the loop between app builders and contract builders. If a call fails unexpectedly, shift to [Debug Failed Transactions](/skills/debug-failed-transactions) to triage the root cause through [Compute Phase](/glossary#compute-phase) and [Action Phase](/glossary#action-phase) analysis.

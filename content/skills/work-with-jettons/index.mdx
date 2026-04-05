@@ -1,0 +1,77 @@
+# Work with Jettons
+
+In practical TON builder terms, working with [Jettons](/glossary#jetton) means handling a token flow built from standard TON contracts and messages, not just sending plain TON to another wallet.
+
+Builders usually hit this skill right after they can read state, send TON, and call contracts from apps. Jetton flows combine all three: you need to identify the correct token, read the right balance source, build the right transfer intent, and verify the result after the wallet hands the message off.
+
+## How Jetton Flows Differ
+
+- **Plain TON transfer**: You send native TON value to a destination [Address](/glossary#address). The payload is often empty or just a comment.
+- **Generic contract call**: You send a structured [Payload](/glossary#payload) with a contract-specific [Opcode](/glossary#opcode) to some deployed contract.
+- **Jetton flow**: You are sending a standard token operation through a [jetton wallet](/glossary#jetton-wallet) contract that represents one holder's balance for one Jetton. It is a contract-call pattern, but with a very common, builder-facing mental model.
+
+That distinction matters because a Jetton balance is not the user's TON balance, and a Jetton transfer is not just "send some tokens to an address."
+
+## The Contracts You Need To Recognize
+
+Two pieces matter in almost every Jetton integration:
+
+- **Jetton master**: The contract that defines the token itself and anchors token-level identity.
+- **Jetton wallet**: The per-holder contract that actually stores balance and processes transfers for that holder.
+
+Builders need to understand this split because most practical tasks depend on it:
+- Reading a user's Jetton balance means identifying the correct Jetton wallet context.
+- Sending Jettons means sending the transfer intent through the sender's Jetton wallet, not treating the user's main TON wallet balance as the token balance.
+- Verifying the result means checking that the expected Jetton movement happened, not just that the wallet signed something.
+
+## App Responsibility vs Wallet Responsibility
+
+**The app is responsible for:**
+- Identifying the intended [Jetton](/glossary#jetton) and correct network ([Testnet](/glossary#testnet) or [Mainnet](/glossary#mainnet)).
+- Resolving the right owner and [jetton wallet](/glossary#jetton-wallet) address context for the flow.
+- Handling amounts safely with decimals-aware integer math.
+- Building the transfer request with the correct destination, [Payload](/glossary#payload), attached TON value, and any required [query_id](/glossary#query-id).
+- Verifying on-chain afterward that the intended Jetton transfer actually happened.
+
+**The wallet is responsible for:**
+- Showing the user a transaction approval prompt.
+- Capturing explicit approval or rejection.
+- Signing and broadcasting the request.
+
+The wallet does **not** confirm that you picked the right Jetton, the right Jetton wallet, the right units, or the right message layout. Those failures still belong to the app.
+
+## Why Query IDs, Attached TON, and Message Shape Matter
+
+Jetton flows are usually straightforward only when the builder understands the message expectations ahead of time.
+
+- **`query_id`** helps distinguish one transfer intent from another when you need to correlate or verify a specific operation.
+- **Attached TON value** often matters because the Jetton transfer path may need TON for gas and forwarding behavior. A Jetton transfer is not "free" just because the asset being moved is not native TON.
+- **Message shape** matters because Jetton transfers are still contract messages. If the payload layout is wrong, the transfer can fail even when the wallet popup succeeds.
+
+## Common Mistakes
+
+- **Confusing TON balance with Jetton balance**: A funded TON wallet does not tell you anything about the holder's balance for a specific Jetton.
+- **Using the wrong Jetton wallet**: Jetton wallet context is per holder and per Jetton. A wallet address that is correct for one Jetton is not automatically correct for another.
+- **Mishandling decimals**: Display amounts and on-chain units are not interchangeable. Convert deliberately and always use integer math.
+- **Treating Jetton transfer like plain TON send**: The operation goes through a token-specific contract flow, not a bare value transfer.
+- **Skipping verification**: Wallet approval proves the user authorized the send. It does not prove the intended Jetton transfer settled correctly.
+
+## Execution Path
+
+Use these two concrete tasks as the implementation path:
+
+1. [Read a Jetton Balance](/recipes/read-a-jetton-balance)
+2. [Transfer Jettons](/recipes/transfer-jettons)
+
+Run the [Jetton Integration Safety](/checklists/jetton-integration-safety) checklist before shipping any Jetton flow.
+
+If you are deciding between fungible and non-fungible asset models, compare this path with [Jetton vs NFT Assets](/compare/jetton-vs-nft-assets).
+
+## What Comes Next
+
+This skill builds directly on:
+- [Read Wallet and Contract State](/skills/read-wallet-and-contract-state)
+- [Send TON and Verify Transactions](/skills/send-ton-and-verify-transactions)
+- [Call Contract Methods from Apps](/skills/call-contract-methods-from-apps)
+
+If a Jetton transfer lands unexpectedly or fails during execution, continue with [Debug Failed Transactions](/skills/debug-failed-transactions).

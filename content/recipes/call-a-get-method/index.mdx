@@ -1,6 +1,6 @@
 # Call a Get Method
 
-Use this recipe when you need to specifically read custom formatted state exposed by a smart contract, such as its owner configuration, Jetton circulating supply, or internal system status flags.
+Use this recipe when you need to specifically read custom formatted state exposed by a smart contract, such as its owner configuration, [Jetton](/glossary#jetton) circulating supply, [NFT](/glossary#nft) ownership state, or internal system status flags.
 
 ## Prerequisites
 
@@ -27,3 +27,9 @@ If the result strictly looks erroneous or the extraction throws an exception:
 - Check contract deployment: Verify the target contract actually exists and is active on the network you queried. Querying uninitialized contracts yields a noticeable exit code failure directly from the TVM.
 
 Apply the [Read Flow Debugging](/checklists/read-flow-debugging) system if values remain completely uninterpretable.
+
+## Get Methods Are Not Contract Calls
+
+A get method reads state but cannot change it. If you need to trigger an on-chain state change — incrementing a counter, transferring ownership, executing a swap — you need to send a signed transaction with a structured [Payload](/glossary#payload). See [Call Contract Methods from Apps](/skills/call-contract-methods-from-apps) for the complete flow.
+
+If your practical task is reading one holder's Jetton balance rather than learning the generic pattern, go straight to [Read a Jetton Balance](/recipes/read-a-jetton-balance). If your task is confirming the correct [nft collection](/glossary#nft-collection) or [nft item](/glossary#nft-item) before transfer, go to [Read an NFT Collection and Item](/recipes/read-nft-collection-and-item).

@@ -43,6 +43,12 @@ Always run your logic through the [Transaction Verification Preflight](/checklis
 
 ## What Comes Next
 
-Once you comfortably assemble payloads, dispatch signatures, and robustly verify their finality natively, you are seamlessly prepared to officially evolve from transferring TON specifically to initializing raw custom logic definitively. Your next robust builder step is to formally [Deploy a Minimal Contract](/skills/deploy-a-minimal-contract).
+Once you comfortably send plain TON transfers and verify their finality, you are prepared to handle more complex interactions. If the destination contract expects a structured message body with an [Opcode](/glossary#opcode) and [Payload](/glossary#payload) — not just a value transfer — proceed to [Call Contract Methods from Apps](/skills/call-contract-methods-from-apps).
 
-If your verification workflows ever securely reveal an unexpected native failure, explicitly shift your architecture toward [Debug Failed Transactions](/skills/debug-failed-transactions).
+If the user is moving a [Jetton](/glossary#jetton), do **not** treat it as "the same thing but with a token amount." That is a different contract flow with [jetton wallet](/glossary#jetton-wallet) context, token units, and different verification requirements. Continue to [Work with Jettons](/skills/work-with-jettons) or compare the mental models in [TON vs Jetton Transfers](/compare/ton-vs-jetton-transfers).
+
+If the user is moving an [NFT](/glossary#nft), do **not** treat it as "a TON send with metadata." That is a specialized item-ownership flow where the exact [nft item](/glossary#nft-item), current owner, and post-send ownership verification matter more than amount handling. Continue to [Work with NFTs](/skills/work-with-nfts) or compare asset models in [Jetton vs NFT Assets](/compare/jetton-vs-nft-assets).
+
+If you need to deploy your own contract first, move to [Deploy a Minimal Contract](/skills/deploy-a-minimal-contract).
+
+If your verification workflows reveal an unexpected failure, shift to [Debug Failed Transactions](/skills/debug-failed-transactions).

@@ -1,0 +1,63 @@
+# Jetton vs NFT Assets
+
+Builders often make the same mistake with both asset types: they see a wallet prompt and assume the integration model is basically the same. It is not.
+
+[Jettons](/glossary#jetton) and [NFTs](/glossary#nft) are different asset models with different operational risks.
+
+## What Each Asset Model Is Actually Doing
+
+- **Jetton**: Represents fungible balance. The builder cares about token identity, per-holder [jetton wallet](/glossary#jetton-wallet) context, and amount handling.
+- **NFT**: Represents one unique item. The builder cares about exact [nft item](/glossary#nft-item) identity, current owner, and ownership transfer.
+
+If you treat both as "token transfers," you will eventually verify the wrong thing.
+
+## What Builders Must Know Before Integrating
+
+For Jettons, you usually need:
+- the exact Jetton identity
+- the correct sender Jetton wallet context
+- the token amount in raw units
+- the transfer payload and attached TON assumptions
+
+For NFTs, you usually need:
+- the exact NFT item address
+- the current owner
+- the intended recipient
+- the transfer payload and attached TON assumptions
+- any collection context needed for discovery or trust decisions
+
+## Why Balance Logic and Ownership Logic Differ
+
+Jetton flows are balance-oriented:
+- you read a fungible amount
+- you normalize decimals
+- you verify token movement in the expected amount
+
+NFT flows are ownership-oriented:
+- you identify one exact item
+- you confirm who owns it right now
+- you verify the owner changed to the intended recipient
+
+This is the core mental model difference. Jettons ask "how much?" NFTs ask "which exact item, owned by whom?"
+
+## Why Transfer Expectations Differ
+
+A Jetton transfer can be wrong because:
+- the amount was normalized incorrectly
+- the wrong Jetton wallet was used
+- the token movement was verified incorrectly
+
+An NFT transfer can be wrong because:
+- the wrong item was targeted
+- the owner was stale before send
+- the transaction existed but the intended ownership change never happened
+
+The wallet popup looks similar in both cases, but the post-send proof is different.
+
+## TONSkills Recommendation
+
+If your feature is fundamentally about fungible balances, use the Jetton path from the start. Go to [Work with Jettons](/skills/work-with-jettons), then [Read a Jetton Balance](/recipes/read-a-jetton-balance) and [Transfer Jettons](/recipes/transfer-jettons).
+
+If your feature is fundamentally about one unique item and its owner, use the NFT path from the start. Go to [Work with NFTs](/skills/work-with-nfts), then [Read an NFT Collection and Item](/recipes/read-nft-collection-and-item) and [Transfer an NFT](/recipes/transfer-an-nft).
+
+Do not treat NFTs as Jettons with a quantity of one. That shortcut breaks read logic, transfer logic, and verification logic.

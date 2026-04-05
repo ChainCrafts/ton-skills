@@ -8,6 +8,8 @@ You must build robust read workflows before you attempt write workflows, because
 
 Builders most commonly read four types of state:
 - **Wallet Balance**: To verify a user has enough TON to cover gas before prompting a signature workflow.
+- **Jetton Balance**: To confirm how much of a specific [Jetton](/glossary#jetton) a holder actually has in the relevant [jetton wallet](/glossary#jetton-wallet) context.
+- **NFT State**: To confirm which exact [nft item](/glossary#nft-item) you are working with, who owns it now, and whether any [nft collection](/glossary#nft-collection) context matters before action.
 - **Wallet Seqno**: To explicitly track the [Seqno](/glossary#seqno) parameter when ensuring transaction ordering.
 - **Contract Get Methods**: To execute a read-only script defined on a smart contract that returns computed state.
 - **Contract Native Data**: To inspect the raw underlying data cell of an account (less common during runtime, more common in backend indexing).
@@ -28,15 +30,19 @@ The practical difference is cost and consensus:
 - **Assuming stale values are impossible**: API providers cache aggressively. If you check a balance instantly after a send, you might get the pre-send balance.
 - **Misunderstanding seqno**: Caching `seqno` for too long guarantees transaction failure if the user executes another action in parallel. Always fetch `seqno` freshly just before prompt.
 - **Confusing get methods with write calls**: Get methods only read data. Even if a get method has logic that looks like it modifies variables, it cannot persist changes to the blockchain.
+- **Confusing TON balance with Jetton balance**: A user's main wallet balance does not tell you how much of a specific [Jetton](/glossary#jetton) they hold. That balance usually lives in a [jetton wallet](/glossary#jetton-wallet) contract.
+- **Confusing collection and item context for NFTs**: Reading an [nft collection](/glossary#nft-collection) does not automatically prove ownership or identity for one exact [nft item](/glossary#nft-item).
 
 ## Execution Paths
 
 Move to execution with these scoped builder tasks:
 - [Read Wallet Balance and Seqno](/recipes/read-wallet-balance-and-seqno)
 - [Call a Get Method](/recipes/call-a-get-method)
+- [Read a Jetton Balance](/recipes/read-a-jetton-balance)
+- [Read an NFT Collection and Item](/recipes/read-nft-collection-and-item)
 
 Run the [Read Flow Debugging](/checklists/read-flow-debugging) preflight to validate your assumptions.
 
 ## What Comes Next
 
-Once you can confidently read state, you are fully prepared to build transaction payloads and safely prompt for a signature. Ultimately, this leads to [sending TON and verifying transaction finality](/skills/send-ton-and-verify-transactions).
+Once you can confidently read state, you are fully prepared to build transaction payloads and safely prompt for a signature. For plain TON transfers, this leads to [sending TON and verifying transaction finality](/skills/send-ton-and-verify-transactions). For state-changing contract interactions — where the message body carries an [Opcode](/glossary#opcode) and structured [Payload](/glossary#payload) — proceed to [Call Contract Methods from Apps](/skills/call-contract-methods-from-apps). If the next builder step is fungible token handling rather than native TON, continue to [Work with Jettons](/skills/work-with-jettons). If the next builder step is unique asset ownership and transfer, continue to [Work with NFTs](/skills/work-with-nfts).

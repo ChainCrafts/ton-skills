@@ -1,0 +1,90 @@
+# Work with NFTs
+
+In practical TON builder terms, working with an [NFT](/glossary#nft) means handling ownership and transfer flow for a unique on-chain item, not managing a fungible balance.
+
+Builders usually reach this skill after they can read state, send TON, and send structured contract calls. NFT work combines those capabilities in a tighter identity-sensitive flow: you need to identify the correct [nft collection](/glossary#nft-collection) or [nft item](/glossary#nft-item), confirm the current owner, prepare the right transfer message, and verify that ownership actually changed after sending.
+
+## How NFT Flows Differ
+
+- **Plain TON transfer**: You move native TON value to a destination [Address](/glossary#address).
+- **Jetton transfer**: You move fungible token balance through token-specific contracts and amount handling.
+- **Generic contract call**: You send a structured [Payload](/glossary#payload) with a contract-specific [Opcode](/glossary#opcode) to trigger some state change.
+- **NFT flow**: You are working with a unique asset where the exact item identity and current owner matter more than amount math.
+
+That difference matters because NFT mistakes are rarely "wrong amount" mistakes. They are usually "wrong item," "wrong owner," or "wrong network" mistakes.
+
+## The Contracts You Need To Recognize
+
+Two pieces matter in most TON NFT integrations:
+
+- **NFT collection**: The contract context that groups related NFT items and often anchors collection-level discovery or metadata.
+- **NFT item**: The contract context for one unique asset whose ownership and transfer status you actually need to read or change.
+
+Builders must keep these roles separate:
+- Reading collection-level information does not automatically prove anything about one exact item.
+- Transferring an NFT means targeting the correct item contract, not the collection contract.
+- Verifying success means confirming the intended item's owner changed as expected.
+
+## What Builders Need To Understand
+
+NFT integrations become reliable only when the builder understands all of the following:
+
+- **Collection context**: Which collection the item belongs to, if that distinction matters for discovery or trust decisions.
+- **Item identity**: The exact [nft item](/glossary#nft-item) address being read or transferred.
+- **Owner context**: Who owns the item right now, before the user signs anything.
+- **Metadata/read flow**: Which reads are collection-level, which are item-level, and which fields are only useful for display versus operational safety.
+- **Transfer flow**: Which message actually initiates the item transfer, how much TON must be attached, and what evidence proves the ownership move happened.
+
+## App Responsibility vs Wallet Responsibility
+
+**The app is responsible for:**
+- Identifying the intended [nft collection](/glossary#nft-collection) and exact [nft item](/glossary#nft-item).
+- Confirming the ownership context before sending.
+- Reading the right state before action.
+- Building the transfer intent with the correct destination, [Payload](/glossary#payload), and any relevant [Opcode](/glossary#opcode).
+- Selecting the correct network ([Testnet](/glossary#testnet) or [Mainnet](/glossary#mainnet)).
+- Verifying afterward that the intended ownership change actually happened.
+
+**The wallet is responsible for:**
+- Showing the user an approval prompt.
+- Capturing approval or rejection.
+- Signing and broadcasting the request.
+
+The wallet does **not** confirm that you picked the right NFT item, the right collection context, the right recipient, or the right verification target.
+
+## Why Identity Matters More Than Amount Here
+
+In NFT flows, the hardest production mistakes come from confusing addresses and ownership state:
+
+- You can send a well-formed transaction to the wrong NFT item.
+- You can read collection data and incorrectly assume it proves item ownership.
+- You can prompt the current wallet holder even though they are no longer the owner on-chain.
+- You can verify that a transaction existed without proving the intended item's owner changed.
+
+This is why ownership checks and item identity checks matter more than amount handling in NFT work.
+
+## Common Mistakes
+
+- **Confusing collection address with item address**: Collection-level reads do not mean you are acting on the correct item.
+- **Assuming fungible-token logic applies**: An NFT flow is not "Jettons without decimals."
+- **Not checking current owner before transfer**: Wallet connection alone does not prove the wallet still owns the NFT.
+- **Sending to the wrong NFT item**: A transfer message can be valid while still targeting the wrong asset.
+- **Not verifying the resulting ownership change**: Wallet approval or transaction appearance alone does not prove the NFT moved to the intended new owner.
+
+## Execution Path
+
+Use these two concrete tasks as the implementation path:
+
+1. [Read an NFT Collection and Item](/recipes/read-nft-collection-and-item)
+2. [Transfer an NFT](/recipes/transfer-an-nft)
+
+Run the [NFT Transfer Preflight](/checklists/nft-transfer-preflight) checklist before shipping any transfer flow.
+
+## What Comes Next
+
+This skill builds directly on:
+- [Read Wallet and Contract State](/skills/read-wallet-and-contract-state)
+- [Send TON and Verify Transactions](/skills/send-ton-and-verify-transactions)
+- [Call Contract Methods from Apps](/skills/call-contract-methods-from-apps)
+
+If you need to compare asset models before integrating, use [Jetton vs NFT Assets](/compare/jetton-vs-nft-assets). If an NFT transfer fails on-chain, continue with [Debug Failed Transactions](/skills/debug-failed-transactions).

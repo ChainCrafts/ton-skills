@@ -1,0 +1,25 @@
+---
+kind: glossary
+term: Jetton
+summary: A Jetton is a fungible token on TON that builders handle through token-specific contracts rather than as native TON balance.
+aliases:
+  - token
+  - ton token
+tags:
+  - contracts
+skills:
+  - jettons
+  - payments
+related:
+  - skill:work-with-jettons
+  - recipe:read-a-jetton-balance
+  - recipe:transfer-jettons
+  - compare:ton-vs-jetton-transfers
+  - glossary:jetton-wallet
+---
+
+A Jetton is the practical TON builder term for a fungible token implemented through standard TON contract flows.
+
+Builders encounter Jettons differently from native TON because the user's token balance does not live as their plain wallet balance. Reading and transferring Jettons means interacting with Jetton-specific contracts, message bodies, and verification logic.
+
+In TONSkills, Jettons show up most directly in [Work with Jettons](/skills/work-with-jettons), [Read a Jetton Balance](/recipes/read-a-jetton-balance), and [Transfer Jettons](/recipes/transfer-jettons). If you need the contrasting ownership model, compare them with [NFTs](/glossary#nft) in [Jetton vs NFT Assets](/compare/jetton-vs-nft-assets).

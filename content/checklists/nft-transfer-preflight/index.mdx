@@ -1,0 +1,41 @@
+# NFT Transfer Preflight
+
+Use this checklist before shipping any NFT transfer flow. It is designed to catch the mistakes that happen when builders confuse asset identity, ownership state, and wallet approval.
+
+## Asset Identity Correctness
+
+- [ ] The intended [nft item](/glossary#nft-item) is explicitly confirmed by address before any transfer request is built.
+- [ ] The app does not confuse the [nft collection](/glossary#nft-collection) address with the NFT item address.
+- [ ] The asset shown in the UI maps to the same NFT item address used in the transfer request.
+
+## Owner and Address Correctness
+
+- [ ] The current owner is confirmed on-chain before sending.
+- [ ] The connected wallet is confirmed to be the actor expected to initiate the transfer.
+- [ ] The target recipient [Address](/glossary#address) is explicitly confirmed before the wallet prompt appears.
+
+## Network and Environment Correctness
+
+- [ ] The active network ([Testnet](/glossary#testnet) or [Mainnet](/glossary#mainnet)) matches the NFT contracts being used.
+- [ ] The wallet session and the read/verification infrastructure are targeting the same network.
+- [ ] No part of the flow relies on implicit environment defaults for collection or item lookup.
+
+## Payload and Transfer Intent Correctness
+
+- [ ] The transfer [Payload](/glossary#payload) matches the NFT item contract's expected message structure.
+- [ ] If the flow depends on an [Opcode](/glossary#opcode), the correct operation code is being used.
+- [ ] If the flow uses a [query_id](/glossary#query-id), it is generated, captured, and understood before sending.
+- [ ] The team knows exactly what the transfer message is trying to do and which NFT item it targets.
+
+## Attached TON and Value Assumptions
+
+- [ ] The attached TON amount is explicitly chosen to cover gas and any forwarding assumptions in the NFT transfer path.
+- [ ] The team is not assuming that moving an NFT means attached TON can be ignored.
+- [ ] Excess attached TON behavior is understood before production use.
+
+## Post-Transfer Verification Handoff
+
+- [ ] Verification criteria are known before sending begins.
+- [ ] Wallet approval is treated only as user authorization, not as proof of final NFT transfer success.
+- [ ] The verification flow re-reads the NFT item and confirms ownership changed to the intended recipient.
+- [ ] If verification fails or on-chain execution is unexpected, the team knows to escalate into [Debug Failed Transactions](/skills/debug-failed-transactions).

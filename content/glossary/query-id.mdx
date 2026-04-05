@@ -1,0 +1,29 @@
+---
+kind: glossary
+term: Query ID
+summary: A query_id is a correlation field used in TON message flows to distinguish one contract intent from another.
+aliases:
+  - query_id
+  - query id
+tags:
+  - indexing
+  - contracts
+skills:
+  - jettons
+  - payments
+  - indexing
+related:
+  - skill:work-with-jettons
+  - recipe:transfer-jettons
+  - skill:work-with-nfts
+  - recipe:transfer-an-nft
+  - recipe:verify-a-transaction-on-testnet
+  - skill:indexing
+  - glossary:payload
+---
+
+`query_id` is the practical field builders use when they need to correlate a specific message intent with a later on-chain outcome.
+
+You will encounter it in transfer and contract-call flows where multiple similar messages may exist close together in time. Even if a library or standard flow helps populate it, builders should still recognize what it is for: distinguishing one intended operation from another during verification or indexing.
+
+In TONSkills, `query_id` appears most often in transfer verification, indexing flows, [Work with Jettons](/skills/work-with-jettons), and [Work with NFTs](/skills/work-with-nfts).

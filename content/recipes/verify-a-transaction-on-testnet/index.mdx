@@ -28,3 +28,7 @@ Never initially assume a consistently missing transaction equals a maliciously h
 Review the rigid [Transaction Verification](/checklists/transaction-verification) checklist parameters manually to securely confirm your programmatic polling loops are completely flawlessly sound before resorting to blaming generic ecosystem latency.
 
 If the transaction is successfully found but the payload effectively failed mathematically or bounced dynamically, seamlessly initiate the [Inspect a Failed Transaction](/recipes/inspect-a-failed-transaction) workflow cleanly.
+
+If the original action was a [Jetton](/glossary#jetton) transfer, verification must confirm the intended token movement in the relevant [jetton wallet](/glossary#jetton-wallet) flow rather than only proving that the wallet submitted a transaction.
+
+If the original action was an [NFT](/glossary#nft) transfer, verification must confirm that the intended [nft item](/glossary#nft-item) changed owner as expected rather than only proving that an outer transaction existed.

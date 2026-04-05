@@ -15,6 +15,10 @@ skills:
 related:
   - skill:send-ton-and-verify-transactions
   - recipe:deploy-contract-to-testnet
+  - recipe:build-a-payload-for-a-contract-call
+  - recipe:send-a-contract-call-from-wallet
+  - glossary:jetton-wallet
+  - glossary:nft-item
 ---
 
 A TON Address is the fundamental identifier for smart contracts and user wallets on the network. 
@@ -22,3 +26,5 @@ A TON Address is the fundamental identifier for smart contracts and user wallets
 Unlike simpler ecosystems, an address string in TON fundamentally embeds routing options natively in its base64 "User-Friendly" string representation. Specifically, an address string distinctly mathematically encodes whether it belongs to [Mainnet](/glossary#mainnet) or [Testnet](/glossary#testnet), identifies its explicit [workchain](/glossary#workchain), and defines whether it fundamentally safely expects inbound messages to cleanly "bounce" backward if a local runtime execution explicitly fails ([Bounceable](/glossary#bounce)).
 
 You must correctly cleanly synthesize precisely these address strings accurately when preparing outgoing transaction requests locally to guarantee definitively that the local target wallet specifically natively understands where to cleanly route resources securely.
+
+Builders should also keep one distinction clear: a user's main TON wallet address is not the same thing as a [Jetton Wallet](/glossary#jetton-wallet) address used to read or transfer a specific [Jetton](/glossary#jetton), and neither should be confused with the exact [NFT Item](/glossary#nft-item) address used to read or transfer one unique NFT.

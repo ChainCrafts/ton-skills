@@ -1,0 +1,43 @@
+# Contract Call Preflight
+
+Use this checklist before every state-changing contract call to catch structural, routing, and payload errors before the user signs.
+
+## Contract Target Correctness
+
+- [ ] The target contract [Address](/glossary#address) is explicitly confirmed against the deployed contract on the intended network.
+- [ ] The address format includes correct [Bounce](/glossary#bounce) flags for the target contract type.
+- [ ] If the contract was recently deployed, its existence has been verified via an [API Provider](/glossary#api-provider) query before attempting the call.
+
+## Network and Environment Correctness
+
+- [ ] The active network ([Testnet](/glossary#testnet) or [Mainnet](/glossary#mainnet)) matches the contract's deployment network exactly.
+- [ ] The wallet session and the RPC endpoint are both targeting the same network.
+- [ ] No ambient configuration is defaulting to a different network than intended.
+
+## Payload and Opcode Correctness
+
+- [ ] The [Opcode](/glossary#opcode) written as the first 32 bits of the [Payload](/glossary#payload) matches the exact operation the contract expects for this call.
+- [ ] All subsequent fields are written in the exact order, type, and bit width the contract's message handler reads them.
+- [ ] If the contract expects a `query_id`, it is present immediately after the opcode.
+- [ ] The payload has been finalized into a [Cell](/glossary#cell) and serialized to a BOC string correctly.
+
+## Attached Value Assumptions
+
+- [ ] The TON value attached to the transaction covers gas for the [Compute Phase](/glossary#compute-phase) and any internal forwarding the contract performs.
+- [ ] The value is calculated in nanoTONs using integer math — no floating point rounding is introduced.
+- [ ] If the contract requires a minimum deposit or value threshold, the attached amount meets or exceeds it.
+- [ ] Excess value behavior is understood: the contract either refunds surplus or retains it.
+
+## Wallet Approval Boundary
+
+- [ ] The application UI treats wallet approval as "the user authorized the send" — not as "the contract call succeeded."
+- [ ] If the user rejects the wallet popup, the application resets cleanly without entering a polling state.
+- [ ] No business logic executes (goods delivered, state updated, access granted) based solely on `sendTransaction` resolving.
+
+## Post-Call Verification Handoff
+
+- [ ] The builder has a plan to verify the resulting transaction on-chain after the wallet returns.
+- [ ] Success criteria are defined: expected exit code, expected state mutation, expected outbound messages.
+- [ ] If this call is actually a [Jetton](/glossary#jetton) flow, the builder has also reviewed [Jetton Integration Safety](/checklists/jetton-integration-safety).
+- [ ] If this call is actually an [NFT](/glossary#nft) flow, the builder has also reviewed [NFT Transfer Preflight](/checklists/nft-transfer-preflight).
+- [ ] If verification reveals a non-zero exit code or unexpected state, the builder knows to route to [Debug Failed Transactions](/skills/debug-failed-transactions).

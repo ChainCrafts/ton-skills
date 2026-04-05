@@ -22,10 +22,18 @@ related:
   - recipe:verify-transaction-flow
   - recipe:deploy-contract-to-testnet
   - recipe:write-sandbox-tests-for-a-counter
+  - recipe:build-a-payload-for-a-contract-call
+  - recipe:send-a-contract-call-from-wallet
+  - recipe:transfer-an-nft
+  - compare:internal-vs-external-messages
 ---
 
 An internal message is the core execution primitive on TON that flows strictly between on-chain actors (contracts and wallets).
 
 App and contract builders encounter them constantly: whenever a user approves a transaction, the wallet contract translates that intent by sending an internal message with your specified payload and value to the target app contract.
 
-They represent your entire send and call flow structure. Defining an internal message—its routing, attached TON value, and OP code flags—is how you actually trigger state changes or kick off a multi-contract cascade.
+They represent your entire send and call flow structure. Defining an internal message—its routing, attached TON value, and [Opcode](/glossary#opcode) flags—is how you actually trigger state changes or kick off a multi-contract cascade. For a breakdown of how internal messages differ from external messages in practice, see [Internal vs External Messages](/compare/internal-vs-external-messages).
+
+This matters directly in [Jetton](/glossary#jetton) integrations, where transfers execute as internal-message flows between token-specific [jetton wallet](/glossary#jetton-wallet) contracts rather than as plain native TON sends.
+
+It also matters directly in [NFT](/glossary#nft) integrations, where the ownership transfer is still an internal-message flow targeting the exact [nft item](/glossary#nft-item) contract rather than the broader [nft collection](/glossary#nft-collection).

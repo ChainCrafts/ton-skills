@@ -1,0 +1,77 @@
+# Read an NFT Collection and Item
+
+Use this recipe when you need to read TON [NFT](/glossary#nft) state correctly and determine whether you are looking at an [nft collection](/glossary#nft-collection) context or an exact [nft item](/glossary#nft-item) context.
+
+## Prerequisites
+
+- You know the target collection address, item address, or both.
+- You know which network you are reading from.
+- You have a working read client through an [API Provider](/glossary#api-provider) or equivalent SDK flow.
+- You know what decision this read will support: discovery, ownership confirmation, transfer preparation, or debugging.
+
+## What You Must Know Before Reading
+
+Before you start, explicitly confirm:
+
+1. **Target identity**: Are you trying to read a collection, a specific item, or both?
+2. **Owner context**: If this read will support a transfer flow, whose ownership are you expecting to confirm?
+3. **Network context**: The collection and item addresses must belong to the same intended network.
+
+If those three inputs are fuzzy, your read results will not be operationally safe.
+
+## Distinguish Collection Reads from Item Reads
+
+This is the first important TON-native distinction:
+
+- **Collection-level reads** tell you about the broader NFT set and may help with discovery, indexing, or collection identity.
+- **Item-level reads** tell you about one exact NFT, including the ownership context you actually need before transfer.
+
+Do not collapse those into one abstraction. A collection read can be useful for understanding where an item belongs. It does not replace reading the item contract you intend to act on.
+
+## Read Ownership and State Practically
+
+In a practical builder workflow:
+
+1. Read the exact address you believe is the [nft item](/glossary#nft-item).
+2. Extract the operational fields you need, especially current owner and any item identity data your integration depends on.
+3. If the collection context matters, read the [nft collection](/glossary#nft-collection) separately and compare the result against your expected item context.
+4. Treat metadata and display fields as supportive context, not as proof that you are holding the correct transfer target.
+
+If the contract exposes get methods, use the same discipline as [Call a Get Method](/recipes/call-a-get-method): know the exact method name, know the return order, and decode fields in the exact sequence the contract defines.
+
+## Interpret the Result Safely
+
+A safe interpretation means you can answer all of these questions clearly:
+
+- Which exact address is the NFT item I am about to show or use?
+- What contract or data proved the current owner?
+- Does the network match the environment the user is currently in?
+- If I also read the collection, does it support rather than contradict the item identity I expect?
+
+If you cannot answer those questions directly from the read result, you are not ready for transfer.
+
+## Sanity-Check Item Identity and Ownership
+
+Before moving on:
+
+- Confirm you are not using the collection address where the flow expects an item address.
+- Confirm the current owner matches the actor who is expected to initiate the next step.
+- Confirm the item identity shown in the UI is backed by the same item address you just read.
+- Confirm the network is explicit and not inferred from ambient app state.
+
+## Common Mistakes and Debugging Signals
+
+- **Collection data looks valid, but owner is missing**: You are probably reading the collection when the flow needs the item.
+- **Owner result conflicts with connected wallet**: The wallet may no longer own the item, or you may be reading the wrong NFT item.
+- **Read result is empty or nonsensical**: Re-check address type, network, and get-method decoding order.
+- **UI shows one asset, but backend tracks another address**: Your discovery logic and item identity mapping are out of sync.
+
+Use [Read Flow Debugging](/checklists/read-flow-debugging) if the raw read path itself is unstable.
+
+## What This Recipe Does Not Do Yet
+
+This recipe does **not** initiate a transfer, construct a transfer [Payload](/glossary#payload), or prove post-transfer ownership change. It only gets you to a safe understanding of which NFT contract and owner state you are actually working with.
+
+## Immediate Next Step
+
+Once the item identity and owner are confirmed, continue to [Transfer an NFT](/recipes/transfer-an-nft) for the wallet-connected transfer flow, and use [NFT Transfer Preflight](/checklists/nft-transfer-preflight) before sending.

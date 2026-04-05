@@ -1,0 +1,23 @@
+---
+kind: glossary
+term: NFT Collection
+summary: An NFT collection is the contract context that groups related NFT items and supports collection-level discovery and identity on TON.
+aliases:
+  - collection
+  - nft collection contract
+tags:
+  - contracts
+skills:
+  - messages
+related:
+  - skill:work-with-nfts
+  - recipe:read-nft-collection-and-item
+  - glossary:nft
+  - glossary:nft-item
+---
+
+An NFT collection is the TON contract context that groups related [NFT](/glossary#nft) items and often anchors collection-level discovery or metadata reads.
+
+Builders must not confuse collection-level reads with item-level reads. The collection can help you understand where an item belongs, but transfer and ownership checks usually depend on the exact [nft item](/glossary#nft-item) contract.
+
+In TONSkills, this matters most when you [Read an NFT Collection and Item](/recipes/read-nft-collection-and-item) and when you prepare a transfer in [Work with NFTs](/skills/work-with-nfts).

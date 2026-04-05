@@ -1,0 +1,110 @@
+# Transfer an NFT
+
+Use this recipe when you have a connected wallet and need to transfer a specific [NFT](/glossary#nft) through a wallet-approved flow, then verify that the intended [nft item](/glossary#nft-item) changed ownership correctly.
+
+## Prerequisites
+
+- You have an active [TON Connect](/glossary#ton-connect) wallet session.
+- You have already identified the exact [nft item](/glossary#nft-item) being transferred.
+- You have confirmed the current owner and intended recipient.
+- You know the active network and it matches the NFT contracts you are targeting.
+- You are prepared to verify the ownership result after sending.
+
+## What You Must Have Ready
+
+Before you ask the wallet to sign anything, explicitly confirm:
+
+1. **Item identity**: The exact NFT item address the user intends to transfer.
+2. **Ownership context**: The current owner on-chain matches the actor expected to initiate the transfer.
+3. **Recipient context**: The target recipient address is finalized and displayed clearly.
+4. **Transfer message**: The request uses the correct [Payload](/glossary#payload) and operation shape for the NFT item flow.
+5. **Attached TON value**: The request includes the TON needed for gas and any transfer-specific forwarding expectations.
+6. **Verification plan**: You know what evidence will prove the NFT moved after the wallet returns.
+
+## Why This Differs from Plain TON and Jetton Transfers
+
+A plain TON transfer mostly moves native value to a destination [Address](/glossary#address).
+
+A [Jetton](/glossary#jetton) transfer moves fungible balance through token-specific wallet contracts, where amount handling and decimals are central.
+
+An NFT transfer is different:
+- the exact item identity matters more than amount math
+- the current owner must be correct before the send
+- the transfer request still behaves like a contract-call flow
+- verification must confirm ownership change for the intended item, not just that a transaction existed
+
+This is why NFT transfer sits at the intersection of read-state discipline, contract-call construction, and post-send verification.
+
+## Prepare the Transfer Request
+
+In practical terms, the request usually needs:
+
+- the exact [nft item](/glossary#nft-item) contract context
+- the intended recipient address
+- the transfer body encoded as the correct [Payload](/glossary#payload)
+- the expected transfer [Opcode](/glossary#opcode) if the flow exposes one explicitly
+- a `query_id` when the NFT flow or your verification logic depends on one
+- enough attached TON to cover execution and forwarding assumptions
+
+If you are building the body manually, use the same discipline as [Build a Payload for a Contract Call](/recipes/build-a-payload-for-a-contract-call). An NFT transfer is not a generic "send some data" flow. The target item contract expects a specific message layout.
+
+## Where Payload, Opcode, and Query Context Fit
+
+- **Payload**: Encodes the NFT transfer intent and the fields the item contract expects.
+- **Opcode**: Identifies the intended NFT transfer operation when the contract routes on message type.
+- **`query_id`**: Helps distinguish this transfer from another similar message when your flow needs correlation or later verification.
+
+Capture those values when you build the transfer request, not after the wallet prompt.
+
+## Think Carefully About Attached TON Value
+
+A common mistake is assuming the NFT itself is the asset being moved, so attached TON does not matter.
+
+In practice, NFT transfer execution may still require attached TON for gas and forwarding behavior. Too little attached TON can cause the transfer path to fail even when the wallet popup succeeds. Treat attached value as an explicit part of the transfer intent.
+
+## What Wallet Approval Means
+
+When the user approves in the wallet:
+- the user authorized the request
+- the wallet signed it
+- the wallet submitted it to the network
+
+It does **not** prove:
+- the intended NFT item was the one targeted
+- the item contract accepted the payload
+- the new owner became the intended recipient
+- the transfer settled successfully on-chain
+
+## What a Successful Initiation Looks Like
+
+A successful initiation means the wallet accepted and broadcast the request without immediate rejection. Treat that as "NFT transfer requested," not "NFT transfer completed."
+
+## What This Recipe Still Does Not Prove
+
+Even after a clean wallet handoff, you still have not proved:
+
+- the transaction was included and executed successfully
+- the correct NFT item was affected
+- the ownership state changed to the intended recipient
+
+Those must be verified explicitly after send.
+
+## Verify the Intended NFT Transfer
+
+After the wallet returns:
+
+1. Poll for the resulting transaction using the owner or item context your verification flow relies on.
+2. Match the transaction to the intended NFT transfer request, not just to a successful wallet callback.
+3. Re-read the NFT item state and confirm the owner changed to the intended recipient.
+4. If your flow depends on collection context, confirm the item still maps to the expected collection after the transfer.
+
+Use [Verify a Transaction on Testnet](/recipes/verify-a-transaction-on-testnet) for the base verification workflow, then adapt it to prove NFT ownership change rather than only outer transaction delivery.
+
+## What To Do If The Transfer Fails
+
+- **User rejects the wallet prompt**: Stop the flow cleanly and do not start post-send verification.
+- **Transaction cannot be found**: Re-check network selection, sender context, and the verification target you are polling.
+- **Transaction exists but ownership did not change**: Re-check item identity, current owner, payload layout, `query_id`, and attached TON assumptions.
+- **Execution fails on-chain**: Continue with [Debug Failed Transactions](/skills/debug-failed-transactions) for structured triage.
+
+Before shipping, run the [NFT Transfer Preflight](/checklists/nft-transfer-preflight) checklist.

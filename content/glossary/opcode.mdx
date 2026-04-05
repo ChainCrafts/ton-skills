@@ -1,0 +1,25 @@
+---
+kind: glossary
+term: Opcode
+summary: A 32-bit integer at the start of a TON message body that identifies which operation the receiving contract should execute.
+aliases:
+  - op
+  - operation code
+tags:
+  - contracts
+skills:
+  - messages
+related:
+  - recipe:build-a-payload-for-a-contract-call
+  - recipe:send-a-contract-call-from-wallet
+  - recipe:transfer-an-nft
+  - glossary:payload
+  - glossary:internal-message
+  - glossary:exit-code
+---
+
+An opcode is the first 32 bits of a contract message [Payload](/glossary#payload). The receiving contract reads this integer to decide which handler to invoke for the incoming [Internal Message](/glossary#internal-message).
+
+Builders care about opcodes because sending the wrong value causes the contract to either reject the message with a specific [Exit Code](/glossary#exit-code), execute a completely different operation, or silently do nothing. There is no network-level enforcement that your opcode is correct — the responsibility is entirely on the sender.
+
+You encounter opcodes whenever you [Build a Payload for a Contract Call](/recipes/build-a-payload-for-a-contract-call). Standard TON interfaces like [Jetton](/glossary#jetton) transfers and [NFT](/glossary#nft) operations define well-known opcodes in their TEP specifications.
