@@ -1,0 +1,37 @@
+# Deploy Contract to Testnet
+
+Use this concrete recipe to systematically deploy a minimal contract onto the TON testnet and verifiably confirm that it actually legally exists on-chain.
+
+## Prerequisites
+
+- You practically have a [connected wallet session](/skills/connect-a-wallet).
+- You comprehensively understand what [StateInit](/glossary#stateinit) is natively.
+- You have the raw compiled Code `.boc` and the formatted Initial Data `.boc` artifacts formally ready locally.
+- You deliberately calculated the expected target [Address](/glossary#address) locally using the code and data before beginning.
+
+## Flow Implementation
+
+1. **Construct the StateInit**: Architect the `StateInit` object dynamically by packaging your precise Code cell and Initial Data cell together. This mathematical combination definitively dictates the contract's resulting location.
+2. **Build the Deploy Message**: Create the outbound [Internal Message](/glossary#internal-message) payload. The destination is your explicitly calculated target address, and the payload heavily features the `StateInit` block attached. Include a small nanoTON value (e.g., `0.05 TON`) to robustly fund the contract's initial rent.
+3. **Dispatch to TON Connect**: Call the standard `sendTransaction` interface exposed through your UI.
+4. **Capture the Result**: Wait for the user to explicitly tap "Sign" inside their wallet app. The callback functionally resolves identically to a standard transfer.
+
+## Verifying the Deployment
+
+A successful wallet callback is unequivocally just the beginning. You must deliberately verify finality.
+
+1. **Locate the Contract**: Utilize your backend indexing or [API Provider](/glossary#api-provider) to formally query the exact calculated target address.
+2. **Inspect the State**: When the endpoint returns data, definitively check that the account status structurally reflects `active` and strictly not `uninitialized` or completely `nonexist`.
+3. **Get-Method Sanity Check**: Emphatically call a simple read-only get method specifically defined on your contract (e.g., an owner or counter) to explicitly ensure the internal code state is correctly functioning exactly as expected natively.
+
+## Investigation Defaults
+
+If the target address remains robustly non-existent after 60 seconds:
+- **Inspect the Sender**: Query the sending wallet utilizing its address or bounding [transaction-hash](/glossary#transaction-hash) specifically to see if the outbound deploy transaction structurally bounced due to radically inadequate gas provisioning.
+- **Verify Network Alignments**: Ensure your wallet was definitively connected to the Testnet globally, not the Mainnet natively. 
+
+## What This Does Not Prove
+
+This recipe technically proves your contract physically hydrated onto the ledger. It does **not** prove your contract logic is inherently robust, bug-free, or adequately scaled. Robust capability testing should rigorously be done explicitly in a local Sandbox environment beforehand.
+
+Once verified successfully natively, your application UI can conclusively register the contract as officially "Live".

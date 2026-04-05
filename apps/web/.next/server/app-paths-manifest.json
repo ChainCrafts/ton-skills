@@ -1,11 +1,11 @@
 {
-  "/skill/page": "app/skill/page.js",
   "/page": "app/page.js",
+  "/search/page": "app/search/page.js",
+  "/glossary/page": "app/glossary/page.js",
+  "/skill/page": "app/skill/page.js",
   "/skill/[slug]/page": "app/skill/[slug]/page.js",
   "/(marketing)/templates/page": "app/(marketing)/templates/page.js",
   "/(marketing)/examples/page": "app/(marketing)/examples/page.js",
-  "/search/page": "app/search/page.js",
   "/skill/[slug]/SKILL.md/route": "app/skill/[slug]/SKILL.md/route.js",
-  "/SKILL.md/route": "app/SKILL.md/route.js",
-  "/glossary/page": "app/glossary/page.js"
+  "/SKILL.md/route": "app/SKILL.md/route.js"
 }

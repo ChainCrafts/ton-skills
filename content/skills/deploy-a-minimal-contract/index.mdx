@@ -1,0 +1,42 @@
+# Deploy a Minimal Contract
+
+In TON builder workflows, deploying a contract is a distinctly different operation from both reading state and sending a regular TON transfer. It fundamentally means initializing a new instance of code on the blockchain that will have its own unalterable logic and distinct address.
+
+## The Deployment Mindset
+
+Deploying is not just "sending a transaction." While mechanically you use the same wallet signature flow, conceptually you are:
+1. **Providing Code**: The actual compiled BOC (Bag of Cells) that validators will execute.
+2. **Providing Initial Data**: The starting variables (like an owner address or initial counter) stored in a data BOC.
+3. **Establishing Identity**: The combination of the Code and Data (known as [StateInit](/glossary#stateinit)) deterministically computes the [Address](/glossary#address) where the contract will definitively live forever.
+
+You do not choose the address; the blockchain dynamically calculates it rigorously from the deploy payload.
+
+## Prerequisites for Deployment
+
+Before you prompt the wallet to sign a deployment, you must rigidly have:
+- **Compiled Artifacts**: The final `.boc` output containing your compiled contract code and initialized data dynamically.
+- **Intended Network**: Explicitly deciding between Testnet and Mainnet. Deploying to Testnet is structurally identical but safely isolated.
+- **Funded Sender Wallet**: The wallet initiating the deploy must definitively have enough native TON to securely cover gas and the initial contract balance natively.
+- **Expected Deployment Target**: You must locally cleanly compute what the final address string should physically be before broadcasting safely.
+
+## The Illusion of Deployment Success
+
+Just like sending TON, a wallet returning a "success" callback purely means the user pressed "Sign" inherently. It does **not** mean the contract actually successfully hydrated on-chain.
+
+If your deploy payload fails validator checks, or the dynamically provided gas is wildly insufficient practically, the transaction safely fails silently in the mempool or explicitly bounces gracefully without actually formally initializing the internal code.
+
+## Common Mistakes
+
+- **Deploying to the wrong network**: Sending the payload to the Mainnet while assuming Testnet context.
+- **Assuming a sent deploy guarantees live context**: Believing a "sent" deploy transaction guarantees the contract is immediately live and logically readable globally.
+- **Skipping post-deploy verification**: Not explicitly querying if the contract physically spawned at its designated address before continuing safely.
+- **Deploying with wrong wallet constraints**: Misunderstanding the identity strictly executing the outbound signature definitively.
+- **Not funding the sending wallet adequately**: Lacking the nanoTONs explicitly required safely to definitively push the [Internal Message](/glossary#internal-message) cleanly through the validators linearly.
+- **Not confirming the resulting target**: Assuming a contract is actually deployed successfully but definitively being unable to specifically logically locate it afterwards reliably because the target mathematical expectation was terribly poorly monitored statically.
+- **Assume get-methods sanity check is unneeded**: Assuming robust successful code execution simply explicitly without functionally triggering any read-only methods actively.
+
+## Execution Path
+
+You should execute this overarching workflow rigorously through these distinct steps sequentially:
+1. Review the [Testnet Deploy Readiness](/checklists/testnet-deploy-readiness) preflight checklist extensively.
+2. Proceed to physically execute the operational [Deploy a Contract to Testnet](/recipes/deploy-contract-to-testnet) structural guide conclusively.

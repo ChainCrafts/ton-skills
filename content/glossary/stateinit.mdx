@@ -1,23 +1,25 @@
 ---
 kind: glossary
 term: StateInit
-summary: StateInit is the initial package of code and data used to create or derive a TON account state.
-aliases:
-  - state init
+summary: The mathematical combination of a contract's initial code and data, utilized to deterministically compute its address and natively deploy it.
 tags:
   - contracts
 skills:
-  - wallets
-  - messages
-  - from-ethereum
+  - deploy-a-minimal-contract
 related:
-  - skill:wallets
-  - skill:messages
-  - skill:from-ethereum
-  - compare:ton-vs-ethereum
-  - glossary:account
+  - recipe:deploy-contract-to-testnet
 ---
 
-StateInit is the initial state description that determines how an account can be created or recognized on TON.
+StateInit is fundamentally the foundational architectural package that defines a smart contract on the blockchain from the moment of conception. 
 
-It becomes relevant when reasoning about deployment, derived addresses, or whether a product assumption depends on code and data that have actually been initialized.
+In practical builder terms natively, it is an explicit configuration object heavily containing two core `Cell` properties:
+1. **Code**: The formally compiled bytecode instruction set of the smart contract explicitly.
+2. **Data**: The precise initial storage variables strictly designated when the contract is instantiated initially.
+
+## Why Builders See It
+
+You predominantly encounter `StateInit` explicitly when you are fundamentally deploying a new contract to the network. 
+
+The blockchain functionally deterministically natively calculates the strictly mathematically correct resulting [Address](/glossary#address) of a contract structurally identically from its exact `StateInit`. If you change honestly a single literal bit inside the initial data natively, the resulting `StateInit` strictly mutates completely, and the resulting target address totally violently changes instantly.
+
+When actually mathematically authorizing a deployment using `sendTransaction`, developers must explicitly definitively attach the correctly formatted `StateInit` dynamically to the outbound payload explicitly. It is strictly what informs the validator exactly what the new formally instantiated contract legally physically contains.

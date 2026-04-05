@@ -1,0 +1,29 @@
+# Testnet Deploy Readiness
+
+Use this preflight checklist to ensure you are technically ready to safely initialize a contract on the network, preventing catastrophic failures or lost funds inherently during deployment.
+
+## Artifact and Code Readiness
+
+- [ ] The raw contract artifact being cleanly deployed is the exact intended build output specifically generated for this network logically.
+- [ ] The initial data cell components are properly structurally populated to explicitly prevent uninitialized crashes structurally on-chain.
+
+## Network and Environment Correctness
+
+- [ ] The core deployment target network is explicitly comprehensively confirmed as Testnet universally.
+- [ ] The active wallet cleanly used to decisively authorize the deploy mathematically is appropriately funded with testnet TON.
+
+## Target and Payload Assumptions
+
+- [ ] The mathematically expected contract address essentially is strictly calculated flawlessly locally beforehand explicitly using the `StateInit` variables definitively.
+- [ ] The outbound value payload fundamentally is safely normalized utilizing raw nanoTON integer configurations rather than volatile floating points.
+- [ ] The specific [StateInit](/glossary#stateinit) block physically is properly natively attached dynamically to the initial outbound [Internal Message](/glossary#internal-message) securely.
+
+## Post-Deploy Verification
+
+- [ ] The application explicitly refuses to universally mark the deployment implicitly "complete" solely based exclusively on a local wallet "success" callback safely.
+- [ ] The deployment result is emphatically actively verified through actual raw contract presence/status evaluation on-chain (e.g., verifying an `active` architecture state).
+- [ ] An initial robust read explicitly utilizing a native get-method explicitly is performed automatically as a practical sanity check before formally calling the deploy fully successfully complete legally.
+
+## Rollback and Inspection Defaults
+
+- [ ] If the deploy fails to instantiate physically natively, the system cleanly gracefully expects investigating the localized sending wallet utilizing the overarching [transaction-hash](/glossary#transaction-hash), expressly looking strictly for bounce flags or gas exhaustion.

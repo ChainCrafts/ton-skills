@@ -17,7 +17,7 @@ Use this concrete recipe to operationalize verifying what actually occurred nati
 
 ## Analyzing the Signals
 
-- **Missing Transaction**: If more than robustly 30-45 seconds pass and nothing fundamentally appears indexed, the local node catastrophically dropped it, the wallet emitted a silent broadcast error, or you are polling the wrong testnet instance.
+- **Missing Transaction**: If more than robustly 30-45 seconds pass and nothing fundamentally appears indexed, the local node catastrophically dropped it, the wallet emitted a silent broadcast error, or you are polling the wrong testnet instance. Investigate the sender address securely utilizing an explorer actively to definitively locate the underlying overarching [transaction-hash](/glossary#transaction-hash), cleanly inspecting its architectural execution [lt](/glossary#lt) natively.
 - **Outbound Message Missing**: If the overarching transaction definitively exists but the outgoing value transfer you naturally expected isn't structurally nested inside it, the wallet contract computational logic completely failed natively (e.g., severe lack of outbound gas or sequential seqno validation gap).
 - **Match Successfully Found**: If the retrieved transaction perfectly mirrors your locally intended outbound internal message constraints, the localized blockchain essentially has successfully verified absolute finality.
 
