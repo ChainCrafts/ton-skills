@@ -1,0 +1,26 @@
+# Wallet Integration Preflight
+
+Use this checklist to prevent broken demos and sloppy wallet integrations before routing actual users to your flow. It protects the assumptions defined in the [Connect a Wallet](/skills/connect-a-wallet) skill.
+
+## Environment & Network
+
+- [ ] `tonconnect-manifest.json` is physically accessible via HTTPS at the root of the serving domain.
+- [ ] Manifest data (Name, Icon URL) unambiguously matches your app branding.
+- [ ] The app cleanly rejects or explicitly warns the user when they connect to a network (like Testnet) that your deployed contract does not support.
+
+## Connection UX & State
+
+- [ ] Wallet connection state is clearly visible in the top UI at all times.
+- [ ] The address shown to the user is the currently active address, not a cached static string from an aborted browser session.
+- [ ] Disconnected state is handled elegantly: all authenticated or "requires-sender" views lock instantly when the wallet session ends.
+- [ ] Refreshing the page restores the prior connection state without requiring an explicit second tap from the user.
+
+## Wallet & Session Handling
+
+- [ ] Transactions are entirely tap-to-sign. No send flow assumes approval simply because the connection exists.
+- [ ] If the user natively rejects the signature inside their wallet app, the UI catches the rejection and resets cleanly instead of hanging on infinite loading UI.
+
+## Test Verification
+
+- [ ] The connection flow has been heavily verified end-to-end on Testnet with a real, isolated mobile wallet before Mainnet.
+- [ ] Deep links have been validated on iOS and Android to ensure mobile-browser to mobile-wallet bouncing works without dead ends.

@@ -1,21 +1,20 @@
 {
   "kind": "recipe",
   "title": "Verify Transaction Flow",
-  "summary": "Design a repeatable TON verification path that ties product status to observable chain or infrastructure evidence.",
-  "audiences": ["builders", "product-engineers", "technical-reviewers"],
+  "summary": "Handle post-signature confirmation by correlating wallet actions with on-chain success before granting product value.",
+  "audiences": ["builders", "product-engineers"],
   "difficulty": "practical",
-  "tags": ["api", "infra"],
-  "prerequisites": ["payments", "messages", "apis-rpcs"],
+  "tags": ["api", "frontend", "security"],
+  "prerequisites": ["ton-connect", "payments", "indexing"],
   "related": [
+    "skill:indexing",
+    "recipe:index-contract-events",
+    "skill:ton-connect",
     "skill:payments",
-    "skill:messages",
-    "skill:apis-rpcs",
+    "skill:telegram-mini-apps",
+    "recipe:accept-ton-payment",
     "checklist:payment-flow-review",
-    "checklist:message-flow-review",
-    "compare:lite-client-vs-api-provider",
-    "glossary:internal-message",
-    "glossary:lite-client",
-    "glossary:api-provider"
+    "glossary:boc"
   ],
-  "skills": ["payments", "messages", "apis-rpcs", "explorers"]
+  "skills": ["indexing", "ton-connect", "payments", "messages"]
 }

@@ -1,0 +1,30 @@
+# Read Wallet Balance and Seqno
+
+Use this recipe when your application needs to know a user's exact balance to prevent gas errors, or their sequence number ([Seqno](/glossary#seqno)) to safely construct ordered transactions.
+
+## Prerequisites
+
+- You securely possess the connected user's public address (typically obtained via [TON Connect](/skills/connect-a-wallet)).
+- You have initialized an [API Provider](/glossary#api-provider) connection for the correct target network using a frontend client SDK like `@ton/ton`.
+
+## Flow Implementation
+
+1. **Initialize the Client**: Instantiate your `TonClient` with a reputable endpoint to access the target network.
+2. **Read Balance**: Call `client.getBalance(address)`. The result is returned directly in nanoTONs (1 TON = 1,000,000,000 nanoTONs). You must cleanly divide and format this string before rendering it in UI.
+3. **Read Seqno**: To fetch the seqno, open the specific wallet contract wrapper through the client (e.g., `client.open(wallet)`) and call its native `getSeqno()` function. Handle uninitialized states defensively.
+
+## Interpreting Results
+
+- **Balance is 0**: If you absolutely expect funds, strongly verify you aren't pointing your client at Testnet by accident.
+- **Seqno is 0**: This is completely normal for a brand new, uninitialized wallet. Your eventual transaction must structurally include `StateInit` when sending a message originating from seqno `0`.
+- **API Errors**: If the provider returns an HTTP 429 or timeout, your read essentially fails. Do not defensively assume `balance = 0` on network failure; surface the network interruption to the user cleanly.
+
+## Plausibility and Verification
+
+To verify the values are reliable, paste the address string into a standard block explorer mapped to the identical network. The explorer's visible balance and seqno should identically match your application's console output. If they diverge, rigidly check your network endpoints.
+
+Run the [Read Flow Debugging](/checklists/read-flow-debugging) checks if persistent issues arise.
+
+## What's Next
+
+With `balance` and `seqno` safely cached into application memory, you possess the minimum guaranteed state needed to cleanly construct valid outbound transaction payloads.

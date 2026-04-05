@@ -1,4 +1,6 @@
 import * as assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { test } from "node:test";
 
 import { validateContent } from "@tonskills/content-engine";
@@ -50,5 +52,25 @@ test("launch content relationships resolve and the graph stays meaningfully conn
       glossaryRefs.length >= 1,
       `Expected ${skill.ref} to link to at least one glossary entry.`,
     );
+  }
+});
+
+test("markdown example links point to valid examples", async () => {
+  const artifacts = await validateContent();
+  const entries = [...artifacts.skills, ...artifacts.recipes];
+
+  for (const entry of entries) {
+    const kindDir = entry.route.startsWith("/recipes") ? "recipes" : "skills";
+    const bodyPath = join(process.cwd(), "content", kindDir, entry.slug, "index.mdx");
+    if (!existsSync(bodyPath)) continue;
+
+    const body = readFileSync(bodyPath, "utf-8");
+    const matches = body.matchAll(/\/examples#([a-z0-9\-]+)/g);
+    for (const match of matches) {
+      if (match[1]) {
+        const examplePath = join(process.cwd(), "examples", match[1]);
+        assert.ok(existsSync(examplePath), `Expected example path ${examplePath} to exist for link ${match[0]}`);
+      }
+    }
   }
 });

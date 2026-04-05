@@ -1,0 +1,33 @@
+# Connect TON Connect in a Web App
+
+Use this recipe when you are building a web application (including Telegram Mini Apps) and need to securely request a user's address and prompt them for transaction signatures.
+
+## Prerequisites
+
+- A web front-end framework setup (React, Vue, or Vanilla JS).
+- A domain serving your app over HTTPS (rigidly required by TON Connect for manifest hosting).
+
+## Setup Expectations
+
+Your app must host a `tonconnect-manifest.json` file at its root. The wallet fetches this manifest directly to display your app's branding (Name, Icon URL) to the user before they approve the connection.
+
+## Flow Implementation
+
+1. **Initiate Connection**: Use the `@tonconnect/ui` package to render a consistent connection button. This abstracts away the QR code generation for desktop users and deep-linking for mobile users automatically.
+2. **Detect and Store State**: Subscribe to the wallet state changes using the SDK's built-in hooks (e.g., `useTonWallet`). Never attempt to manually serialize wallet session strings into `localStorage` unless you explicitly intend to bypass SDK lifecycle security.
+3. **Display the Address**: Once connected, always show a visually truncated version of the user's address so they can immediately verify which specific account they brought to the app session.
+4. **Handle Disconnects**: If the `useTonWallet` hook evaluates to null, your app must instantly hide authenticated views and reset to a baseline "Connect Wallet" CTA. Do not leave the app in a zombie state.
+
+## Verification
+
+To confirm the flow works, ensure you can:
+- Open the app, see the connect button, and scan/tap to connect securely.
+- Visually confirm the exact expected address appears.
+- Refresh the page and confirm the session resurrects automatically.
+- Disconnect from *within* the mobile wallet app and watch your web app update its UI state instantly.
+
+For a concrete reference, inspect the [minimal TON Connect example](/examples#minimal-ton-connect).
+
+## What's Next
+
+Once the user is seamlessly connected and their address is visible, your app is ready to define execution paths. The immediate next step is preparing an action payload, such as sending a transfer or calling an arbitrary contract.

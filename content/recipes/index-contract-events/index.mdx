@@ -1,0 +1,31 @@
+# Index Contract Events
+
+Use this recipe when your product needs to react to on-chain contract activity — transfers, state changes, or custom operation codes — without polling the chain manually.
+
+## When To Use
+
+- Your product displays contract-driven data to users (balances, activity feeds, order status).
+- You need real-time or near-real-time awareness of specific message types landing on a contract.
+- You want structured, queryable records of on-chain events instead of raw transaction dumps.
+
+## Implementation Flow
+
+1. **Choose an indexer or API provider.** TON Center, Tonconsole, or a self-hosted solution each expose transaction streams differently. Pick one that supports filtering by account address and message operation code.
+
+2. **Identify the target contract and operation codes.** Every meaningful contract event corresponds to an inbound or outbound internal message with a known `op` code. List the exact codes your product cares about. For user-initiated actions, ensure you extract the uniquely generated `query_id` to correlate the event back to the original frontend request.
+
+3. **Subscribe to the transaction stream.** Use the indexer's streaming or polling endpoint to receive transactions for your target address. Filter server-side by `op` where the API supports it to reduce noise.
+
+4. **Decode message bodies.** Parse the message cell according to your contract's TL-B schema. Extract the fields your product needs: amounts, addresses, timestamps, custom payloads.
+
+5. **Store structured results.** Write decoded events into your database with the transaction hash, logical time, and block reference so you can deduplicate and audit later. Crucially, persist the `query_id` alongside the event so the frontend can poll this specific row to securely confirm business fulfillment.
+
+6. **Handle reorgs and gaps.** TON's sharded architecture means your indexer may deliver events out of order or replay them after a brief fork. Design your storage layer to be idempotent — upsert by transaction hash rather than blindly appending.
+
+## Verification
+
+After deploying the indexer pipeline:
+
+- trigger a known contract event on testnet and confirm it appears in your store within the expected latency
+- verify that replaying the same transaction does not create duplicate records
+- confirm that your decoded fields match what an explorer shows for the same transaction

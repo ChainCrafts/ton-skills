@@ -1,0 +1,17 @@
+# Security
+
+TON's actor-model execution, asynchronous messaging, and per-contract storage create a threat surface that differs fundamentally from synchronous EVM chains. Security review on TON must account for bounce handling, gas-limit traps, message replay across shards, and frontend trust boundaries around TON Connect sessions.
+
+## What This Skill Covers
+
+- Smart contract risks: access control, replay protection, gas bounds, bounce safety.
+- Frontend risks: trusting client assertions, leaking session state, opaque signing payloads.
+- Integration risks: stale account state, unverified fulfillment, race conditions in indexing.
+
+## Working Model
+
+Start from what an attacker controls: message content, ordering, and timing. Then verify that every contract handler and frontend path degrades safely when those inputs are adversarial. Treat on-chain verification as the only source of truth — never trust wallet events or client confirmations alone.
+
+## Related Content
+
+Use the [Security Review Checklist](/checklists/security-review) for a structured pre-launch pass and the [Smart Contract Review Checklist](/checklists/smart-contract-review) for contract-level detail.

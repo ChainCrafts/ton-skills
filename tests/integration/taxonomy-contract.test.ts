@@ -8,7 +8,7 @@ test("SKILL_SLUGS mirrors the seeded non-empty content/skills directories", asyn
   const { contentDir } = getRepoPaths();
   const folderSlugs = await listDiscoveredSkillSlugs(contentDir);
 
-  for (const exp of ["wallets", "ton-connect", "telegram-mini-apps"]) {
+  for (const exp of ["wallets", "ton-connect", "telegram-mini-apps", "contracts", "jettons", "security"]) {
     assert.ok(folderSlugs.includes(exp), `Expected folderSlugs to include ${exp}`);
   }
   assert.deepEqual(folderSlugs, [...SKILL_SLUGS].sort());

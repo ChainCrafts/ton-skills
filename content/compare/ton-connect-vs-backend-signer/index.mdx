@@ -1,0 +1,34 @@
+# TON Connect vs Backend Signer
+
+When building an application on TON that executes transactions, you must decide who fundamentally controls the private key signing those transactions. This architectural decision defines your entire trust boundary and operational security model.
+
+## Understanding the Models
+
+- **TON Connect**: A protocol where the user retains their private key inside their personal, self-custodial wallet (e.g., Tonkeeper). Your app requests an action, the wallet prompts the user, and the user explicitly approves it.
+- **Backend Signer**: A centralized model where your backend infrastructure holds a private key (typically wrapped in KMS or secure enclaves). Your backend signs transactions autonomously without any real-time user input.
+
+## Trust Boundary
+
+The core distinction is custody and consent. 
+
+With TON Connect, the user trusts you only to propose a correct payload, but they have the final say. If your application logic fails or attempts something malicious, the user can simply tap "Reject".
+
+With a Backend Signer, your server dictates what happens. If an attacker breaches your server, they can drain the associated address entirely. The user has zero ability to interject.
+
+## Best-Fit Use Cases
+
+**Choose TON Connect when:**
+- The funds belong intrinsically to the user.
+- You are building a decentralized application, marketplace, or user-driven checkout flow.
+- You do not want the massive regulatory or engineering liability of handling user mnemonics.
+- **Verdict**: This should logically be the default for 99% of user-driven wallet actions on TON.
+
+**Choose a Backend Signer when:**
+- You are building an enterprise exchange, institutional custody provider, or hot-wallet sweeping system.
+- The funds belong to the protocol itself (e.g., automatically paying gas fees for high-frequency admin actions).
+- You require automated, programmatic execution without a human clicking "Approve" (like an indexing worker batching payouts).
+
+## Where Each Model Fails
+
+- **Do not use a Backend Signer** for user accounts. Architecting a flow where a user gives you their wallet mnemonic so you can "sign for them in the background" is a catastrophic security anti-pattern.
+- **Do not use TON Connect** for server-side maintenance workflows. You cannot build a reliable automated cron job if it requires a human administrator to wake up and scan a QR code every hour.

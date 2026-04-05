@@ -1,0 +1,35 @@
+# Indexing & Verification
+
+TON’s asynchronous architecture means a transaction is not final when a user signs it in their wallet. Wallets only broadcast intent. To build reliable applications, your backend or frontend must explicitly "index" or read the chain to verify the actual outcome before granting product value.
+
+## When Do I Need Indexing?
+
+You need indexing whenever on-chain execution unlocks off-chain product state. Examples include checkout flows, in-game item purchases, Jetton deposits, or NFT minting. If your server updates a database row based on a blockchain action, you must index the result.
+
+## The Role of Indexers and APIs
+
+Rather than running an archival node, most applications use an `api-provider` (like TonAPI, TonCenter, or Tonconsole). These services parse raw blocks into queryable streams, allowing you to fetch an account's recent events or subscribe to webhooks. Their role is to give you a parsed, chronological history of what actually succeeded or bounced.
+
+## What Do I Verify?
+
+Never trust the client alone. Your backend should verify:
+- **Destination**: Did the message reach the correct smart contract?
+- **Sender**: Is the origin address exactly who you expected?
+- **Token and Amount**: Does the un-bounced value match the required product cost?
+- **Execution Status**: Did the transaction execute cleanly, or did it revert and trigger a bounce?
+
+## Correlating Identifiers
+
+Because multiple users might send identical amounts simultaneously, always embed a unique `query_id` in your internal message payload when requesting the wallet signature. Use this exact identifier when scanning the indexer's event stream. If the `query_id` matches and the transaction succeeded, you can confidently fulfill the order.
+
+## UI State Dependencies
+
+Your frontend state should mirror your indexer's knowledge:
+- **Pending**: The wallet broadcast the message. The indexer hasn't seen it yet. Do not freeze the UI; clarify it may take time.
+- **Confirmed**: The indexer reports a complete, un-bounced execution matching the `query_id`.
+- **Failed**: The indexer reports an execution failure or a returned bounce message.
+- **Expired**: The required time-to-live passed without the indexer securely seeing the expected hash.
+
+## Related Content
+
+Read the `verify-transaction-flow` recipe for a concrete post-signature loop.

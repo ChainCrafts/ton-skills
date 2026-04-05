@@ -1,16 +1,17 @@
 {
   "kind": "checklist",
   "title": "Payment Flow Review",
-  "summary": "Review a TON payment path for approval clarity, verification integrity, and fulfillment safety.",
+  "summary": "Procedural safety layer for validating payment concerns such as destination correctness, amount handling, and failure behavior.",
   "audiences": ["builders", "product-engineers", "technical-reviewers"],
   "difficulty": "practical",
-  "tags": ["api", "qa"],
+  "tags": ["frontend", "security", "qa"],
   "prerequisites": ["payments", "wallets"],
   "related": [
     "skill:payments",
+    "skill:jettons",
+    "skill:security",
     "recipe:accept-ton-payment",
-    "recipe:verify-transaction-flow",
-    "glossary:internal-message"
+    "recipe:accept-jetton-payment"
   ],
-  "skills": ["payments", "ton-connect", "wallets"]
+  "skills": ["payments", "jettons", "security"]
 }

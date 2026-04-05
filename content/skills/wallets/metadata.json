@@ -12,6 +12,7 @@
     "recipe:accept-ton-payment",
     "checklist:ton-connect-integration",
     "compare:ton-connect-vs-walletconnect-mindset",
+    "compare:wallet-v5-vs-highload-v3",
     "glossary:account",
     "glossary:wallet-v5",
     "glossary:seqno"

@@ -10,11 +10,16 @@ skills:
   - wallets
   - payments
 related:
+  - skill:read-wallet-and-contract-state
+  - recipe:read-wallet-balance-and-seqno
+  - checklist:read-flow-debugging
   - skill:wallets
   - recipe:accept-ton-payment
   - glossary:wallet-v5
 ---
 
-Seqno is the monotonically increasing counter many TON wallet flows rely on when creating signed operations.
+Seqno (sequence number) is a monotonically increasing counter stored in the wallet contract that explicitly manages transaction ordering.
 
-It matters because retries, reconnects, and approval flows can all fail in confusing ways when the expected sequence state is stale.
+For builders sending transactions, it acts as a critical guardrail against replay attacks and out-of-order execution in messaging flows. Before broadcasting a signed operation, the payload must correctly predict the current seqno.
+
+If a transaction fails silently or gets stuck, it is almost always because the seqno in the payload no longer matches the seqno on-chain due to parallel requests, stale state queries, or dropped previous messages.

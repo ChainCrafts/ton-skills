@@ -1,0 +1,38 @@
+# Wallet V5 vs Highload V3
+
+Both contracts send TON and interact with other contracts, but they solve fundamentally different problems. Wallet V5 is designed for individual users who need programmable extensions; Highload V3 is designed for services that need to send hundreds of messages in a single transaction.
+
+## Wallet V5
+
+- **Purpose**: Single-user wallet with plugin and extension support.
+- **Sequencing**: Uses a seqno counter — each transaction increments the sequence number, preventing replay.
+- **Throughput**: One external message per transaction, carrying a batch of up to ~255 internal messages.
+- **Extensions**: Supports signed extensions that can authorize actions on behalf of the owner without requiring a new external message per action.
+- **Best for**: End-user wallets, dApps that interact through TON Connect, products where each transaction is user-initiated.
+
+## Highload V3
+
+- **Purpose**: High-throughput sending contract for services and bots.
+- **Sequencing**: Uses query-id-based deduplication with a time window instead of a strict seqno, allowing multiple external messages to be processed concurrently.
+- **Throughput**: Designed to handle hundreds of outbound messages per transaction without hitting gas limits, by splitting work across multiple transactions if needed.
+- **Extensions**: No plugin system — the contract is optimized purely for outbound message volume.
+- **Best for**: Payment processors, airdrop services, exchange hot wallets, bots that need to broadcast to many contracts simultaneously.
+
+## Decision Criteria
+
+| Factor | Wallet V5 | Highload V3 |
+|---|---|---|
+| Messages per second | Low–medium (user-driven) | High (service-driven) |
+| Replay protection | Seqno (strict ordering) | Query ID + time window |
+| Plugin/extension support | Yes | No |
+| TON Connect compatible | Yes | No |
+| Concurrent external messages | No (seqno blocks) | Yes (query ID allows parallelism) |
+| Typical operator | End user or dApp | Backend service or bot |
+
+## When To Choose
+
+Pick **Wallet V5** when the wallet belongs to a human user or a dApp that interacts through TON Connect. The seqno model and extension system are designed for interactive, single-signer workflows.
+
+Pick **Highload V3** when a backend service needs to send many messages quickly and can manage query IDs internally. The concurrency model eliminates the seqno bottleneck that would cripple a high-throughput sender using a standard wallet.
+
+If you are unsure, start with Wallet V5. Most products do not need Highload throughput, and the simpler sequencing model reduces operational risk.

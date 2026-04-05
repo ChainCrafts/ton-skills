@@ -7,10 +7,13 @@
   "tags": ["api", "frontend"],
   "prerequisites": ["wallets", "messages"],
   "related": [
+    "skill:indexing",
     "skill:ton-connect",
     "skill:telegram-mini-apps",
     "skill:wallets",
+    "skill:jettons",
     "recipe:accept-ton-payment",
+    "recipe:accept-jetton-payment",
     "recipe:verify-transaction-flow",
     "checklist:payment-flow-review",
     "glossary:internal-message"

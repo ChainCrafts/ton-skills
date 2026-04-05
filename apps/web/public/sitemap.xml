@@ -11,6 +11,7 @@
   <url><loc>https://tonskills.example/compare/lite-client-vs-api-provider</loc></url>
   <url><loc>https://tonskills.example/compare/ton-connect-vs-walletconnect-mindset</loc></url>
   <url><loc>https://tonskills.example/compare/ton-vs-ethereum</loc></url>
+  <url><loc>https://tonskills.example/compare/wallet-v5-vs-highload-v3</loc></url>
   <url><loc>https://tonskills.example/glossary</loc></url>
   <url><loc>https://tonskills.example/glossary/account</loc></url>
   <url><loc>https://tonskills.example/glossary/api-provider</loc></url>
@@ -27,6 +28,7 @@
   <url><loc>https://tonskills.example/recipes/build-a-tma-with-ton-connect</loc></url>
   <url><loc>https://tonskills.example/recipes/debug-a-failed-message</loc></url>
   <url><loc>https://tonskills.example/recipes/deploy-first-contract</loc></url>
+  <url><loc>https://tonskills.example/recipes/index-contract-events</loc></url>
   <url><loc>https://tonskills.example/recipes/migrate-from-evm-mental-models</loc></url>
   <url><loc>https://tonskills.example/recipes/verify-transaction-flow</loc></url>
   <url><loc>https://tonskills.example/search</loc></url>
@@ -40,10 +42,16 @@
   <url><loc>https://tonskills.example/skill/explorers/SKILL.md</loc></url>
   <url><loc>https://tonskills.example/skill/from-ethereum</loc></url>
   <url><loc>https://tonskills.example/skill/from-ethereum/SKILL.md</loc></url>
+  <url><loc>https://tonskills.example/skill/indexing</loc></url>
+  <url><loc>https://tonskills.example/skill/indexing/SKILL.md</loc></url>
+  <url><loc>https://tonskills.example/skill/jettons</loc></url>
+  <url><loc>https://tonskills.example/skill/jettons/SKILL.md</loc></url>
   <url><loc>https://tonskills.example/skill/messages</loc></url>
   <url><loc>https://tonskills.example/skill/messages/SKILL.md</loc></url>
   <url><loc>https://tonskills.example/skill/payments</loc></url>
   <url><loc>https://tonskills.example/skill/payments/SKILL.md</loc></url>
+  <url><loc>https://tonskills.example/skill/security</loc></url>
+  <url><loc>https://tonskills.example/skill/security/SKILL.md</loc></url>
   <url><loc>https://tonskills.example/skill/ship</loc></url>
   <url><loc>https://tonskills.example/skill/ship/SKILL.md</loc></url>
   <url><loc>https://tonskills.example/skill/telegram-mini-apps</loc></url>

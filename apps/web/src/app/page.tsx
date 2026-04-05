@@ -42,6 +42,36 @@ export default async function HomePage() {
       </section>
 
       <section className="panel">
+        <h2 className="section-heading">Learning paths</h2>
+        <div className="section-grid">
+          <div className="meta-card">
+            <strong>Start here</strong>
+            <p className="muted">
+              Understand the actor model. Start with <Link href="/skill/wallets">Wallets</Link> and <Link href="/skill/messages">Messages</Link>.
+            </p>
+          </div>
+          <div className="meta-card">
+            <strong>App Integration</strong>
+            <p className="muted">
+              Build frontends. Explore <Link href="/skill/telegram-mini-apps">Telegram Mini Apps</Link> and <Link href="/skill/ton-connect">TON Connect</Link>.
+            </p>
+          </div>
+          <div className="meta-card">
+            <strong>Value & Tokens</strong>
+            <p className="muted">
+              Move value safely. Read about <Link href="/skill/payments">Payments</Link> and <Link href="/skill/jettons">Jettons</Link>.
+            </p>
+          </div>
+          <div className="meta-card">
+            <strong>On-chain Logic</strong>
+            <p className="muted">
+              Write and inspect actors. Start with <Link href="/skill/contracts">Contracts</Link> and <Link href="/skill/security">Security</Link>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="panel">
         <h2 className="section-heading">Surface contract</h2>
         <div className="section-grid">
           <div className="meta-card">

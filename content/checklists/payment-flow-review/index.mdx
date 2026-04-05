@@ -1,16 +1,17 @@
 # Payment Flow Review
 
-Use this checklist before rollout when a TON payment unlocks product value or fulfillment.
+A robust payment system requires strict validation at multiple stages: user-facing presentation, wallet transaction construction, and on-chain confirmation. Use this checklist to review payment workflows before exposing them to users.
 
-## Checklist
+## Construction and Amounts
 
-- confirm the app defines payment intent before the wallet approval step starts
-- verify amount, recipient, and purpose are visible before the user signs
-- confirm the backend stores enough context to connect the wallet event to the product intent
-- verify fulfillment waits for the chosen confirmation rule rather than wallet approval alone
-- test reconnect, rejection, timeout, and delayed confirmation paths
-- confirm user-facing status text distinguishes pending, confirmed, and failed states clearly
+- [ ] **Destination Correctness**: Is the target address explicitly validated before generating the transaction payload?
+- [ ] **Amount and Unit Handling**: Are TON values strictly converted using `toNano` / `fromNano` equivalents rather than raw floating-point math?
+- [ ] **Jetton Wallet Logic**: Do Jetton payments target the user's Jetton wallet address instead of the Jetton master contract?
+- [ ] **Query IDs**: Are unique `query_id` parameters attached to internal messages so backend systems can track and verify specific intents?
 
-## Exit Signal
+## Confirmation and Failure Handling
 
-The flow is ready when both engineering and product can explain why a payment was fulfilled or not fulfilled.
+- [ ] **Bounce Behavior**: Are incoming messages built with `bounce: true` for unknown addresses, and can the sending contract safely handle a bounced returned message?
+- [ ] **Transaction Review**: Are transaction details presented legibly in the UI before they are pushed to the connected wallet?
+- [ ] **Failure Handling**: Does the application distinguish between wallet rejection, network timeout, and on-chain failure?
+- [ ] **Confirmation Expectations**: Does the UX appropriately communicate that a signed transaction does not mean a confirmed, final on-chain transaction?

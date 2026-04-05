@@ -1,0 +1,20 @@
+---
+kind: glossary
+term: Bounce
+summary: A message behavior where execution failures in the receiving contract cause the remaining TON value to be returned to the sender.
+aliases:
+  - bounceable
+  - bounced message
+tags:
+  - contracts
+skills:
+  - messages
+  - payments
+related:
+  - skill:messages
+  - recipe:debug-a-failed-message
+---
+
+Bounce behavior is a safety mechanism for messaging on TON. When you send a transfer or internal message with the "bounce" flag enabled, an execution failure at the destination contract causes it to "bounce" back, returning the remaining TON value minus compute fees to the sender.
+
+For builders, it matters profoundly when you are orchestrating multi-step send flows. If you send TON to a contract that does not know how to handle your payload, or if it throws a logical error during processing, bounce protection ensures the funds aren't permanently stuck. You should generally enable it unless you are intentionally sending to an uninitialized address.

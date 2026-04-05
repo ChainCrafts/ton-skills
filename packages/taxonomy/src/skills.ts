@@ -8,7 +8,10 @@ export const SKILL_SLUGS = [
   "from-ethereum",
   "apis-rpcs",
   "explorers",
-  "contracts"
+  "contracts",
+  "indexing",
+  "jettons",
+  "security"
 ] as const;
 
 export type SkillSlug = (typeof SKILL_SLUGS)[number];

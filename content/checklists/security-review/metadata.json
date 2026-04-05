@@ -5,10 +5,11 @@
   "audiences": ["builders", "protocol-teams"],
   "difficulty": "advanced",
   "tags": ["security", "contracts"],
-  "prerequisites": [],
+  "prerequisites": ["security"],
   "related": [
+    "skill:security",
     "skill:contracts",
     "recipe:accept-jetton-payment"
   ],
-  "skills": ["contracts", "payments"]
+  "skills": ["security", "contracts"]
 }

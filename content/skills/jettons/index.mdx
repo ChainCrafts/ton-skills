@@ -1,0 +1,20 @@
+# Jettons
+
+Jettons are the TON equivalent of ERC-20 tokens. Unlike Ethereum, every holder gets a dedicated Jetton wallet contract, and transfers happen through message chains between those wallets rather than shared storage inside a single contract.
+
+## What This Skill Covers
+
+- Master contract vs Jetton wallet architecture.
+- Resolving a user's Jetton wallet address from their TON wallet and the master contract.
+- Constructing and sending `transfer` messages with forward payloads.
+- Verifying incoming Jetton transfers on-chain.
+
+## Working Model
+
+A Jetton master contract defines the token metadata and total supply. Each holder's balance lives in a separate Jetton wallet contract deployed by the master. To transfer tokens you send a `transfer` message to the sender's Jetton wallet, which debits locally and sends an `internal_transfer` to the recipient's Jetton wallet.
+
+Always resolve the Jetton wallet address on-chain before building a transfer. Never hard-code wallet addresses — they are derived deterministically and must be verified against the master contract.
+
+## Related Content
+
+Use this skill alongside `payments` for checkout flows involving custom tokens (and ensure safety using the `checklist:payment-flow-review`), and `contracts` for understanding the underlying actor model. Check the [minimal transaction verification example](/examples#minimal-transaction-verification) for handling off-chain confirmation logic.

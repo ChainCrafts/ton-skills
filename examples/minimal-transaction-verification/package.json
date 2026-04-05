@@ -1,0 +1,19 @@
+{
+  "name": "@tonskills/minimal-transaction-verification",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "verify": "tsx src/verify.ts",
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "tsx": "^4.7.0",
+    "typescript": "^6.0.2",
+    "vite": "^8.0.3"
+  },
+  "dependencies": {
+    "@tonconnect/ui": "^2.0.0"
+  }
+}

@@ -1,0 +1,44 @@
+# Connect a Wallet
+
+In TON builder workflows, "connecting a wallet" means establishing a secure, user-approved communication channel between your front-end application and a user's self-custodial wallet using [TON Connect](/glossary#ton-connect).
+
+You use this skill whenever your application needs to prove the user's identity (via their address) or request signatures for on-chain actions.
+
+## The Practical Level
+
+At a practical level, TON Connect provides a standard interface so your app doesn't have to guess which wallet the user has installed. When a connection is successfully established, your app receives the user's public address and the network they are connected to (Mainnet or Testnet). 
+
+It does *not* grant your app the ability to move funds invisibly.
+
+### The Trust Boundary
+
+The trust boundary is explicit:
+- **The App** constructs the [internal message](/glossary#internal-message) payload, specifying the destination and value.
+- **The Wallet** surfaces this payload to the user.
+- **The User** retains total custody and must explicitly tap to approve or reject the action.
+
+For an in-depth breakdown of this boundary versus custodial alternatives, see [TON Connect vs Backend Signer](/compare/ton-connect-vs-backend-signer).
+
+## Builder Assumptions
+
+**What you can assume:**
+- The user functionally controls the address provided by the wallet.
+- If you request a transaction signature, the user will be explicitly prompted.
+
+**What you must NOT assume (Common Mistakes):**
+- **Connected means funded:** A connected wallet might be empty. You must explicitly query the wallet state if your flow requires a certain balance.
+- **Connected means approved:** Connection does not pre-authorize later transactions. Every distinct transaction requires its own tap-to-sign.
+- **State is eternal:** Users can disconnect from within their mobile app, or switch networks out of band. Your front-end must proactively detect wrong networks and handle disconnect states cleanly in real-time.
+
+Run through the [Wallet Integration Preflight](/checklists/wallet-integration-preflight) before launching to catch these UI friction points early.
+
+## Execution Path
+
+Ready to build? Go straight to the execution task: [Connect TON Connect in a Web App](/recipes/connect-ton-connect-in-a-web-app).
+
+## What Comes Next
+
+Once you have a predictably connected wallet session, you typically move into:
+- **[Reading Wallet State](/skills/read-wallet-and-contract-state)**: Querying their balance or tracking their [seqno](/glossary#seqno).
+- **Sending TON**: Safely asking the user to sign a transfer.
+- **Verifying Transactions**: Confirming the action reached finality on-chain.

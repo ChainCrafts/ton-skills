@@ -5,10 +5,11 @@
   "audiences": ["builders", "product-engineers"],
   "difficulty": "practical",
   "tags": ["frontend", "contracts"],
-  "prerequisites": ["payments", "ton-connect"],
+  "prerequisites": ["payments", "jettons", "ton-connect"],
   "related": [
     "skill:payments",
+    "skill:jettons",
     "checklist:security-review"
   ],
-  "skills": ["payments"]
+  "skills": ["payments", "jettons"]
 }

@@ -11,6 +11,7 @@
     "skill:payments",
     "skill:ton-connect",
     "recipe:build-a-tma-with-ton-connect",
+    "recipe:verify-transaction-flow",
     "checklist:tma-launch",
     "compare:ton-connect-vs-walletconnect-mindset",
     "glossary:tma"

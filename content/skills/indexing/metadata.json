@@ -1,0 +1,18 @@
+{
+  "kind": "skill",
+  "title": "Indexing & Verification",
+  "summary": "Read on-chain state safely to confirm transaction success and drive reliable frontend UI transitions.",
+  "audiences": ["builders", "product-engineers"],
+  "difficulty": "practical",
+  "tags": ["api", "indexing"],
+  "prerequisites": ["contracts", "apis-rpcs"],
+  "related": [
+    "skill:apis-rpcs",
+    "skill:contracts",
+    "recipe:index-contract-events",
+    "recipe:verify-transaction-flow",
+    "glossary:api-provider",
+    "glossary:lite-client"
+  ],
+  "templateRefs": []
+}

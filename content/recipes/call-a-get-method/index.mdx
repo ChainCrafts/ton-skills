@@ -1,0 +1,29 @@
+# Call a Get Method
+
+Use this recipe when you need to specifically read custom formatted state exposed by a smart contract, such as its owner configuration, Jetton circulating supply, or internal system status flags.
+
+## Prerequisites
+
+- You need the strict string address of the deployed target contract.
+- You must know the exact identifying name of the get method (e.g., `get_jetton_data`).
+- An active, open reading client connection, utilizing an [API Provider](/glossary#api-provider) mapping.
+
+## Flow Implementation
+
+1. **Identify the Method Arguments**: Inspect the target contract's source code or ABI documentation to find the get method and perfectly model what arguments it demands.
+2. **Execute the Method**: Use your connected client to invoke the read. In standard SDKs, this commonly looks like executing `client.runMethod(address, 'method_name')`.
+3. **Extract the Outputs**: The return mechanism provides a `TupleReader`. You must meticulously invoke `readNumber()`, `readAddress()`, or `readCell()` matching the rigid, chronological order the original contract defines.
+
+## Practical Interpretation
+
+In concrete builder terms, a get method operates as a remote read-only function execution. The node essentially isolates the TVM locally to execute the logic against current state and returns the raw output tuple. It inherently burns no gas and requires absolutely zero transaction signatures from a wallet.
+
+You must deeply avoid confusing this capability with an on-chain interaction. Calling a get method logically named `withdraw` will simply run the contract logic entirely hypothetically and seamlessly discard the isolated result afterward.
+
+## Troubleshooting
+
+If the result strictly looks erroneous or the extraction throws an exception:
+- Check your extraction order: If the contract returns `(int, cell)`, calling `readCell()` before `readNumber()` will throw a hard runtime crash.
+- Check contract deployment: Verify the target contract actually exists and is active on the network you queried. Querying uninitialized contracts yields a noticeable exit code failure directly from the TVM.
+
+Apply the [Read Flow Debugging](/checklists/read-flow-debugging) system if values remain completely uninterpretable.

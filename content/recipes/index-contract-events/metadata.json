@@ -1,0 +1,17 @@
+{
+  "kind": "recipe",
+  "title": "Index Contract Events",
+  "summary": "Subscribe to on-chain contract events, decode message bodies, and store structured results for product queries.",
+  "audiences": ["builders", "protocol-teams"],
+  "difficulty": "practical",
+  "tags": ["indexing", "api"],
+  "prerequisites": ["contracts", "apis-rpcs"],
+  "related": [
+    "skill:indexing",
+    "skill:contracts",
+    "skill:apis-rpcs",
+    "recipe:verify-transaction-flow",
+    "glossary:internal-message"
+  ],
+  "skills": ["indexing", "contracts", "apis-rpcs"]
+}

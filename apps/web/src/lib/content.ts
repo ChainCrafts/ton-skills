@@ -61,6 +61,12 @@ const EXAMPLE_CATALOG: Record<string, Omit<ExampleReference, "slug" | "label">> 
     keyCommands: ["npm --prefix examples/minimal-ton-connect run build"],
     templateSlug: "tma-next-ton-connect",
   },
+  "minimal-transaction-verification": {
+    summary:
+      "A framework-light demonstration of a frontend polling loop confirming post-signature transaction success using TonAPI.",
+    repoPath: "examples/minimal-transaction-verification",
+    keyCommands: ["npm --prefix examples/minimal-transaction-verification run verify"],
+  },
 };
 
 const TEMPLATE_CATALOG: Record<

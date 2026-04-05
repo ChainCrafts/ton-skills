@@ -1,0 +1,17 @@
+{
+  "kind": "compare",
+  "title": "Wallet V5 Vs Highload V3",
+  "summary": "Compare Wallet V5 for single-user programmability against Highload V3 for batch throughput so teams pick the right contract for their use case.",
+  "audiences": ["builders", "protocol-teams"],
+  "difficulty": "advanced",
+  "tags": ["contracts", "infra"],
+  "prerequisites": ["wallets", "contracts"],
+  "related": [
+    "skill:wallets",
+    "skill:contracts",
+    "glossary:wallet-v5",
+    "glossary:seqno"
+  ],
+  "skills": ["wallets", "contracts"],
+  "subjects": ["Wallet V5", "Highload V3"]
+}

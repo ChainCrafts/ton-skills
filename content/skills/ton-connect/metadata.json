@@ -7,10 +7,12 @@
   "tags": ["frontend", "ux"],
   "prerequisites": ["wallets"],
   "related": [
+    "skill:indexing",
     "skill:telegram-mini-apps",
     "skill:payments",
     "skill:wallets",
     "recipe:build-a-tma-with-ton-connect",
+    "recipe:verify-transaction-flow",
     "checklist:ton-connect-integration",
     "compare:ton-connect-vs-walletconnect-mindset",
     "glossary:tma"

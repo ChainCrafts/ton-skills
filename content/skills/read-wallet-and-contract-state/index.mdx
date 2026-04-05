@@ -1,0 +1,42 @@
+# Read Wallet and Contract State
+
+In TON builder workflows, "reading state" means querying the blockchain for data that already exists, without broadcasting a signed transaction that alters it.
+
+You must build robust read workflows before you attempt write workflows, because sending a transaction successfully often requires knowing the precise current state first (like the user's seqno, balance, or routing configuration).
+
+## Common Read Operations
+
+Builders most commonly read four types of state:
+- **Wallet Balance**: To verify a user has enough TON to cover gas before prompting a signature workflow.
+- **Wallet Seqno**: To explicitly track the [Seqno](/glossary#seqno) parameter when ensuring transaction ordering.
+- **Contract Get Methods**: To execute a read-only script defined on a smart contract that returns computed state.
+- **Contract Native Data**: To inspect the raw underlying data cell of an account (less common during runtime, more common in backend indexing).
+
+## Reading vs Writing State
+
+The practical difference is cost and consensus:
+- **Reading State**: Uses an [API Provider](/glossary#api-provider) or [Lite Client](/glossary#lite-client) to evaluate current local node state. It is fast, free, requires no wallet signatures, and reaches no chain consensus.
+- **Writing State**: Involves a user signing a payload via [TON Connect](/glossary#ton-connect) that gets packed into an [Internal Message](/glossary#internal-message), broadcasted, validated, and minted into a new block. It explicitly costs gas.
+
+## Builder Assumptions and Mistakes
+
+**What you must verify:**
+- If a read result looks wrong, verify you are reading from the correct network (Testnet vs Mainnet) and that the endpoint block sync isn't lagging.
+
+**Common Mistakes:**
+- **Reading from the wrong network**: Querying a Mainnet API for a Testnet address creates chaos with missing contracts.
+- **Assuming stale values are impossible**: API providers cache aggressively. If you check a balance instantly after a send, you might get the pre-send balance.
+- **Misunderstanding seqno**: Caching `seqno` for too long guarantees transaction failure if the user executes another action in parallel. Always fetch `seqno` freshly just before prompt.
+- **Confusing get methods with write calls**: Get methods only read data. Even if a get method has logic that looks like it modifies variables, it cannot persist changes to the blockchain.
+
+## Execution Paths
+
+Move to execution with these scoped builder tasks:
+- [Read Wallet Balance and Seqno](/recipes/read-wallet-balance-and-seqno)
+- [Call a Get Method](/recipes/call-a-get-method)
+
+Run the [Read Flow Debugging](/checklists/read-flow-debugging) preflight to validate your assumptions.
+
+## What Comes Next
+
+Once you can confidently read state, you are fully prepared to build transaction payloads and safely prompt for a signature. Ultimately, this leads to sending TON and verifying transaction finality.

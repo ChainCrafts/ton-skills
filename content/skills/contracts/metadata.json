@@ -8,6 +8,7 @@
   "prerequisites": [],
   "related": [
     "recipe:deploy-first-contract",
+    "recipe:index-contract-events",
     "checklist:smart-contract-review"
   ],
   "templateRefs": []

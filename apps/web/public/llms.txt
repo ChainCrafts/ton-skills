@@ -25,7 +25,10 @@ Collections: skills, recipes, checklists, compare, glossary.
 - Deploy Your First Contract: https://tonskills.example/recipes/deploy-first-contract
 - Explorers: https://tonskills.example/skill/explorers
 - From Ethereum: https://tonskills.example/skill/from-ethereum
+- Index Contract Events: https://tonskills.example/recipes/index-contract-events
+- Indexing & Verification: https://tonskills.example/skill/indexing
 - Internal Message: https://tonskills.example/glossary/internal-message
+- Jettons: https://tonskills.example/skill/jettons
 - Lite client: https://tonskills.example/glossary/lite-client
 - Lite Client Vs API Provider: https://tonskills.example/compare/lite-client-vs-api-provider
 - Message Flow Review: https://tonskills.example/checklists/message-flow-review
@@ -34,6 +37,7 @@ Collections: skills, recipes, checklists, compare, glossary.
 - Payment Flow Review: https://tonskills.example/checklists/payment-flow-review
 - Payments: https://tonskills.example/skill/payments
 - QA Release Review: https://tonskills.example/checklists/qa-release
+- Security: https://tonskills.example/skill/security
 - Security Review: https://tonskills.example/checklists/security-review
 - Seqno: https://tonskills.example/glossary/seqno
 - Ship: https://tonskills.example/skill/ship
@@ -49,14 +53,18 @@ Collections: skills, recipes, checklists, compare, glossary.
 - TON Vs Ethereum: https://tonskills.example/compare/ton-vs-ethereum
 - Verify Transaction Flow: https://tonskills.example/recipes/verify-transaction-flow
 - Wallet V5: https://tonskills.example/glossary/wallet-v5
+- Wallet V5 Vs Highload V3: https://tonskills.example/compare/wallet-v5-vs-highload-v3
 - Wallets: https://tonskills.example/skill/wallets
 
 ## Raw Skill Endpoints
 - APIs And RPCs SKILL.md: https://tonskills.example/skill/apis-rpcs/SKILL.md
 - Explorers SKILL.md: https://tonskills.example/skill/explorers/SKILL.md
 - From Ethereum SKILL.md: https://tonskills.example/skill/from-ethereum/SKILL.md
+- Indexing & Verification SKILL.md: https://tonskills.example/skill/indexing/SKILL.md
+- Jettons SKILL.md: https://tonskills.example/skill/jettons/SKILL.md
 - Messages SKILL.md: https://tonskills.example/skill/messages/SKILL.md
 - Payments SKILL.md: https://tonskills.example/skill/payments/SKILL.md
+- Security SKILL.md: https://tonskills.example/skill/security/SKILL.md
 - Ship SKILL.md: https://tonskills.example/skill/ship/SKILL.md
 - Smart Contracts SKILL.md: https://tonskills.example/skill/contracts/SKILL.md
 - Telegram Mini Apps SKILL.md: https://tonskills.example/skill/telegram-mini-apps/SKILL.md

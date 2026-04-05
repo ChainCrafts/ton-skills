@@ -1,28 +1,39 @@
 # Verify Transaction Flow
 
-Use this recipe when the product must decide whether a TON action really reached the state required for fulfillment, QA sign-off, or operational confidence.
+On TON, a user successfully signing a transaction in their wallet does not guarantee the transaction succeeded on-chain. Developers must explicitly track the post-signature state to build reliable products.
 
-## Outcome
+## The Post-Signature Reality
 
-- the product has a named verification rule
-- the backend knows which source can answer that rule
-- retries and user messaging are tied to explicit states instead of wishful timing
+When a wallet approves an action, it merely broadcasts a message to the network. Network congestion, incorrect fee calculations, or contract logic errors can still cause the chain-level transaction to fail or bounce. 
 
-## Workflow
+Never treat a wallet's "Sent" or "Approved" event as final business success.
 
-1. define the exact product-side state that counts as verified
-2. identify which chain event, account state, or provider response proves that state
-3. choose the infrastructure path that can answer the question consistently
-4. define how long the system waits before it reports delay, ambiguity, or failure
-5. store the evidence needed to explain the decision later
-6. test the flow against approval success, stale reads, and delayed propagation
+## Correlating Intents
 
-## Failure Checks
+To reliably wait for a transaction:
+- **Index by Query ID**: Attach a distinct 64-bit `query_id` to internal messages in your payload. Your backend can watch the destination contract for an incoming message matching this `query_id`.
+- **App-Side Correlation**: Alternatively, use a unique correlation ID stored in the message body or a specific `comment` if raw text is the only option, linking the on-chain action to your database's pending intent.
 
-- if fulfillment begins before the verification rule passes, the contract is too weak
-- if the team cannot explain which data source is authoritative, the infrastructure layer is underspecified
-- if the user-facing status cannot distinguish pending from failed, the product contract is ambiguous
+## Verification Checks
 
-## Related Content
+Your indexer or backend must verify the actual on-chain transaction details:
+- **Destination**: Did the message reach the correct contract address?
+- **Sender**: Did the message originate from the user's expected wallet (or Jetton wallet) address?
+- **Amount & Token**: Does the received value explicitly match the required un-bounced amount in nanoTONs or Jetton units? 
 
-Use `lite-client-vs-api-provider` when you still need to choose the verification surface.
+## UI States and Feedback
+
+Map the user experience tightly against chain reality:
+1. **Pending**: Start this immediately after the wallet returns a successful broadcast signal. Do not freeze the UI.
+2. **Confirmed**: Trigger only when your backend verifies the target contract successfully processed the message without bouncing.
+3. **Failed**: Show this if your backend observes a failed execution event or an explicit bounce.
+4. **Expired**: If the transaction is not seen after your determined timeout bounds, prompt the user to check their wallet history or safely retry.
+
+## Handling Edge Cases
+
+- **Retries**: Ensure idempotency on your backend based on the `query_id`. If the user submits duplicate transactions, you shouldn't fulfill identical product value twice.
+- **Abandoned Flows**: If the user closes the app before completion, rely on background indexing rather than client polling, ensuring fulfillment applies accurately whenever they return.
+
+## Concrete Example
+
+Read the [minimal transaction verification example](/examples#minimal-transaction-verification) for a functional script implementing this polling loop.

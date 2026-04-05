@@ -17,6 +17,9 @@ test("loadSkills returns normalized skill entries with parsed markdown bodies", 
   const fromEthereum = skills.find((entry) => entry.slug === "from-ethereum");
   const apisAndRpcs = skills.find((entry) => entry.slug === "apis-rpcs");
   const explorers = skills.find((entry) => entry.slug === "explorers");
+  const contracts = skills.find((entry) => entry.slug === "contracts");
+  const jettons = skills.find((entry) => entry.slug === "jettons");
+  const security = skills.find((entry) => entry.slug === "security");
 
   assert.ok(ship, "Expected the seeded ship skill to exist.");
   assert.ok(tonConnect, "Expected the seeded ton-connect skill to exist.");
@@ -24,7 +27,10 @@ test("loadSkills returns normalized skill entries with parsed markdown bodies", 
   assert.ok(fromEthereum, "Expected the from-ethereum skill to exist.");
   assert.ok(apisAndRpcs, "Expected the apis-rpcs skill to exist.");
   assert.ok(explorers, "Expected the explorers skill to exist.");
-  assert.ok(skills.length >= 9, "Expected at least 9 skills");
+  assert.ok(contracts, "Expected the contracts skill to exist.");
+  assert.ok(jettons, "Expected the jettons skill to exist.");
+  assert.ok(security, "Expected the security skill to exist.");
+  assert.ok(skills.length >= 12, "Expected at least 12 skills");
   assert.equal(ship.kind, "skill");
   assert.equal(ship.ref, "skill:ship");
   assert.equal(ship.route, "/skill/ship");
@@ -64,18 +70,30 @@ test("loadRecipes, loadChecklists, and loadCompare return the authored launch co
   ]);
 
   const acceptTonPayment = recipes.find((entry) => entry.slug === "accept-ton-payment");
+  const acceptJettonPayment = recipes.find((entry) => entry.slug === "accept-jetton-payment");
+  const indexContractEvents = recipes.find((entry) => entry.slug === "index-contract-events");
   const tonConnectIntegration = checklists.find((entry) => entry.slug === "ton-connect-integration");
+  const securityReview = checklists.find((entry) => entry.slug === "security-review");
   const tonVsEthereum = compareEntries.find((entry) => entry.slug === "ton-vs-ethereum");
+  const walletV5VsHighload = compareEntries.find((entry) => entry.slug === "wallet-v5-vs-highload-v3");
 
-  assert.ok(recipes.length >= 5, "Expected at least 5 recipes");
-  assert.ok(checklists.length >= 5, "Expected at least 5 checklists");
-  assert.ok(compareEntries.length >= 3, "Expected at least 3 compare entries");
+  assert.ok(recipes.length >= 8, "Expected at least 8 recipes");
+  assert.ok(checklists.length >= 7, "Expected at least 7 checklists");
+  assert.ok(compareEntries.length >= 4, "Expected at least 4 compare entries");
   assert.equal(acceptTonPayment?.route, "/recipes/accept-ton-payment");
   assert.ok(acceptTonPayment?.index.source.includes("Use this recipe when a user needs to approve"));
   assert.equal(tonConnectIntegration?.route, "/checklists/ton-connect-integration");
   assert.ok(tonConnectIntegration?.index.source.includes("Use this checklist before release"));
+  assert.ok(acceptJettonPayment, "Expected the accept-jetton-payment recipe to exist.");
+  assert.deepEqual(acceptJettonPayment?.skills, ["jettons", "payments"]);
+  assert.ok(indexContractEvents, "Expected the index-contract-events recipe to exist.");
+  assert.deepEqual(indexContractEvents?.skills, ["apis-rpcs", "contracts", "indexing"]);
+  assert.ok(securityReview, "Expected the security-review checklist to exist.");
+  assert.ok(securityReview?.skills.includes("security"));
   assert.equal(tonVsEthereum?.route, "/compare/ton-vs-ethereum");
   assert.deepEqual(tonVsEthereum?.subjects, ["TON", "Ethereum"]);
+  assert.ok(walletV5VsHighload, "Expected the wallet-v5-vs-highload-v3 compare to exist.");
+  assert.deepEqual(walletV5VsHighload?.subjects, ["Wallet V5", "Highload V3"]);
 });
 
 test("loadGlossary returns normalized glossary entries with parsed body content", async () => {

@@ -1,0 +1,29 @@
+# Read Flow Debugging
+
+Use this checklist to rigorously validate your data reading pipelines and architectural assumptions before you blame the underlying blockchain or smart contract for returning structurally unexpected values.
+
+## Network & Source Correctness
+
+- [ ] Ensure the initialized API Provider explicitly maps to the targeted network environment (e.g., Testnet infrastructure is not querying Mainnet addresses).
+- [ ] Ensure you are actively mitigating aggressive RPC caching. If exact real-time data is demanded by UX, query utilizing seqnos or raw block verification.
+
+## Address & Contract Correctness
+
+- [ ] The raw address string passed to the SDK is functionally valid and fully formed.
+- [ ] Ensure the address is correctly scoped to bounceable/non-bounceable flags matching your precise network architecture parameters.
+
+## Wallet-Specific Sanity Checks 
+
+- [ ] If `getBalance()` unexpectedly returns `0`, structurally verify if the queried account status itself is uninitialized.
+- [ ] If `getSeqno()` instantly throws an integration error, verify your wallet SDK wrapper stringently matches the deployed contract binary (e.g., parsing a `v4` wrapper against a `v5` contract).
+
+## Get Method Sanity Checks
+
+- [ ] The target get method string is completely identical to the live contract's definition.
+- [ ] The precise execution order in which you call extraction operations on the tuple identically mirrors the contract's explicit return schema.
+
+## Escalation Protocol
+
+If validation concludes perfectly but returned states remain impossible:
+1. Launch an explorer and scrutinize the target contract's last transaction timestamp ensuring it isn't mutating uncontrollably between queries.
+2. Consider physically shifting away from an API Provider to a native [Lite Client](/glossary#lite-client) configuration to eliminate middleman caching mechanisms permanently.

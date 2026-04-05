@@ -1,7 +1,7 @@
 ---
 kind: glossary
 term: Internal Message
-summary: An internal message is a TON message sent between on-chain accounts rather than directly from an external signer.
+summary: An internal message is a TON execution primitive sent between on-chain accounts rather than directly from an external signer.
 aliases:
   - internal transfer
 tags:
@@ -11,12 +11,15 @@ skills:
   - payments
   - apis-rpcs
 related:
+  - skill:read-wallet-and-contract-state
   - skill:messages
   - skill:payments
   - recipe:accept-ton-payment
   - recipe:verify-transaction-flow
 ---
 
-Internal messages are the chain-level actions that move between contracts and accounts once a flow is underway.
+An internal message is the core execution primitive on TON that flows strictly between on-chain actors (contracts and wallets).
 
-They matter for payments and automation because product logic often depends on what those messages triggered and how the receiving side interpreted them.
+App and contract builders encounter them constantly: whenever a user approves a transaction, the wallet contract translates that intent by sending an internal message with your specified payload and value to the target app contract.
+
+They represent your entire send and call flow structure. Defining an internal message—its routing, attached TON value, and OP code flags—is how you actually trigger state changes or kick off a multi-contract cascade.

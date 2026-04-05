@@ -1,0 +1,17 @@
+{
+  "kind": "skill",
+  "title": "Security",
+  "summary": "Identify and mitigate TON-specific security risks across smart contracts, frontends, and integration layers.",
+  "audiences": ["builders", "protocol-teams", "technical-reviewers"],
+  "difficulty": "advanced",
+  "tags": ["security", "contracts"],
+  "prerequisites": ["contracts"],
+  "related": [
+    "skill:indexing",
+    "checklist:security-review",
+    "checklist:smart-contract-review",
+    "checklist:payment-flow-review",
+    "recipe:verify-transaction-flow"
+  ],
+  "templateRefs": []
+}

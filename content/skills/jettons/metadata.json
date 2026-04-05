@@ -1,0 +1,17 @@
+{
+  "kind": "skill",
+  "title": "Jettons",
+  "summary": "Work with custom fungible tokens on TON, from minting and metadata to transfer flows and wallet resolution.",
+  "audiences": ["builders", "product-engineers"],
+  "difficulty": "practical",
+  "tags": ["contracts", "frontend"],
+  "prerequisites": ["contracts", "payments"],
+  "related": [
+    "skill:indexing",
+    "recipe:accept-jetton-payment",
+    "skill:payments",
+    "checklist:payment-flow-review",
+    "recipe:verify-transaction-flow"
+  ],
+  "templateRefs": []
+}

@@ -1,0 +1,22 @@
+---
+kind: glossary
+term: TON Connect
+summary: A protocol that bridges user-facing apps and native wallets to request secure transaction signatures.
+aliases:
+  - tonconnect
+tags:
+  - api
+skills:
+  - ton-connect
+  - wallets
+related:
+  - skill:connect-a-wallet
+  - skill:ton-connect
+  - recipe:connect-ton-connect-in-a-web-app
+  - checklist:wallet-integration-preflight
+  - compare:ton-connect-vs-backend-signer
+---
+
+TON Connect is the bridge between your application and a user's wallet. In builder terms, it provides the standard, secure interface to let users authenticate their identity and approve transaction intents.
+
+It defines how your app explicitly requests a user-approved signature on the frontend, distinguishing it from backend-controlled signing where your application directly holds and manages a private key. TON Connect is used exclusively in interactive flows where the user retains custody of their funds and must explicitly approve the action before it goes to the network.

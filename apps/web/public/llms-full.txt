@@ -25,15 +25,19 @@ Collections: skills, recipes, checklists, compare, glossary.
 - Deploy Your First Contract: https://tonskills.example/recipes/deploy-first-contract - Deploy a minimalistic smart contract to the TON blockchain using typescript.
 - Explorers: https://tonskills.example/skill/explorers - Use explorer surfaces as verification and debugging tools without confusing them for your product's source of truth.
 - From Ethereum: https://tonskills.example/skill/from-ethereum - Translate EVM habits into TON-native mental models before they leak into product, wallet, and message design.
+- Index Contract Events: https://tonskills.example/recipes/index-contract-events - Subscribe to on-chain contract events, decode message bodies, and store structured results for product queries.
+- Indexing & Verification: https://tonskills.example/skill/indexing - Read on-chain state safely to confirm transaction success and drive reliable frontend UI transitions.
 - Internal Message: https://tonskills.example/glossary/internal-message - An internal message is a TON message sent between on-chain accounts rather than directly from an external signer.
+- Jettons: https://tonskills.example/skill/jettons - Work with custom fungible tokens on TON, from minting and metadata to transfer flows and wallet resolution.
 - Lite client: https://tonskills.example/glossary/lite-client - A lite client is a TON access path that talks closer to network truth and is often used when teams need stronger verification guarantees.
 - Lite Client Vs API Provider: https://tonskills.example/compare/lite-client-vs-api-provider - Compare lite clients and API providers as TON data access choices so teams can match trust, latency, and operational cost to the actual product question.
 - Message Flow Review: https://tonskills.example/checklists/message-flow-review - Review a TON message path for payload clarity, traceability, and debugging readiness before it reaches production.
 - Messages: https://tonskills.example/skill/messages - Model TON actions as messages with explicit intent, payload boundaries, and verification points.
 - Migrate From EVM Mental Models: https://tonskills.example/recipes/migrate-from-evm-mental-models - Rewrite an Ethereum-shaped implementation plan into TON-native concepts before the wrong assumptions reach code or UX.
-- Payment Flow Review: https://tonskills.example/checklists/payment-flow-review - Review a TON payment path for approval clarity, verification integrity, and fulfillment safety.
+- Payment Flow Review: https://tonskills.example/checklists/payment-flow-review - Procedural safety layer for validating payment concerns such as destination correctness, amount handling, and failure behavior.
 - Payments: https://tonskills.example/skill/payments - Design TON payment flows that stay legible from wallet approval through on-chain confirmation and product-side fulfillment.
 - QA Release Review: https://tonskills.example/checklists/qa-release - Run a release-focused QA pass over TON workflows that depend on wallet approval, messages, and post-action verification.
+- Security: https://tonskills.example/skill/security - Identify and mitigate TON-specific security risks across smart contracts, frontends, and integration layers.
 - Security Review: https://tonskills.example/checklists/security-review - Review vital security implications before exposing flows or contracts to users.
 - Seqno: https://tonskills.example/glossary/seqno - Seqno is the wallet-side sequence counter used to order signed operations and prevent replay.
 - Ship: https://tonskills.example/skill/ship - Ship TON changes with review discipline, validation passes, and release-ready rollout notes.
@@ -47,16 +51,20 @@ Collections: skills, recipes, checklists, compare, glossary.
 - TON Connect Integration Review: https://tonskills.example/checklists/ton-connect-integration - Review a TON Connect implementation for session clarity, signing scope, and reconnect safety before release.
 - TON Connect Vs WalletConnect Mindset: https://tonskills.example/compare/ton-connect-vs-walletconnect-mindset - Compare TON Connect with a generic WalletConnect-style mindset so wallet integration decisions stay grounded in TON product reality.
 - TON Vs Ethereum: https://tonskills.example/compare/ton-vs-ethereum - Compare the default mental models behind TON and Ethereum so teams stop translating one chain directly into the other.
-- Verify Transaction Flow: https://tonskills.example/recipes/verify-transaction-flow - Design a repeatable TON verification path that ties product status to observable chain or infrastructure evidence.
+- Verify Transaction Flow: https://tonskills.example/recipes/verify-transaction-flow - Handle post-signature confirmation by correlating wallet actions with on-chain success before granting product value.
 - Wallet V5: https://tonskills.example/glossary/wallet-v5 - Wallet V5 is TON's modern programmable wallet contract standard for signed user operations and extensions.
+- Wallet V5 Vs Highload V3: https://tonskills.example/compare/wallet-v5-vs-highload-v3 - Compare Wallet V5 for single-user programmability against Highload V3 for batch throughput so teams pick the right contract for their use case.
 - Wallets: https://tonskills.example/skill/wallets - Reason about TON wallet behavior, account state, and user-facing signing flows before building on top of them.
 
 ## Raw Skill Endpoints
 - APIs And RPCs SKILL.md: https://tonskills.example/skill/apis-rpcs/SKILL.md - Raw SKILL.md endpoint for APIs And RPCs.
 - Explorers SKILL.md: https://tonskills.example/skill/explorers/SKILL.md - Raw SKILL.md endpoint for Explorers.
 - From Ethereum SKILL.md: https://tonskills.example/skill/from-ethereum/SKILL.md - Raw SKILL.md endpoint for From Ethereum.
+- Indexing & Verification SKILL.md: https://tonskills.example/skill/indexing/SKILL.md - Raw SKILL.md endpoint for Indexing & Verification.
+- Jettons SKILL.md: https://tonskills.example/skill/jettons/SKILL.md - Raw SKILL.md endpoint for Jettons.
 - Messages SKILL.md: https://tonskills.example/skill/messages/SKILL.md - Raw SKILL.md endpoint for Messages.
 - Payments SKILL.md: https://tonskills.example/skill/payments/SKILL.md - Raw SKILL.md endpoint for Payments.
+- Security SKILL.md: https://tonskills.example/skill/security/SKILL.md - Raw SKILL.md endpoint for Security.
 - Ship SKILL.md: https://tonskills.example/skill/ship/SKILL.md - Raw SKILL.md endpoint for Ship.
 - Smart Contracts SKILL.md: https://tonskills.example/skill/contracts/SKILL.md - Raw SKILL.md endpoint for Smart Contracts.
 - Telegram Mini Apps SKILL.md: https://tonskills.example/skill/telegram-mini-apps/SKILL.md - Raw SKILL.md endpoint for Telegram Mini Apps.
