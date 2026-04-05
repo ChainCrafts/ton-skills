@@ -1,0 +1,42 @@
+# Send TON and Verify Transactions
+
+In a robust TON application, sending funds and verifying the outcome are two totally distinct operational steps. 
+
+"Sending TON" means using a UI to ask the user's wallet to cryptographically sign an [Internal Message](/glossary#internal-message) and dispatch it to the blockchain network. "Verifying" means explicitly querying the blockchain afterward to confirm the transaction was successfully minted into a block.
+
+## The Responsibilities
+
+- **The App (You)**: Determines the exact destination address, nanoTON amount, intended network (Mainnet vs Testnet), and any required message payload (like a string comment or contract operation code).
+- **TON Connect (The Bridge)**: Translates your app's payload request into a standard format the wallet understands and displays it cleanly to the user.
+- **The Wallet**: Controls the user's private keys, displays the intended action, captures explicit human approval, signs the transaction, and natively broadcasts it to validators.
+- **The Blockchain**: Processes the execution, deducts gas, and enforces routing logic.
+
+## Why Addressing and Network Matter
+
+Before prompting a signature locally, your app must configure exactly where the transaction is going:
+- **Network**: Sending to a Testnet address while connected to Mainnet will generally result in a lost transaction or contract execution failure.
+- **Address Format**: TON uses base64-encoded strings heavily. They intrinsically embed flags for Testnet/Mainnet and [Bounce behavior](/glossary#bounce). An incorrectly configured [Address](/glossary#address) format definition will fatally crash the transaction before it even broadcasts.
+
+## The Illusion of "Wallet Success"
+
+The most dangerous assumption a builder can make is assuming that a "success" callback from the wallet SDK means the funds arrived. 
+
+When a wallet officially returns success to your front-end SDK, it only guarantees that the user pressed "Confirm" and the wallet pushed the signed payload to an RPC node. It does **not** guarantee:
+- The node successfully gossiped the transaction.
+- The validators accepted it.
+- The destination contract didn't throw an exit code.
+- Gas wasn't exhausted.
+
+## Common Mistakes
+
+- **Assuming wallet popup equals finality**: See above. This invariably leads to delivering digital goods without definitively receiving payment.
+- **Not checking the resulting transaction**: If a user abandons the flow or the node drops the message, the transaction is lost forever in the mempool without a trace.
+- **Confusing send initiation with verification**: Firing the send request is only 10% of the workflow.
+
+## Execution Path
+
+You should break this architectural reality into two rigidly distinct tasks:
+1. **[Send TON with TON Connect](/recipes/send-ton-with-ton-connect)**
+2. **[Verify a Transaction on Testnet](/recipes/verify-a-transaction-on-testnet)**
+
+Always run your logic through the [Transaction Verification Preflight](/checklists/transaction-verification) to catch systemic routing flaws early.

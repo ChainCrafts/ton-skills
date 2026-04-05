@@ -1,0 +1,24 @@
+# Transaction Verification Preflight
+
+Use this checklist post-send to ensure you are technically verifying the blockchain reality properly, rather than carelessly trusting the user's local UI callback assumptions.
+
+## Pre-Send Assumptions
+
+- [ ] The exact current [seqno](/glossary#seqno) of the user was fetched *immediately* before requesting the signature execution.
+- [ ] The target amount was explicitly safely normalized into raw nanoTONs utilizing rigorous integer math, abandoning standard javascript floating points.
+
+## Network & Address Correctness
+
+- [ ] The core outbound routing explicitly designates Testnet or Mainnet, avoiding volatile cross-network ambient broadcasting configuration collisions.
+- [ ] The exact recipient address currently being polled formally matches the actual deployed infrastructure universally, regardless of specific User-Friendly string UI format representations visibly.
+
+## Wallet Confirmation Checks
+
+- [ ] Whenever the raw SDK `sendTransaction` successfully evaluates, your application UI universally shifts directly into "Confirming safely on-chain", actively refusing to prematurely claim "Payment Received" natively.
+- [ ] If the user cleanly rejects the signature natively on their phone, the UI resets safely and does not freeze blindly attempting to poll inherently. 
+
+## Network Result Confirmations
+
+- [ ] The robust back-end indexing routine natively polls the blockchain directly utilizing an authoritative [API Provider](/glossary#api-provider) successfully.
+- [ ] The definitively located transaction unequivocally matches the precise outbound direction, the exact value, and the explicit text comment.
+- [ ] Missing transaction time-outs are properly accounted for in the UI dynamically, allowing the locally connected user to gracefully retry or explicitly contact support.

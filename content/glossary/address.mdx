@@ -1,0 +1,22 @@
+---
+kind: glossary
+term: Address
+summary: A TON Address represents an entity on the blockchain, dictating exact format routing, network scoping, and bounce behaviors.
+aliases:
+  - wallet address
+  - contract address
+tags:
+  - contracts
+skills:
+  - wallets
+  - read-wallet-and-contract-state
+  - send-ton-and-verify-transactions
+related:
+  - skill:send-ton-and-verify-transactions
+---
+
+A TON Address is the fundamental identifier for smart contracts and user wallets on the network. 
+
+Unlike simpler ecosystems, an address string in TON fundamentally embeds routing options natively in its base64 "User-Friendly" string representation. Specifically, an address string distinctly mathematically encodes whether it belongs to Mainnet or Testnet, and whether it fundamentally safely expects inbound messages to cleanly "bounce" backward if a local runtime execution explicitly fails ([Bounceable](/glossary#bounce)).
+
+You must correctly cleanly synthesize precisely these address strings accurately when preparing outgoing transaction requests locally to guarantee definitively that the local target wallet specifically natively understands where to cleanly route resources securely.

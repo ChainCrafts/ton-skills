@@ -1,0 +1,28 @@
+# Verify a Transaction on Testnet
+
+Use this concrete recipe to operationalize verifying what actually occurred natively on the blockchain physically after a user hits "Sign" in their wallet application.
+
+## Prerequisites
+
+- You previously initiated a structurally valid send, and the wallet SDK callback resolved affirmatively.
+- You rigorously know the user's sender address.
+- You deliberately know the expected recipient's address.
+- You meticulously captured the intended [seqno](/glossary#seqno) (if tracking explicitly) or the exact outbound amount/comment parameters sent.
+
+## Flow Implementation
+
+1. **Identify the Tracker**: You logically cannot comprehensively query the decentralized blockchain using a transient "web app request ID". You must deterministically poll the network topology using the combination of *sender address* + *message destination payload* or *sender address* + *expected seqno change*.
+2. **Poll the Network**: Leverage your robust [API Provider](/glossary#api-provider) configuration to repetitively query the recent inbound/outbound transactions tied to the sender.
+3. **Find the Exact Match**: Iterate entirely through the returned linear list of recent historical transactions. You must strictly correlate the outbound internal message destination address, the specific computational amount securely, and text comment (if applicable) against your local architecture expectations.
+
+## Analyzing the Signals
+
+- **Missing Transaction**: If more than robustly 30-45 seconds pass and nothing fundamentally appears indexed, the local node catastrophically dropped it, the wallet emitted a silent broadcast error, or you are polling the wrong testnet instance.
+- **Outbound Message Missing**: If the overarching transaction definitively exists but the outgoing value transfer you naturally expected isn't structurally nested inside it, the wallet contract computational logic completely failed natively (e.g., severe lack of outbound gas or sequential seqno validation gap).
+- **Match Successfully Found**: If the retrieved transaction perfectly mirrors your locally intended outbound internal message constraints, the localized blockchain essentially has successfully verified absolute finality.
+
+## Investigation Defaults
+
+Never initially assume a consistently missing transaction equals a maliciously hacked blockchain infrastructure parameter. Decisively ensure your backend indexing logic evaluates the actual standardized payload hash and target raw destination address completely properly. 
+
+Review the rigid [Transaction Verification](/checklists/transaction-verification) checklist parameters manually to securely confirm your programmatic polling loops are completely flawlessly sound before resorting to blaming generic ecosystem latency.

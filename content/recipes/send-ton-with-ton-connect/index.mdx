@@ -1,0 +1,27 @@
+# Send TON with TON Connect
+
+Use this recipe to securely initiate sending TON from a connected user's wallet to a specific destination address within your web application framework.
+
+## Prerequisites
+
+- You must actively have a [connected wallet session](/skills/connect-a-wallet).
+- You must definitively know the recipient's exact destination address.
+- You must calculate the exact transaction value perfectly in nanoTONs (e.g., `1000000000` equals 1 TON).
+
+## Flow Implementation
+
+1. **Format the Address**: Utilize a library like `@ton/core` to precisely parse and validate the target address string locally before risking user money.
+2. **Construct the Message**: Build the payload request object. It must explicitly state the destination and amount. You can also optionally append a standard text comment payload if your business indexing logic requires distinct reconciliation identifiers.
+3. **Dispatch to TON Connect**: Call the `sendTransaction` interface exposed directly by the `@tonconnect/ui` SDK instance.
+4. **Capture the Result**: Asynchronously await the SDK's response. If no explicit error is caught natively, the user successfully authorized the signature inside their personal wallet interface.
+
+## Safety and Interpretation
+
+- **Do Not Round Floats**: Always decisively use `toNano("0.5")` mechanisms or `BigInt` math natively in JavaScript instead of standard floating point numbers. Floating point rounding errors will lead to failing exact-value payload checks perpetually on-chain.
+- **Wallet Approval Meaning**: When `sendTransaction` functionally resolves, it definitively means the user tapped "Sign". It emphatically **does not** mean the transaction was successfully processed by the blockchain validators.
+
+For a concrete reference on meticulously constructing correct internal message scopes, review the [Accept TON Payment](/recipes/accept-ton-payment) recipe outline.
+
+## What's Next
+
+The practically instantaneous moment `sendTransaction` resolves favorably, your application UI should instantly transition into a polling, validation state. The immediate next operational step is to actually [Verify a Transaction on Testnet](/recipes/verify-a-transaction-on-testnet).
