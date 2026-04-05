@@ -1,0 +1,41 @@
+# Test Contracts with Sandbox
+
+In TON builder workflows, Sandbox testing is the indispensable capability of validating contract logic locally in an emulated blockchain environment before ever deploying natively to a live network.
+
+## Testing Before You Deploy
+
+Testing locally with Sandbox belongs strictly before or alongside [testnet deployment](/skills/deploy-a-minimal-contract). It allows you to prove your code's fundamental invariants instantly without paying gas, repeatedly funding wallets, or dealing with network latency. Deploying blindly and waiting for a live transaction to bounce is an extremely slow, costly debugging loop.
+
+Sandbox provides an environment that identical mathematically to the actual TON virtual machine (TVM).
+
+## What Sandbox Helps You Validate
+
+A strong Sandbox suite allows builders to definitively prove:
+1. **Deployment Path**: Validating the initial configuration of code and data actually instantiates an active contract.
+2. **Message Handling**: Verifying your contract correctly receives and processes an [Internal Message](/glossary#internal-message), triggering the expected logic.
+3. **Value and State Effects**: Proving that when a message is processed, the contract's internal state mutated exactly as mathematically predicted, and correct outbound value routing occurred.
+4. **Get-Method Expectations**: Asserting that off-chain readable logic returns the correctly formatted responses.
+5. **Failure Behavior**: Ensuring invalid pathways actively fail and return the expected [Exit Code](/glossary#exit-code), effectively preventing unintended execution cleanly.
+
+## What Sandbox Does Not Prove
+
+While incredibly powerful, Sandbox is an isolated emulator. It inherently cannot prove:
+- **Live Network Conditions**: Global network congestion or validator queue latencies natively.
+- **Wallet UX**: How external wallet applications handle signing prompts, parse your payloads structurally, or calculate dynamic fees graphically.
+- **Production Infrastructure Assumptions**: How your indexing APIs or RPC providers react under real user load.
+
+Sandbox guarantees the contract logic runs as expected logically; **testnet** guarantees your off-chain client applications interact with the on-chain reality effectively.
+
+## Common Testing Mistakes
+
+- **Only testing the happy path**: Asserting that valid inputs work, while blindly ignoring malicious or malformed logic paths entirely.
+- **Not asserting state changes**: Calling a contract successfully without verifying that the storage literally mutated on the backend securely.
+- **Ignoring exit codes**: Not validating that incorrect interactions explicitly throw a predictable exception or [Exit Code](/glossary#exit-code).
+- **Treating Sandbox as a replacement for Testnet**: Believing local tests definitively excuse the need for a live-fire interaction via [Deploy Contract to Testnet](/recipes/deploy-contract-to-testnet).
+- **Writing superficial compilation tests**: Treating tests as merely "does it build" without enforcing semantic capabilities.
+
+## Execution Path
+
+To confidently build and execute a robust local test suite, sequence your operations:
+1. Implement the [Write Sandbox tests for a counter](/recipes/write-sandbox-tests-for-a-counter) recipe to firmly grasp the operational mechanics natively.
+2. Continually validate your assertions against the [Contract Test Coverage Minimum](/checklists/contract-test-coverage-minimum) checklist to prevent regressions dynamically.

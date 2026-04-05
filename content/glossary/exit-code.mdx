@@ -1,0 +1,26 @@
+---
+kind: glossary
+term: Exit Code
+summary: An integer structurally returned by the TVM indicating precisely why and how a transaction execution predictably resolved or halted natively on-chain.
+aliases:
+  - exception code
+  - error code
+tags:
+  - contracts
+skills:
+  - test-contracts-with-sandbox
+related:
+  - recipe:write-sandbox-tests-for-a-counter
+---
+
+An exit code mathematically represents the specific terminal status of an operation executed inside the TVM. 
+
+For TON builders natively, exit codes are fundamentally practically essential when debugging transaction paths actively. If a transaction technically bounces structurally or a local test elegantly fails structurally, the provided exit code integer identically serves directly to identify explicitly which architectural logic invariant was actively breached defensively.
+
+## Why It Matters
+
+Standard success paths conventionally exit cleanly predictably with code `0`. 
+
+Common standardized failure paths mathematically include integers like `32` (action list invalid) or `13` (out of gas). Furthermore, custom contract builders specifically defensively allocate their own logically explicit exception codes actively (like `104` for unauthorized sender). 
+
+Recognizing what these integers represent practically massively systematically prevents wasting hours strictly blindly debugging opaque failure loops iteratively. You should systematically natively verify the presence of explicit logical exit codes extensively during your [Sandbox tests](/recipes/write-sandbox-tests-for-a-counter).

@@ -1,0 +1,33 @@
+# Contract Test Coverage Minimum
+
+Use this operational checklist to ensure your local Sandbox tests provide meaningful, rigorous coverage before natively certifying a contract is ready for Testnet deployment.
+
+## Deployment-Path Coverage
+
+- [ ] The deployment operation is explicitly exercised inside the test suite.
+- [ ] The test definitively asserts the initial state perfectly matches the expected values seeded in the `StateInit`.
+
+## State-Transition Coverage
+
+- [ ] At least one valid, state-changing [Internal Message](/glossary#internal-message) correctly mutates the contract.
+- [ ] The test explicitly asserts that the target state changed exactly as expected.
+- [ ] The test validates any expected outbound transactions (cascading messages or value transfers).
+
+## Get-Method Coverage
+
+- [ ] At least one read/get-method expectation is asserted to ensure off-chain read logic works.
+- [ ] Tests verify that the structure of the returned types from getters matches expectations.
+
+## Failure-Path Coverage
+
+- [ ] At least one invalid path or exception scenario is tested where applicable.
+- [ ] The suite natively captures and verifies the specific [Exit Code](/glossary#exit-code) associated with that failure.
+
+## Assertion Quality
+
+- [ ] Tests check concrete outcomes and state, not just that logical transactions didn't crash.
+- [ ] Assertions are specific to the business logic, not generic.
+
+## Handoff to Testnet Verification
+
+- [ ] Passing local tests are not unilaterally treated as a substitute for actual [Testnet](/glossary#testnet) validation.

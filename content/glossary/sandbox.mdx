@@ -1,0 +1,27 @@
+---
+kind: glossary
+term: Sandbox
+summary: A local emulator for the TON Virtual Machine (TVM) used to practically test smart contract logic and execution paths reliably off-chain.
+tags:
+  - contracts
+  - tooling
+skills:
+  - test-contracts-with-sandbox
+related:
+  - recipe:write-sandbox-tests-for-a-counter
+  - checklist:contract-test-coverage-minimum
+---
+
+In practical builder terms, Sandbox is a local development environment that perfectly emulates the actual strictly deterministic logic of the TON Virtual Machine (TVM). 
+
+Instead of waiting for real blocks, paying gas on Testnet, or wrestling with an external wallet to sign payloads defensively, you deploy and interact with your compiled code strictly locally inside your test suite cleanly.
+
+## Why Builders Use It
+
+Builders use Sandbox decisively before deploying to a live network to prove basic contract invariants actively. It allows you specifically to validate:
+- Initial configurations and state deployments.
+- Responses to valid inbound internal messages.
+- Bouncing logic and exceptions for invalid payload paths.
+- Accurate mutated state values correctly following a transaction.
+
+You see Sandbox structurally featured in the [Test Contracts with Sandbox](/skills/test-contracts-with-sandbox) flows, demonstrating why isolating logic from network latency dynamically is critical properly. It is the mandatory checkpoint sequentially immediately preceding a full [Testnet](/glossary#testnet) execution.

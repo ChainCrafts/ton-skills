@@ -1,0 +1,58 @@
+# Write Sandbox Tests for a Counter
+
+Use this concrete recipe to structure and write a definitive, minimal test suite using the Sandbox environment to prove the fundamental logic of a basic counter contract locally.
+
+## Prerequisites
+
+- You thoroughly grasp the difference between local emulation and a live deployment.
+- You have the raw compiled Code `.boc` and the formatted Initial Data `.boc` artifacts ready inside your local development environment natively.
+- You have initialized a basic Sandbox project testing harness cleanly in TypeScript.
+
+## The Test Subject
+
+A simple counter contract is the perfect minimal example for testing because it encapsulates all critical TON capabilities: deploying structurally, mutating state (incrementing the counter) linearly, and exposing a read-only getter natively. 
+
+## Flow Implementation
+
+### 1. Test the Deployment Path
+
+Ensure the contract can physically be instantiated successfully in the emulated backend using its `StateInit`.
+
+- Configure the initial counter value.
+- Send the localized deploy message via an emulated treasury wallet.
+- **Assert**: Verify the transaction was fundamentally successful and did not bounce.
+
+### 2. Assert Initial State
+
+You must explicitly verify that the deployment correctly established the baseline storage variables without mutation.
+
+- **Assert**: Call the contract's `get_counter` native getter functionally.
+- **Expected**: The returned value predictably identically matches the initial data seeded during deployment strictly.
+
+### 3. Mutate the State (Happy Path)
+
+Trigger a legitimate state-changing interaction by structurally sending an active [Internal Message](/glossary#internal-message).
+
+- Send an "Increment" message from the treasury wallet natively, attaching a slight TON value.
+- **Assert**: Verify the resulting local transaction successfully cleanly executed dynamically.
+- **Assert**: Call the `get_counter` reading method again mathematically; verify the integer has logically increased uniformly by the expected amount physically.
+
+### 4. Verify Invalid Paths (Failure Coverage)
+
+To actually rely on the logic structurally, you must proactively defensively verify it denies malicious attempts efficiently natively. 
+
+- Send a message that the counter explicitly shouldn't understand natively.
+- **Assert**: Validate that the Sandbox transaction technically fails and returns the definitively identified [Exit Code](/glossary#exit-code) predictably associated with that exception logic explicitly.
+
+## Handling Failed Tests
+
+If a test formally fails logically:
+1. **Analyze the Results**: Inspect the structural sequence of the local transaction cleanly. Did the initial message fundamentally bounce natively?
+2. **Review Exit Codes**: A specifically defined exception integer helps you track precisely exactly where the TVM dynamically halted inherently structurally.
+3. **Check Payloads**: Ensure the generated binary layout of the message you constructed structurally exactly aligns mathematically with the contract's receiving dictionary efficiently.
+
+## What This Does Not Prove
+
+This recipe powerfully guarantees your internal code paths are sound defensively algebraically. It identically does **not** prove how a real user's actual mobile application will physically compute and safely interface logically natively in the wild fundamentally.
+
+Once your local Sandbox suite decisively passes natively uniformly, logically proceed cleanly strictly toward executing the [Deploy Contract to Testnet](/recipes/deploy-contract-to-testnet) workflow specifically.
