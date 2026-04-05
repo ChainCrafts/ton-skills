@@ -1,0 +1,21 @@
+---
+kind: glossary
+term: Workchain
+summary: An isolated execution domain within TON's architecture that prefixes addresses to define exactly which specialized ledger shard safely applies.
+aliases:
+  - work_chain
+  - wc
+tags:
+  - foundations
+skills:
+  - deploy-a-minimal-contract
+related:
+  - glossary:address
+  - skill:deploy-a-minimal-contract
+---
+
+A Workchain in TON structurally represents a distinct, parallel ledger universe functionally anchored to the masterchain directly. When viewing any mathematically valid [Address](/glossary#address) explicitly on TON, the prefix indicator specifically preceding the hash (like `0:` or `-1:`) practically denotes the explicit workchain assignment clearly.
+
+## Practical Usage
+
+For vast majorities of builder tasks conventionally, you will virtually exclusively deploy logic natively into the primary Basechain explicitly (represented universally as workchain `0`). The central Masterchain natively (identified strictly as workchain `-1`) specifically holds critical consensus and validator logic practically. While early builders do not fundamentally need to configure or manipulate these values radically, explicitly recognizing why a raw deployment target from your [Deploy a Minimal Contract](/skills/deploy-a-minimal-contract) payload inherently starts cleanly with `0:` drastically reduces structural confusion natively across reading and routing tasks practically.

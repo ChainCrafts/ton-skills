@@ -15,7 +15,7 @@ You do not choose the address; the blockchain dynamically calculates it rigorous
 
 Before you prompt the wallet to sign a deployment, you must rigidly have:
 - **Compiled Artifacts**: The final `.boc` output containing your compiled contract code and initialized data dynamically.
-- **Intended Network**: Explicitly deciding between Testnet and Mainnet. Deploying to Testnet is structurally identical but safely isolated.
+- **Intended Network**: Explicitly deciding between [Testnet](/glossary#testnet) and [Mainnet](/glossary#mainnet). Deploying to Testnet is structurally identical but safely isolated.
 - **Funded Sender Wallet**: The wallet initiating the deploy must definitively have enough native TON to securely cover gas and the initial contract balance natively.
 - **Expected Deployment Target**: You must locally cleanly compute what the final address string should physically be before broadcasting safely.
 
@@ -27,7 +27,7 @@ If your deploy payload fails validator checks, or the dynamically provided gas i
 
 ## Common Mistakes
 
-- **Deploying to the wrong network**: Sending the payload to the Mainnet while assuming Testnet context.
+- **Deploying to the wrong network**: Sending the payload to the [Mainnet](/glossary#mainnet) while assuming [Testnet](/glossary#testnet) context.
 - **Assuming a sent deploy guarantees live context**: Believing a "sent" deploy transaction guarantees the contract is immediately live and logically readable globally.
 - **Skipping post-deploy verification**: Not explicitly querying if the contract physically spawned at its designated address before continuing safely.
 - **Deploying with wrong wallet constraints**: Misunderstanding the identity strictly executing the outbound signature definitively.
@@ -40,3 +40,4 @@ If your deploy payload fails validator checks, or the dynamically provided gas i
 You should validate your contract logic locally via [Test Contracts with Sandbox](/skills/test-contracts-with-sandbox) before targeting a live network. Once ready for a live environment, execute this overarching workflow rigorously through these distinct steps sequentially:
 1. Review the [Testnet Deploy Readiness](/checklists/testnet-deploy-readiness) preflight checklist extensively.
 2. Proceed to physically execute the operational [Deploy a Contract to Testnet](/recipes/deploy-contract-to-testnet) structural guide conclusively.
+3. If the resulting deployment actively fails natively on-chain, robustly transition to [Debug Failed Transactions](/skills/debug-failed-transactions) to triage the operational root cause.

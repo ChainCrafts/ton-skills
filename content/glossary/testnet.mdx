@@ -1,0 +1,26 @@
+---
+kind: glossary
+term: Testnet
+summary: A global testing environment for TON builders to safely execute interactions using free tokens without financial risk.
+aliases:
+  - test network
+tags:
+  - foundations
+skills:
+  - deploy-a-minimal-contract
+  - send-ton-and-verify-transactions
+related:
+  - compare:testnet-vs-mainnet
+  - recipe:deploy-contract-to-testnet
+  - recipe:verify-a-transaction-on-testnet
+---
+
+A Testnet on TON is a distinct, globally available ledger structurally identical to [Mainnet](/glossary#mainnet) but functionally isolated. The native TON utility tokens on testnet possess absolutely zero financial value, enabling risk-free architectural iteration.
+
+## Practical Usage
+
+Builders routinely perform end-to-end verifications here before exposing users to real costs. Operating successfully on testnet is critical when debugging [Deploy Contract to Testnet](/recipes/deploy-contract-to-testnet) paths or checking the final outcomes in a [Send TON and Verify Transactions](/skills/send-ton-and-verify-transactions) flow. You can connect specialized test wallets (like Tonkeeper set to testnet mode) to safely validate frontend UI components physically against live block explorers.
+
+## What it is Not
+
+Successful execution here does not inherently guarantee production parity indefinitely. Testnets can occasionally undergo scheduled resets or run upcoming protocol upgrades before mainnet adoption formally. Do not assume your heavily complex application elegantly handles extreme mainnet congestion strictly because a localized test operation natively succeeded on a quiet testnet. Review the [Testnet vs Mainnet](/compare/testnet-vs-mainnet) guide specifically before shifting to production deployments.

@@ -6,7 +6,7 @@ In a robust TON application, sending funds and verifying the outcome are two tot
 
 ## The Responsibilities
 
-- **The App (You)**: Determines the exact destination address, nanoTON amount, intended network (Mainnet vs Testnet), and any required message payload (like a string comment or contract operation code).
+- **The App (You)**: Determines the exact destination address, nanoTON amount, intended network ([Mainnet](/glossary#mainnet) vs [Testnet](/glossary#testnet)), and any required message payload (like a string comment or contract operation code).
 - **TON Connect (The Bridge)**: Translates your app's payload request into a standard format the wallet understands and displays it cleanly to the user.
 - **The Wallet**: Controls the user's private keys, displays the intended action, captures explicit human approval, signs the transaction, and natively broadcasts it to validators.
 - **The Blockchain**: Processes the execution, deducts gas, and enforces routing logic.
@@ -14,8 +14,8 @@ In a robust TON application, sending funds and verifying the outcome are two tot
 ## Why Addressing and Network Matter
 
 Before prompting a signature locally, your app must configure exactly where the transaction is going:
-- **Network**: Sending to a Testnet address while connected to Mainnet will generally result in a lost transaction or contract execution failure.
-- **Address Format**: TON uses base64-encoded strings heavily. They intrinsically embed flags for Testnet/Mainnet and [Bounce behavior](/glossary#bounce). An incorrectly configured [Address](/glossary#address) format definition will fatally crash the transaction before it even broadcasts.
+- **Network**: Sending to a [Testnet](/glossary#testnet) address while connected to [Mainnet](/glossary#mainnet) will generally result in a lost transaction or contract execution failure.
+- **Address Format**: TON uses base64-encoded strings heavily. They intrinsically embed flags for [Testnet](/glossary#testnet)/[Mainnet](/glossary#mainnet) and [Bounce behavior](/glossary#bounce). An incorrectly configured [Address](/glossary#address) format definition will fatally crash the transaction before it even broadcasts.
 
 ## The Illusion of "Wallet Success"
 
@@ -44,3 +44,5 @@ Always run your logic through the [Transaction Verification Preflight](/checklis
 ## What Comes Next
 
 Once you comfortably assemble payloads, dispatch signatures, and robustly verify their finality natively, you are seamlessly prepared to officially evolve from transferring TON specifically to initializing raw custom logic definitively. Your next robust builder step is to formally [Deploy a Minimal Contract](/skills/deploy-a-minimal-contract).
+
+If your verification workflows ever securely reveal an unexpected native failure, explicitly shift your architecture toward [Debug Failed Transactions](/skills/debug-failed-transactions).

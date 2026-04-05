@@ -1,0 +1,19 @@
+---
+kind: glossary
+term: Action Phase
+summary: The transaction phase where the validated outbound messages are queued and routed by the network natively.
+aliases:
+  - action-phase
+tags:
+  - contracts
+skills:
+  - debug-failed-transactions
+related:
+  - recipe:inspect-a-failed-transaction
+---
+
+The Action Phase is the distinct transaction stage directly following the [Compute Phase](/glossary#compute-phase). While the compute phase fundamentally evaluates the smart contract logic cleanly, the Action Phase physically natively attempts to accurately route and dispatch the resulting outbound internal messages safely.
+
+Builders encounter Action Phase failures when inspecting transaction outcomes if the contract logic effectively mathematically succeeded natively, but the generated messages were structurally invalid (e.g., trying to logically send more TON than the contract objectively basically holds). 
+
+Operationally, diagnosing an action phase error definitively means the code technically executed cleanly, but the output instructions were systematically flawed dynamically.

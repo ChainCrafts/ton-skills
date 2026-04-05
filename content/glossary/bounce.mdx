@@ -10,13 +10,14 @@ tags:
 skills:
   - messages
   - payments
+  - debug-failed-transactions
 related:
   - skill:send-ton-and-verify-transactions
   - glossary:address
   - skill:messages
-  - recipe:debug-a-failed-message
+  - recipe:inspect-a-failed-transaction
 ---
 
 Bounce behavior is a safety mechanism for messaging on TON. When you send a transfer or internal message with the "bounce" flag enabled, an execution failure at the destination contract causes it to "bounce" back, returning the remaining TON value minus compute fees to the sender.
 
-For builders, it matters profoundly when you are orchestrating multi-step send flows. If you send TON to a contract that does not know how to handle your payload, or if it throws a logical error during processing, bounce protection ensures the funds aren't permanently stuck. You should generally enable it unless you are intentionally sending to an uninitialized address.
+For builders, it matters profoundly when you are orchestrating multi-step send flows. If you send TON to a contract that does not know how to handle your payload, or if it throws a logical error during processing, bounce protection ensures the funds aren't permanently stuck. You should generally enable it unless you are intentionally sending to an uninitialized address. If a bounce unexpectedly occurs, use [Inspect a Failed Transaction](/recipes/inspect-a-failed-transaction) to practically debug the cause.

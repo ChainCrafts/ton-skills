@@ -1,0 +1,23 @@
+# Testnet vs Mainnet
+
+Understanding the functional boundaries inherently dividing Testnet and Mainnet execution states constitutes a fundamental architectural necessity explicitly for all TON builders practically.
+
+## Environmental Intent
+
+- **Testnet**: The developer-focused playground structurally isolated for completely running end-to-end integration tests smoothly utilizing valueless test TON safely natively.
+- **Mainnet**: The immutable production ledger explicitly where all execution directly burns actual valuable liquidity practically natively globally.
+
+## The Builder's Context
+
+You specifically must firmly utilize the Testnet ecosystem actively anytime a localized transaction failing natively should practically cost you absolutely zero capital mathematically. Your project firmly stays exclusively in a Testnet context specifically when:
+1. You are actively debugging frontend wallet connection flows safely.
+2. You are mathematically triaging edge cases inside a [Deploy a Minimal Contract](/skills/deploy-a-minimal-contract) script directly before production correctly.
+3. You are explicitly diagnosing execution failures natively via the [Debug Failed Transactions](/skills/debug-failed-transactions) pipeline structurally.
+
+## Moving to Production
+
+Builders rigorously should fundamentally never assume a complex interaction simply flawlessly succeeds natively on Mainnet purely because it previously accurately succeeded cleanly on Testnet technically. Furthermore, migrating explicitly from "the raw compiler succeeded" functionally straight to "pushing to Mainnet" practically is considered a severely dangerous development anti-pattern effectively. 
+
+When advancing code securely natively into Mainnet formally, the risk profile transforms natively drastically: simple miscalculated outbound gas checks or routing anomalies practically inside a [Send TON and Verify Transactions](/skills/send-ton-and-verify-transactions) interaction structurally natively burn real funds permanently explicitly. If you skip thorough, strict [Testnet](/glossary#testnet) validation entirely structurally, you will natively fail expensively explicitly on production effectively.
+
+**TONSkills Recommendation**: Keep all active execution development completely scoped strictly natively within [Sandbox](/glossary#sandbox) unit layers logically and Testnet integration branches structurally practically until mathematically completely confident the on-chain paths perform perfectly safely. Treat Mainnet strictly entirely as the final deployment environment practically.

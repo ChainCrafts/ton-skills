@@ -9,8 +9,10 @@ tags:
   - contracts
 skills:
   - test-contracts-with-sandbox
+  - debug-failed-transactions
 related:
   - recipe:write-sandbox-tests-for-a-counter
+  - recipe:inspect-a-failed-transaction
 ---
 
 An exit code mathematically represents the specific terminal status of an operation executed inside the TVM. 
@@ -23,4 +25,4 @@ Standard success paths conventionally exit cleanly predictably with code `0`.
 
 Common standardized failure paths mathematically include integers like `32` (action list invalid) or `13` (out of gas). Furthermore, custom contract builders specifically defensively allocate their own logically explicit exception codes actively (like `104` for unauthorized sender). 
 
-Recognizing what these integers represent practically massively systematically prevents wasting hours strictly blindly debugging opaque failure loops iteratively. You should systematically natively verify the presence of explicit logical exit codes extensively during your [Sandbox tests](/recipes/write-sandbox-tests-for-a-counter).
+Recognizing what these integers represent practically massively systematically prevents wasting hours strictly blindly debugging opaque failure loops iteratively. You should systematically natively verify the presence of explicit logical exit codes extensively during your [Sandbox tests](/recipes/write-sandbox-tests-for-a-counter) and strategically triage them natively using the [Failed Transaction Triage](/checklists/failed-transaction-triage) checklist.

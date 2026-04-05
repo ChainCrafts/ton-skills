@@ -21,10 +21,10 @@ The practical difference is cost and consensus:
 ## Builder Assumptions and Mistakes
 
 **What you must verify:**
-- If a read result looks wrong, verify you are reading from the correct network (Testnet vs Mainnet) and that the endpoint block sync isn't lagging.
+- If a read result looks wrong, verify you are reading from the correct network ([Testnet](/glossary#testnet) vs [Mainnet](/glossary#mainnet)) and that the endpoint block sync isn't lagging.
 
 **Common Mistakes:**
-- **Reading from the wrong network**: Querying a Mainnet API for a Testnet address creates chaos with missing contracts.
+- **Reading from the wrong network**: Querying a [Mainnet](/glossary#mainnet) API for a [Testnet](/glossary#testnet) address creates chaos with missing contracts.
 - **Assuming stale values are impossible**: API providers cache aggressively. If you check a balance instantly after a send, you might get the pre-send balance.
 - **Misunderstanding seqno**: Caching `seqno` for too long guarantees transaction failure if the user executes another action in parallel. Always fetch `seqno` freshly just before prompt.
 - **Confusing get methods with write calls**: Get methods only read data. Even if a get method has logic that looks like it modifies variables, it cannot persist changes to the blockchain.

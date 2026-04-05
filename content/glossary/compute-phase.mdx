@@ -1,0 +1,21 @@
+---
+kind: glossary
+term: Compute Phase
+summary: The transaction phase where the TVM executes the contract's logical code and computes state updates and outbound messages.
+aliases:
+  - compute-phase
+tags:
+  - contracts
+skills:
+  - debug-failed-transactions
+related:
+  - recipe:inspect-a-failed-transaction
+---
+
+The Compute Phase represents the specific stage dynamically during a transaction where the TON Virtual Machine rigorously executes the compiled contract logic objectively natively. 
+
+In practical builder terms, this is perfectly where the actual code executes completely accurately realistically. 
+
+If you encounter a failure cleanly within the compute phase during diagnosis, it typically means the required gas was exhausted or the code essentially threw a native [Exit Code](/glossary#exit-code). 
+
+This is where builders should natively inspect first when a successfully discovered transaction nevertheless functionally fails to mutate the state as realistically intended.

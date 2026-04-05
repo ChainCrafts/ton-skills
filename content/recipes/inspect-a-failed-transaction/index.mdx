@@ -1,0 +1,50 @@
+# Inspect a Failed Transaction
+
+Use this exact operational recipe when an outbound action or contract method yields an unexpected result, and you need to systematically inspect what actually occurred on the network.
+
+## Prerequisites
+
+- You have a confirmed interaction attempt that you believe should have succeeded locally.
+- You explicitly know the intended sender and destination addresses correctly.
+- You know the target network (Mainnet vs Testnet).
+- You have access to a block explorer or a local [API Provider](/glossary#api-provider).
+
+## Evidence Gathering
+
+Before beginning the inspection, definitively gather:
+- The [transaction-hash](/glossary#transaction-hash) from the wallet, or the exact [lt](/glossary#lt) of the state change natively.
+- The precise amount of TON sent.
+- The network environment.
+
+## Contextual Inspection Path
+
+Follow these steps to classify a failed outcome logically natively.
+
+### 1. Identify the Transaction Safely
+Do not guess which transaction failed natively. Locate the transaction strictly by its overarching hash securely. If the hash is completely missing entirely, ensure your [API Provider](/glossary#api-provider) is correctly pointed at the right network directly.
+
+### 2. Compare the Intended Action
+Once the transaction is visibly on-chain, immediately compare it against your local application's expectations explicitly:
+- **Sender/Recipient**: Are they mathematically exactly who you legitimately expected?
+- **Value**: Was the outbound nanoTON value correct exactly?
+- **Timing/Context**: Is the [lt](/glossary#lt) sequentially precisely where you naturally expected it to be?
+
+### 3. Analyze Bounce and Phase Indicators
+When inspecting the raw transaction details, explicitly look at the compute results:
+- **Bounce**: Did the payload [Bounce](/glossary#bounce)? If yes, the target contract cleanly rejected it natively.
+- **Phases**: Look for failures in the [Compute Phase](/glossary#compute-phase) or [Action Phase](/glossary#action-phase). 
+- **Exit Code**: Capture any specific [Exit Code](/glossary#exit-code) exactly (e.g., indicating missing gas, or a custom contract explicitly throwing functionally).
+
+## Operational Buckets
+
+Classify the result precisely into one of these operational buckets carefully:
+
+- **Not Found Yet**: The transaction hash is nowhere to be practically found. The prompt failed entirely before the network could realistically process it.
+- **Wrong Transaction**: The details differ completely from the explicitly intended action objectively. You queried the intuitively incorrect index.
+- **Found but Bounced**: The contract securely received it, executed logic uniquely, but chose to affirmatively bounce it due to an unexpected state natively.
+- **Found and Execution Failed**: The [Compute Phase](/glossary#compute-phase) or [Action Phase](/glossary#action-phase) definitively natively crashed. Inspect the exit code dynamically.
+- **Found and Succeeded (App Assumptions Wrong)**: The transaction structurally succeeded cleanly without an exit code cleanly, but your application UI entirely failed to update practically. 
+
+## What Next
+
+This recipe strictly technically classifies the physical on-chain failure. It does not magically theoretically debug your uniquely custom contract logic natively. Once you have classified the failure bucket precisely, apply the [Failed Transaction Triage](/checklists/failed-transaction-triage) cleanly to distinctly dictate the actual correct root-cause theoretically code uniquely fix functionally.

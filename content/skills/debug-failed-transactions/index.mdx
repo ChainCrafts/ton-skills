@@ -1,0 +1,42 @@
+# Debug Failed Transactions
+
+When you send a message, deploy a contract, or test in Sandbox, and the outcome isn't what you expected, you have a failed transaction scenario. Debugging this systematically is critical for a TON builder.
+
+## What it Means to Debug on TON
+
+Because TON is fully asynchronous, a "failed" transaction generally occurs during one of three distinct stages:
+1. **Send Initiation Issue**: Your front-end failed to format the payload correctly.
+2. **Lookup/Verification Issue**: The transaction actually succeeded or bounced, but your application is indexing the wrong address or network.
+3. **Execution Failure**: The payload hit the blockchain, but the [Compute Phase](/glossary#compute-phase) threw an [Exit Code](/glossary#exit-code), or the [Action Phase](/glossary#action-phase) failed.
+
+## What Builders Should Inspect First
+
+Before blindly retrying a failed interaction, gather context empirically from the chain:
+- **Network**: Ensure you aren't checking [Testnet](/glossary#testnet) for a [Mainnet](/glossary#mainnet) transaction. (See [Testnet vs Mainnet](/compare/testnet-vs-mainnet)).
+- **Address Target**: Verify the exact destination address is correctly formatted.
+- **Transaction Identity**: Use the [transaction-hash](/glossary#transaction-hash) or [lt](/glossary#lt) to ensure the transaction belongs to your action.
+- **Bounce Behavior**: Check if the message had [Bounce](/glossary#bounce) enabled, and if the destination contract bounced it back.
+- **Execution Phases**: Inspect the logs for exit codes, compute errors, or action stage failures.
+
+## Practical Failure Modes
+
+What "failed" actually means operationally:
+- **Missing Transaction**: The network never received the payload.
+- **Wrong Transaction**: You are dynamically querying an old transaction.
+- **Bounced Transfer**: The message arrived but the target contract explicitly rejected it.
+- **Failed Compute/Action Stage**: The logic attempted to execute but crashed.
+- **Unexpected State**: The transaction formally succeeded, but the app state assumption is incorrect.
+
+## Common Developer Mistakes
+
+- **Blind Retries**: Attempting the flow again before understanding the previous failure cause.
+- **Wrong Context**: Looking at the wrong account or network.
+- **Blaming the Contract**: Assuming every failure is a contract bug rather than a malformed payload.
+- **Ignoring Clues**: Overlooking standard bounce flags or exit codes.
+- **Stopping at the Wallet UI**: Assuming a red error in the wallet UI tells the whole story.
+
+## Execution Path
+
+Do not guess at failures; explicitly inspect them:
+1. When something goes wrong, cleanly follow the [Inspect a Failed Transaction](/recipes/inspect-a-failed-transaction) recipe.
+2. Continually run your assumptions safely through the [Failed Transaction Triage](/checklists/failed-transaction-triage) checklist.
